@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reflexion des Lichts – interaktive Lernseite Klasse 7</title>
+<meta name="description" content="Interaktive Lernseite zur Reflexion des Lichts (Physik Klasse 7) passend zum Arbeitsblatt: Reflexionsgesetz, gerichtete und diffuse Reflexion, Spiegelbild, Übungen, Laser-Rätsel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Reflexionslabor – gleiche „Dunkelkammer“ wie Lichtlabor Sehen und Schattenlabor */
+:root{
+  color-scheme: dark;
+  --room:#0f131b; --panel:#171d28; --panel-2:#1d2432; --line:#2b3446;
+  --ink:#ebe6da; --muted:#949daf; --lamp:#ffcf6e; --lamp-ink:#221a05; --cool:#8dbcff;
+  --ok:#86d9a0; --ok-bg:#16301f; --bad:#ff9a85; --bad-bg:#3a1c17; --mirror:#bfe3ff; --refl:#ff9fd0;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--room);color:var(--ink);font:16px/1.55 var(--f-body);-webkit-text-size-adjust:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 64px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 28px;padding:6px 0 16px;border-bottom:1px solid var(--line)}
+h1{font:800 clamp(30px,5vw,48px)/1.02 var(--f-display);letter-spacing:-.015em;margin:0}
+h1 span{color:var(--mirror)}
+.lede{color:var(--muted);max-width:62ch;margin:8px 0 0}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+h2{font:800 clamp(24px,3.4vw,34px)/1.1 var(--f-display);margin:0 0 6px}
+h3{font:600 19px/1.25 var(--f-display);margin:18px 0 8px}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+.kicker{font:600 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--lamp)}
+button,.btn{font:600 15px var(--f-body);color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:9px;padding:9px 14px;cursor:pointer;min-height:42px;transition:background .15s,border-color .15s,transform .1s}
+button:hover{border-color:#46526b}
+button:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
+button.primary{background:var(--lamp);color:var(--lamp-ink);border-color:var(--lamp)}
+button.primary:hover{background:#ffd98a}
+button.ghost{background:transparent}
+button[aria-pressed="true"]{background:#24324a;border-color:var(--cool);color:#fff}
+select{font:15px var(--f-body);background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:38px}
+input[type=range]{width:100%;accent-color:var(--lamp);min-height:30px}
+label{cursor:pointer}
+
+/* Lehrkraftbereich */
+details.teach{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+details.teach summary{cursor:pointer;font:600 15px var(--f-body);color:var(--cool);padding:4px 0}
+details.teach table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px}
+details.teach td,details.teach th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+details.teach th{font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tblwrap{overflow-x:auto}
+.teach ul{margin:6px 0 10px;padding-left:20px}
+
+/* Schrittnavigation */
+.steps{display:flex;gap:6px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:thin}
+.steps button{flex:0 0 auto;display:flex;align-items:center;gap:8px;background:var(--panel);font-size:14px;padding:8px 12px}
+.steps button .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--line);font:600 12px var(--f-mono)}
+.steps button[aria-selected="true"]{border-color:var(--lamp);background:#2a2516}
+.steps button[aria-selected="true"] .n{background:var(--lamp);color:var(--lamp-ink)}
+.steps button.done .n{background:var(--ok);color:#0b2414}
+.steps button.done .n::after{content:"✓"}
+.steps button.done .n span{display:none}
+.progress{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 0}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lamp),var(--mirror));transition:width .4s}
+
+/* Schritte */
+section.step{display:none;padding-top:18px;animation:fade .3s ease}
+section.step.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.intro{max-width:75ch;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:16px;align-items:start}
+.grid.even{grid-template-columns:1fr 1fr}
+@media (max-width:860px){.grid,.grid.even{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stage{background:#0a0d13;border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+.stage svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage .cap{position:absolute;left:10px;top:8px;font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tog{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tog button{font-size:14px;padding:6px 10px;min-height:36px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.readout div{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.readout b{display:block;font:800 30px/1 var(--f-display)}
+.readout small{color:var(--muted);font-size:13px}
+.ca{color:var(--lamp)} .cb{color:var(--refl)}
+.merk{background:linear-gradient(135deg,#1f2a1d,#17221a);border:1px solid #3c5a40;border-radius:14px;padding:14px 18px;margin:14px 0}
+.merk .kicker{color:var(--ok)}
+.merk p{font-size:18px;margin:6px 0 0}
+.warn{background:#2a1d18;border:1px solid #5a3b2c;border-radius:14px;padding:12px 16px;margin:12px 0}
+.warn .kicker{color:var(--bad)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-bg);border:1px solid #2f6a43;color:#d9f6e2}
+.fb.bad{background:var(--bad-bg);border:1px solid #6b3328;color:#ffe1da}
+.fb.info{background:#1a2538;border:1px solid #33496f}
+.next{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.mc{display:grid;gap:6px;margin:8px 0}
+.mc button{text-align:left;font-weight:400}
+.mc button.right{background:var(--ok-bg);border-color:var(--ok)}
+.mc button.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.badge{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--f-mono);padding:3px 8px;border-radius:20px;background:var(--panel-2);border:1px solid var(--line);color:var(--muted)}
+
+/* Sortierkarten */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;margin:8px 0 12px}
+.chip{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:400 15px var(--f-body);min-height:40px}
+.chip.sel{border-color:var(--lamp);background:#3a3017;box-shadow:0 0 0 2px #ffcf6e44}
+.chip.ok{background:var(--ok-bg);border-color:#2f6a43;cursor:default}
+.chip.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.bins{grid-template-columns:1fr}}
+.bin{border:2px dashed var(--line);border-radius:14px;padding:10px;min-height:120px;background:var(--panel);text-align:left;font-weight:400;display:block;width:100%;cursor:pointer}
+.bin:hover{border-color:var(--cool)}
+.bin h4{margin:0 0 2px;font:600 16px var(--f-display)}
+.bin .items{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+/* Tabelle */
+table.mess{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+table.mess th,table.mess td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center}
+table.mess th{font:600 12px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+/* Beschriftung */
+.labels{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}
+.labels .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cool);color:#0b1426;font:700 14px var(--f-mono)}
+.labels select.ok{border-color:var(--ok);background:var(--ok-bg)}
+.labels select.bad{border-color:var(--bad);background:var(--bad-bg)}
+
+/* Lückentext */
+.cloze{font-size:18px;line-height:2.2}
+.cloze select{font-size:16px;margin:0 2px}
+.cloze select.ok{border-color:var(--ok);background:var(--ok-bg)}
+.cloze select.bad{border-color:var(--bad);background:var(--bad-bg)}
+
+.quizq{margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.quizq:last-child{border-bottom:0}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--panel-2)}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--lamp)}
+.check.ok{border-color:var(--ok);background:var(--ok-bg)}
+.check.bad{border-color:var(--bad);background:var(--bad-bg)}
+
+/* Präsentationsmodus */
+.impuls{display:none;background:#14233b;border:1px solid #2f4d7d;border-left:5px solid var(--cool);border-radius:12px;padding:12px 16px;margin:0 0 14px}
+.impuls .kicker{color:var(--cool)}
+.impuls ul{margin:6px 0 0;padding-left:20px}
+body.present .impuls{display:block}
+body.present{font-size:19px}
+body.present .wrap{max-width:1500px}
+body.present .student-hint{display:none}
+body.present h2{font-size:clamp(30px,4vw,44px)}
+
+.levelbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.trophy{font-size:44px;line-height:1}
+.print-sheet{display:none}
+footer{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+footer a{color:var(--cool)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  body{background:#fff;color:#000}
+  .wrap>*:not(.print-sheet){display:none!important}
+  .print-sheet{display:block;color:#000;font:12pt/1.5 Arial,sans-serif}
+  .print-sheet h1{font:700 22pt Arial;color:#000}
+  .print-sheet h2{font:700 14pt Arial;margin:14pt 0 4pt}
+  .print-sheet .box{border:1.5pt solid #000;padding:8pt 12pt;margin:8pt 0;border-radius:6pt}
+  .print-sheet svg{width:9cm;height:auto}
+}
+
+/* Ergänzungen für die AB-Version */
+.ab-tag{display:inline-block;font:600 11px var(--f-mono);letter-spacing:.06em;color:#0b1426;background:var(--cool);border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:middle}
+.dl{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 15px var(--f-body);color:var(--lamp-ink);background:var(--lamp);border-radius:9px;padding:9px 14px;min-height:42px}
+.dl.sec{background:var(--panel-2);color:var(--ink);border:1px solid var(--line)}
+.dl:hover{filter:brightness(1.08)}
+.palette{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.palette button{display:flex;align-items:center;gap:8px}
+.palette i{width:18px;height:18px;border-radius:50%;display:inline-block}
+.flip{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:8px 0}
+.flip button{text-align:left;min-height:84px;display:block;font-weight:400}
+.flip button b{display:block;font:600 16px var(--f-display);margin-bottom:4px}
+.flip button span{color:var(--muted);font-size:14px}
+.flip button[aria-expanded="true"]{background:#1b2a40;border-color:var(--cool)}
+.flip button[aria-expanded="true"] span{color:var(--ink)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.quick button{font:600 14px var(--f-mono);min-height:36px;padding:6px 10px}
+table.mess td.empty{color:var(--muted)}
+table.mess td.filled{color:var(--refl);font-weight:700}
+.buildsteps{margin:0;padding-left:22px}
+.buildsteps li{padding:5px 6px;border-radius:8px;color:var(--muted)}
+.buildsteps li.cur{background:#2a2516;color:var(--ink);font-weight:700}
+.buildsteps li.past{color:var(--ink)}
+.esel{background:#241f33;border:1px solid #4a3f6e;border-radius:12px;padding:10px 14px;margin-top:10px;font-size:17px}
+.lvlfilter{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.ex{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.ex h3{margin:0 0 6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dots{color:var(--lamp);letter-spacing:2px;font-size:14px}
+.inrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.inrow input{font:600 18px var(--f-mono);width:110px;background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:42px}
+.amb{display:inline-block;background:#f4f1ea;color:#c0262d;border-radius:14px 14px 6px 6px;padding:14px 26px;font:800 34px/1 var(--f-display);letter-spacing:.06em;border-bottom:10px solid #c0262d;transition:transform .6s}
+.amb.flipped{transform:scaleX(-1)}
+.amb span{display:inline-block;transform:scaleX(-1)}
+.selfcheck{width:100%;border-collapse:collapse}
+.selfcheck td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.selfcheck td:first-child{width:55%}
+.selfcheck button{min-height:38px;padding:6px 10px;font-size:14px}
+.selfcheck .tip{font-size:13px;color:var(--lamp)}
+.selfcheck .tip button{min-height:auto;padding:2px 8px;font-size:13px;margin-left:4px}
+.sight{font:600 15px var(--f-body)}
+table.mess th{text-transform:none;font:700 16px var(--f-body);color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <div class="kicker">Physik · Klasse 7 · Optik</div>
+    <h1>Reflexion <span>des Lichts</span></h1>
+    <p class="lede">Wie sieht man um die Ecke? Entdecke, nach welcher Regel Licht am Spiegel zurückgeworfen wird – mit Versuch, Simulationen, Übungen und einem Laser-Rätsel. Die Seite passt Schritt für Schritt zum Arbeitsblatt.</p>
+  </div>
+  <div class="toolbar">
+    <a class="dl" href="material/Arbeitsblatt_Reflexion_des_Lichts_Kl7.pdf" download>📄 Arbeitsblatt (PDF)</a>
+    <button id="btnPresent" aria-pressed="false" title="Größere Schrift und Impulsfragen für die Lehrkraft (Taste P)">🎓 Präsentationsmodus</button>
+    <button id="btnFull" class="ghost" title="Vollbild">⛶ Vollbild</button>
+  </div>
+</header>
+
+<details class="teach" id="teach">
+  <summary>Für die Lehrkraft: Ablauf, Lösungen und Hinweise</summary>
+  <p class="muted" style="margin-top:8px">Die Seite hat zwei Rollen. Im <b>Präsentationsmodus</b> (Taste <b>P</b>) erscheinen in jedem Schritt Impulsfragen, die Schrift wird größer und mit den Pfeiltasten ← → wechseln die Schritte – für Beamer oder Tafel. Danach arbeiten die Schülerinnen und Schüler dieselben Schritte selbstständig am Tablet, Laptop oder Handy durch, parallel zum Arbeitsblatt, und bekommen zu jeder Aufgabe sofort Rückmeldung.</p>
+  <div class="row" style="margin:10px 0">
+    <a class="dl" href="material/Arbeitsblatt_Reflexion_des_Lichts_Kl7.pdf" download>📄 Arbeitsblatt</a>
+    <a class="dl sec" href="material/Loesungen_Reflexion_des_Lichts_Kl7.pdf" download>🔑 Lösungen (Lehrkraft)</a>
+  </div>
+  <div class="tblwrap"><table>
+    <tr><th>Seite</th><th>Arbeitsblatt</th><th>Interaktiv</th><th>Phase</th></tr>
+    <tr><td>1 Einstieg</td><td>1 Einstieg, Vermutung</td><td>Verkehrsspiegel an der Ausfahrt drehen, bis man das Auto um die Ecke sieht</td><td>Vermutung</td></tr>
+    <tr><td>2 Begriffe</td><td>2, Aufgabe 1</td><td>Skizze farbig nachfahren, Begriffskarten, Beschriftung</td><td>Begriffe</td></tr>
+    <tr><td>3 Versuch</td><td>3 Versuch, 4 Merke</td><td>Virtuelle optische Scheibe, Messreihe 20°–75°, Auswertung → Reflexionsgesetz, Lichtweg umkehren</td><td>Versuch → Regel</td></tr>
+    <tr><td>4 Glatt/rau</td><td>5, Aufgabe 2</td><td>Rauheits-Regler, Sortierspiel</td><td>Regel</td></tr>
+    <tr><td>5 Spiegelbild</td><td>6, Aufgabe 3</td><td>Gegenstand und Auge verschieben, Aussagen prüfen</td><td>Regel</td></tr>
+    <tr><td>6 Zeichnen</td><td>7, Aufgabe 5</td><td>Zeichnen in fünf Schritten, Strahlen einstellen</td><td>Anwendung</td></tr>
+    <tr><td>7 Übungen</td><td>8, Aufgaben 4–9</td><td>Nach Stufen ● ●● ●●● filterbar, mit Hilfen</td><td>Anwendung / HA</td></tr>
+    <tr><td>8 Laser</td><td>Aufgabe 9 + Bonus</td><td>Periskop und Laser-Labyrinth</td><td>Vertiefung</td></tr>
+    <tr><td>9 Abschluss</td><td>Selbstcheck</td><td>Lückentext, Quiz, Selbsteinschätzung mit Wiederholungs-Tipps</td><td>Sicherung</td></tr>
+  </table></div>
+  <h3>Vorschlag Doppelstunde (Vermutung → Versuch → Regel → Anwendung)</h3>
+  <ul>
+    <li><b>10 min</b> Einstieg im Präsentationsmodus: Foto/Erfahrung Verkehrsspiegel, Vermutungen sammeln, Spiegel gemeinsam drehen.</li>
+    <li><b>10 min</b> Begriffe an der Tafel klären, Aufgabe 1 auf dem AB.</li>
+    <li><b>20 min</b> Realversuch in Gruppen (Lichtbox, Spiegel, optische Scheibe), Tabelle auf dem AB; zum Vergleich Seite 3 am Beamer. Merke sichern.</li>
+    <li><b>15 min</b> Glatte/raue Flächen und Spiegelbild (Seiten 4 und 5), dazu Aufgaben 2 und 3.</li>
+    <li><b>20 min</b> Zeichentipps (Seite 6), danach Übungen nach Stufen auf AB oder Tablet (Seite 7). Abschnitt 8 eignet sich als Hausaufgabe.</li>
+    <li><b>15 min</b> Laser-Rätsel für Schnelle, Abschluss und Selbstcheck.</li>
+  </ul>
+  <h3>Hinweise</h3>
+  <ul>
+    <li><b>Sicherheit:</b> Nie in die Lampe oder den reflektierten Strahl schauen. Laser nur Klasse 1/2. Spiegel flach auf den Tisch legen.</li>
+    <li><b>Typischer Fehler:</b> Winkel zur Spiegelfläche gemessen (Aufgabe 6). Seite 6 zeigt ihn direkt im Vergleich – gut für die Besprechung im Plenum.</li>
+    <li><b>Direktlinks:</b> <code>#schritt1</code> bis <code>#schritt9</code> an die Adresse anhängen, z. B. für einen QR-Code zu den Übungen (<code>#schritt7</code>).</li>
+    <li>Der Fortschritt wird nur lokal im Browser des Geräts gespeichert, es werden keine Daten übertragen. Die Lösungs-PDF liegt im öffentlichen Repository und ist über den direkten Link erreichbar.</li>
+  </ul>
+</details>
+
+<nav class="steps" id="steps" role="tablist" aria-label="Lernschritte"></nav>
+<div class="progress" aria-hidden="true"><i id="progBar"></i></div>
+
+<!-- ============ 1 EINSTIEG ============ -->
+<section class="step" id="s1" data-title="Um die Ecke">
+  <div class="impuls"><div class="kicker">Impuls für die Lehrkraft</div><ul>
+    <li>Wer kennt solche Spiegel? Wo hängen sie? (Ausfahrten, Parkhäuser, Supermarkt)</li>
+    <li>Der Fahrer kann das Auto nicht direkt sehen – warum nicht? (Licht breitet sich geradlinig aus.)</li>
+    <li>Wie muss der Spiegel stehen, damit das Licht vom Auto ins Auge des Fahrers gelangt?</li>
+  </ul></div>
+  <div class="intro">
+    <div class="kicker">Schritt 1 <span class="ab-tag">AB 1</span></div>
+    <h2>Wie sehe ich um die Ecke?</h2>
+    <p>An unübersichtlichen Ausfahrten hängen große Spiegel. Der Fahrer im <b style="color:#8dbcff">blauen Auto</b> will losfahren – aber hinter der Hausecke kommt das <b style="color:#ff8a7a">rote Auto</b>! <b>Drehe den Spiegel</b>, bis der Fahrer es sehen kann.</p>
+  </div>
+  <div class="grid">
+    <div class="stage"><span class="cap">Ansicht von oben · Spiegel drehen</span><svg id="svgCorner" viewBox="0 0 800 460" aria-label="Ausfahrt von oben mit Verkehrsspiegel"></svg></div>
+    <div class="card">
+      <label for="cornerM"><b>Spiegel drehen</b> <span class="muted" id="cornerMLbl"></span></label>
+      <input type="range" id="cornerM" min="-10" max="70" value="0">
+      <p class="muted" style="font-size:14px">Du kannst auch das rote Auto auf der Straße verschieben.</p>
+      <div id="cornerStatus" class="fb show bad sight">❌ Der Fahrer sieht das rote Auto nicht.</div>
+      <h3>Vermute</h3>
+      <p>Was passiert mit dem Licht, wenn es auf einen Spiegel trifft?</p>
+      <div class="mc" id="mc1"></div>
+      <div class="fb" id="fb1"></div>
+    </div>
+  </div>
+  <div class="next"><span></span><button class="primary" data-go="2">Weiter: Die wichtigsten Begriffe →</button></div>
+</section>
+
+<!-- ============ 2 BEGRIFFE ============ -->
+<section class="step" id="s2" data-title="Begriffe">
+  <div class="impuls"><div class="kicker">Impuls für die Lehrkraft</div><ul>
+    <li>Das Lot ist eine gedachte Hilfslinie – man sieht es in Wirklichkeit nicht. Wozu brauchen wir es?</li>
+    <li>Begriffskarten nacheinander aufdecken und im Plenum erklären lassen.</li>
+  </ul></div>
+  <div class="intro">
+    <div class="kicker">Schritt 2 <span class="ab-tag">AB 2 · Aufgabe 1</span></div>
+    <h2>Die wichtigsten Begriffe</h2>
+    <p>Trifft ein Lichtstrahl auf einen Spiegel, wird er zurückgeworfen. Das nennt man <b>Reflexion</b>.</p>
+  </div>
+  <div class="grid">
+    <div class="stage"><span class="cap">Aufgabe 1: Farbe wählen, dann antippen</span><svg id="svgColor" viewBox="0 0 800 400" aria-label="Skizze zum Nachfahren"></svg></div>
+    <div class="card">
+      <h3 style="margin-top:0">Aufgabe 1</h3>
+      <p>Fahre in der Skizze nach: <b style="color:#ff6b6b">einfallenden Strahl rot</b>, <b style="color:#5aa9ff">reflektierten Strahl blau</b>, <b style="color:#5fd17a">Lot grün</b>.</p>
+      <div class="palette" id="palette">
+        <button data-c="#ff6b6b" aria-pressed="true"><i style="background:#ff6b6b"></i>Rot</button>
+        <button data-c="#5aa9ff" aria-pressed="false"><i style="background:#5aa9ff"></i>Blau</button>
+        <button data-c="#5fd17a" aria-pressed="false"><i style="background:#5fd17a"></i>Grün</button>
+      </div>
+      <button class="primary" id="colorCheck">Überprüfen</button>
+      <div class="fb" id="fb2a"></div>
+    </div>
+  </div>
+  <h3>Begriffe – tippe zum Aufdecken</h3>
+  <div class="flip" id="flip"></div>
+  <h3>Beschrifte die Skizze</h3>
+  <div class="grid even">
+    <div class="stage"><svg id="svgLabel" viewBox="0 0 800 420" aria-label="Skizze mit nummerierten Teilen"></svg></div>
+    <div class="card">
+      <p class="muted student-hint">Wähle für jede Nummer den richtigen Fachbegriff.</p>
+      <div class="labels" id="labelList"></div>
+      <div class="row" style="margin-top:12px"><button class="primary" id="btnLabelCheck">Überprüfen</button></div>
+      <div class="fb" id="fb2b"></div>
+    </div>
+  </div>
+  <div class="next"><button data-go="1">← Zurück</button><button class="primary" data-go="3">Weiter: Der Versuch →</button></div>
+</section>
+
+<!-- ============ 3 VERSUCH ============ -->
+<section class="step" id="s3" data-title="Versuch">
+  <div class="impuls"><div class="kicker">Impuls für die Lehrkraft</div><ul>
+    <li>Reflektierten Strahl verbergen: „Zeigt mit dem Arm, wohin das Licht geht!“ – dann aufdecken.</li>
+    <li>Nach drei Messungen: Wer kann den vierten Wert vorhersagen?</li>
+    <li>Im Realversuch weichen die Werte oft um 1–2° ab. Woran kann das liegen?</li>
+    <li>Gilt die Regel auch, wenn der Spiegel schräg steht? Lichtweg umkehren: Was passiert?</li>
+  </ul></div>
+  <div class="intro">
+    <div class="kicker">Schritt 3 <span class="ab-tag">AB 3 · AB 4</span></div>
+    <h2>Versuch: Wir entdecken die Regel</h2>
+    <p>Das ist eine <b>virtuelle optische Scheibe</b>. Ziehe die Lampe oder nutze die Schnellwahl. Stelle nacheinander die Einfallswinkel aus der Tabelle ein und notiere jedes Mal den Reflexionswinkel β – genau wie auf dem Arbeitsblatt.</p>
+  </div>
+  <div class="grid">
+    <div class="stage"><span class="cap">Lampe ziehen · Pfeiltasten möglich</span><svg id="svgLab" viewBox="0 0 800 440" aria-label="Virtuelle optische Scheibe mit Lampe und Spiegel"></svg></div>
+    <div class="card">
+      <b>Schnellwahl Einfallswinkel</b>
+      <div class="quick" id="quick"></div>
+      <label for="labPhi" class="muted" style="font-size:14px">Lampe frei bewegen</label>
+      <input type="range" id="labPhi" min="-85" max="85" value="-20">
+      <div class="tog" id="labTog">
+        <button data-k="lot" aria-pressed="true">Lot</button>
+        <button data-k="ang" aria-pressed="true">Winkelbögen</button>
+        <button data-k="prot" aria-pressed="true">Winkelscheibe</button>
+        <button data-k="hide" aria-pressed="false">🙈 β verbergen</button>
+        <button id="btnRev">⇄ Lichtweg umkehren</button>
+      </div>
+      <div class="readout">
+        <div><small>Einfallswinkel</small><b class="ca" id="valA">20°</b><small>α</small></div>
+        <div><small>Reflexionswinkel</small><b class="cb" id="valB">20°</b><small>β</small></div>
+      </div>
+      <button class="primary" id="btnMeasure">📋 β in die Tabelle eintragen</button>
+      <table class="mess" style="margin-top:10px"><tbody id="measBody"></tbody></table>
+      <div class="fb" id="fb3m"></div>
+    </div>
+  </div>
+  <div class="warn"><div class="kicker">Sicherheit beim Realversuch</div><p style="margin:4px 0 0">Nie direkt in die Lampe oder in den reflektierten Lichtstrahl schauen!</p></div>
+  <div class="card" id="auswertung">
+    <h3 style="margin-top:0">Auswertung: Vergleiche α und β. Was fällt dir auf?</h3>
+    <p class="muted" id="auswHint">Trage zuerst alle fünf Messwerte ein.</p>
+    <div class="mc" id="mc3"></div>
+    <div class="fb" id="fb3"></div>
+    <button class="ghost" id="showMerk" style="margin-top:8px">Merke aufdecken</button>
+  </div>
+  <div class="merk" id="merk3" hidden><div class="kicker">Merke: Das Reflexionsgesetz <span class="ab-tag">AB 4</span></div>
+    <p style="font-size:24px"><b>Einfallswinkel = Reflexionswinkel</b> &nbsp; <span class="ca">α</span> = <span class="cb">β</span></p>
+    <p>• Einfallender Strahl, Lot und reflektierter Strahl liegen in einer Ebene.<br>
+    • Beide Winkel werden <b>immer zum Lot</b> gemessen, nie zum Spiegel!<br>
+    • <b>Lichtweg umkehrbar:</b> Läuft Licht rückwärts, nimmt es denselben Weg. Siehst du jemanden im Spiegel, sieht er auch dich. <span class="muted">(Probiere „⇄ Lichtweg umkehren“!)</span></p>
+  </div>
+  <div class="next"><button data-go="2">← Zurück</button><button class="primary" data-go="4">Weiter: Glatt oder rau? →</button></div>
+</section>
+
+<!-- ============ 4 GLATT / RAU ============ -->
+<section class="step" id="s4" data-title="Glatt oder rau">
+  <div class="impuls"><div class="kicker">Impuls für die Lehrkraft</div><ul>
+    <li>Warum sehe ich mich im Spiegel – aber nicht in der weißen Wand? Beide werfen Licht zurück!</li>
+    <li>Regler langsam von „glatt“ nach „rau“: Gilt das Reflexionsgesetz trotzdem noch? (Ja – an jeder kleinen Stelle!)</li>
+    <li>Glatte und zerknitterte Alufolie: gleiches Material – warum verschiedene Reflexion?</li>
+  </ul></div>
+  <div class="intro">
+    <div class="kicker">Schritt 4 <span class="ab-tag">AB 5 · Aufgabe 2</span></div>
+    <h2>Glatte und raue Flächen</h2>
+    <p>Das Reflexionsgesetz gilt an <b>jeder Stelle</b> einer Fläche. Entscheidend ist, ob die Fläche glatt oder rau ist. Schiebe den Regler!</p>
+  </div>
+  <div class="grid">
+    <div class="stage"><span class="cap">Paralleles Licht trifft auf eine Oberfläche</span><svg id="svgRough" viewBox="0 0 800 430" aria-label="Lichtbündel trifft auf glatte oder raue Oberfläche"></svg></div>
+    <div class="card">
+      <label for="rough"><b>Oberfläche:</b> <span id="roughLbl">spiegelglatt</span></label>
+      <input type="range" id="rough" min="0" max="100" value="0">
+      <div class="row muted" style="justify-content:space-between;font-size:13px"><span>glatt (Spiegel)</span><span>rau (Papier)</span></div>
+      <div class="tog"><button id="roughLot" aria-pressed="false">Lote an jeder Stelle zeigen</button></div>
+      <div id="roughExp" class="fb info show"></div>
+    </div>
+  </div>
+  <div class="merk"><div class="kicker">Merke</div>
+    <p><b>Gerichtete Reflexion</b> (glatt: Spiegel, ruhiges Wasser, Glas): parallele Strahlen bleiben parallel → wir sehen ein <b>Spiegelbild</b>.<br>
+    <b>Diffuse Reflexion / Streuung</b> (rau: Papier, Wand, Stoff): Licht wird in viele Richtungen zurückgeworfen → wir sehen die <b>Fläche selbst</b>, aber kein Spiegelbild.</p>
+    <p class="muted" style="font-size:16px">Gut zu wissen: Fast alle Gegenstände sehen wir nur, weil sie Licht diffus in unsere Augen streuen.</p>
+  </div>
+  <h3>Aufgabe 2: Ordne zu <span class="ab-tag">AB</span></h3>
+  <p class="muted student-hint">Tippe zuerst auf eine Karte und dann auf das passende Feld. Die ersten fünf Karten stehen auf dem Arbeitsblatt, dazu kommen Bonuskarten.</p>
+  <div class="pool" id="pool"></div>
+  <div class="bins">
+    <button class="bin" data-bin="g"><h4>🪞 Gerichtet</h4><span class="muted">glatt – Spiegelbild</span><div class="items"></div></button>
+    <button class="bin" data-bin="d"><h4>📄 Diffus</h4><span class="muted">rau – Licht in alle Richtungen</span><div class="items"></div></button>
+  </div>
+  <div class="fb" id="fbSort"></div>
+  <div class="next"><button data-go="3">← Zurück</button><button class="primary" data-go="5">Weiter: Das Spiegelbild →</button></div>
+</section>
+
+<!-- ============ 5 SPIEGELBILD ============ -->
+<section class="step" id="s5" data-title="Spiegelbild">
+  <div class="impuls"><div class="kicker">Impuls für die Lehrkraft</div><ul>
+    <li>Wo genau ist das Spiegelbild? Auf, vor oder hinter dem Spiegel?</li>
+    <li>Kommt wirklich Licht von hinter dem Spiegel? (Nein – das Auge verlängert die Strahlen geradlinig.)</li>
+    <li>Hebe die rechte Hand vor dem Spiegel: Welche Hand hebt das Spiegelbild?</li>
+    <li>Versuch: Kerze vor einer Glasscheibe – wo muss die zweite Kerze stehen, damit sie zu brennen scheint?</li>
+  </ul></div>
+  <div class="intro">
+    <div class="kicker">Schritt 5 <span class="ab-tag">AB 6 · Aufgabe 3</span></div>
+    <h2>Das Spiegelbild am ebenen Spiegel</h2>
+    <p>Verschiebe das <b>Fähnchen</b> und das <b>Auge</b>. Das Licht kommt nach der Reflexion so ins Auge, als käme es von einem Punkt <b>hinter</b> dem Spiegel. Dort sehen wir das Spiegelbild.</p>
+  </div>
+  <div class="grid">
+    <div class="stage"><span class="cap">Fähnchen und Auge ziehen</span><svg id="svgImg" viewBox="0 0 800 440" aria-label="Spiegelbild mit Gegenstand, Auge und Lichtwegen"></svg></div>
+    <div class="card">
+      <div class="tog" id="imgTog">
+        <button data-k="rays" aria-pressed="true">Lichtwege</button>
+        <button data-k="dist" aria-pressed="true">Abstände</button>
+        <button data-k="img" aria-pressed="true">Spiegelbild</button>
+        <button data-k="screen" aria-pressed="false">Schirm hinter den Spiegel</button>
+      </div>
+      <div class="readout">
+        <div><small>Gegenstand ↔ Spiegel</small><b class="ca" id="valG">–</b></div>
+        <div><small>Spiegel ↔ Bild</small><b class="cb" id="valBild">–</b></div>
+      </div>
+      <h3>Welche Aussagen stimmen?</h3>
+      <p class="muted">Es können mehrere richtig sein.</p>
+      <div id="imgQuiz"></div>
+      <button class="primary" id="imgCheck">Überprüfen</button>
+      <div class="fb" id="fb5"></div>
+    </div>
+  </div>
+  <div class="ex">
+    <h3>Aufgabe 3 <span class="ab-tag">AB</span></h3>
+    <p>Du stehst 1,5 m vor einem Spiegel. Wie weit bist du von deinem Spiegelbild entfernt?</p>
+    <div class="inrow"><input id="a3" inputmode="decimal" aria-label="Entfernung in Metern"> <span>m</span><button class="primary" id="a3c">Prüfen</button></div>
+    <div class="fb" id="fbA3"></div>
+  </div>
+  <div class="merk"><div class="kicker">Merke: Das Spiegelbild …</div>
+    <p>… ist <b>genauso groß</b> wie der Gegenstand, liegt <b>genauso weit hinter</b> dem Spiegel wie der Gegenstand davor und ist <b>seitenvertauscht</b>. Es ist ein <b>scheinbares Bild</b>: Mit einem Schirm hinter dem Spiegel kann man es nicht auffangen.</p>
+  </div>
+  <div class="next"><button data-go="4">← Zurück</button><button class="primary" data-go="6">Weiter: Richtig zeichnen →</button></div>
+</section>
+
+<!-- ============ 6 ZEICHNEN ============ -->
+<section class="step" id="s6" data-title="Zeichnen">
+  <div class="impuls"><div class="kicker">Impuls für die Lehrkraft</div><ul>
+    <li>Schritt für Schritt vorführen, Lernende zeichnen parallel mit Geodreieck auf dem AB (Aufgabe 5).</li>
+    <li>Fehlerbild unten besprechen: Was hat die Person falsch gemacht?</li>
+    <li>Beim schrägen Spiegel: Wo liegt jetzt das Lot?</li>
+  </ul></div>
+  <div class="intro">
+    <div class="kicker">Schritt 6 <span class="ab-tag">AB 7 · Aufgabe 5</span></div>
+    <h2>So zeichnest du eine Reflexion richtig</h2>
+    <p>Gegeben ist ein Lichtstrahl mit α = 40° (das ist Aufgabe 5). Gehe die fünf Schritte durch und zeichne parallel auf deinem Arbeitsblatt mit.</p>
+  </div>
+  <div class="grid">
+    <div class="stage"><span class="cap" id="buildCap">Schritt 0 von 5</span><svg id="svgBuild" viewBox="0 0 800 420" aria-label="Konstruktion einer Reflexion in fünf Schritten"></svg></div>
+    <div class="card">
+      <ol class="buildsteps" id="buildList">
+        <li>Spiegel als gerade Linie zeichnen, Rückseite schraffieren.</li>
+        <li>Lot im Auftreffpunkt mit dem Geodreieck senkrecht (90°) zum Spiegel zeichnen, gestrichelt.</li>
+        <li>Einfallswinkel α zwischen Lot und einfallendem Strahl messen.</li>
+        <li>Denselben Winkel auf der anderen Seite des Lots abtragen und den reflektierten Strahl zeichnen.</li>
+        <li>Pfeile auf beide Strahlen setzen: Sie zeigen, in welche Richtung das Licht läuft.</li>
+      </ol>
+      <div class="row" style="margin-top:10px"><button id="buildPrev">◀ Zurück</button><button class="primary" id="buildNext">Nächster Schritt ▶</button></div>
+      <div class="esel">💡 Eselsbrücke: „Das Lot ist der Chef – alle Winkel richten sich nach ihm.“</div>
+    </div>
+  </div>
+  <div class="warn"><div class="kicker">Typische Fehler vermeiden</div>
+    <div class="grid even" style="align-items:center">
+      <svg id="svgMistake" viewBox="0 0 520 250" style="width:100%;height:auto" aria-label="Winkel zum Lot und Winkel zum Spiegel im Vergleich"></svg>
+      <div><p>❌ <b>Winkel zum Spiegel statt zum Lot gemessen?</b> Dann stimmt das Ergebnis nicht. Hier wären das <span style="color:var(--bad)">50°</span> – der richtige Einfallswinkel zum Lot beträgt <span style="color:var(--ok)">40°</span>. Zusammen sind es immer 90°.</p>
+      <p>❌ <b>Lot vergessen?</b> Ohne Lot kannst du keinen Winkel richtig messen.</p>
+      <p>✏️ Immer mit spitzem Bleistift und Lineal zeichnen, nie freihändig.</p></div>
+    </div>
+  </div>
+  <h3>Jetzt du: Stelle den reflektierten Strahl ein</h3>
+  <div class="grid">
+    <div class="stage"><span class="cap" id="taskCap">Aufgabe 1 von 5</span><svg id="svgTask" viewBox="0 0 800 440" aria-label="Aufgabe: reflektierten Strahl einstellen"></svg></div>
+    <div class="card">
+      <div class="levelbar" id="taskBar"></div>
+      <p id="taskText"></p>
+      <div class="tog"><button id="taskProt" aria-pressed="false">📐 Winkelscheibe (Hilfe)</button></div>
+      <label for="taskPsi"><b>Feinjustieren</b></label>
+      <input type="range" id="taskPsi" min="-88" max="88" value="0">
+      <div class="row" style="margin-top:10px"><button class="primary" id="taskCheck">Überprüfen</button><button id="taskSolve" hidden>Lösung zeigen</button><button id="taskNext" hidden>Nächste Aufgabe →</button></div>
+      <div class="fb" id="fb6"></div>
+    </div>
+  </div>
+  <div class="next"><button data-go="5">← Zurück</button><button class="primary" data-go="7">Weiter: Übungsaufgaben →</button></div>
+</section>
+
+<!-- ============ 7 ÜBUNGEN ============ -->
+<section class="step" id="s7" data-title="Übungen">
+  <div class="impuls"><div class="kicker">Impuls für die Lehrkraft</div><ul>
+    <li>Jede/r wählt mindestens zwei Aufgaben der eigenen Stufe: ● Basis, ●● Mittel, ●●● Experte.</li>
+    <li>Aufgabe 6 im Plenum besprechen: Wer ist in die Falle getappt?</li>
+  </ul></div>
+  <div class="intro">
+    <div class="kicker">Schritt 7 <span class="ab-tag">AB 8 · Aufgaben 4–9</span></div>
+    <h2>Übungsaufgaben</h2>
+    <p>Bearbeite mindestens zwei Aufgaben deiner Stufe. Schreibe deine Antworten auch auf das Arbeitsblatt.</p>
+  </div>
+  <div class="lvlfilter" id="lvlFilter">
+    <button data-f="all" aria-pressed="true">Alle</button><button data-f="1" aria-pressed="false">● Basis</button><button data-f="2" aria-pressed="false">●● Mittel</button><button data-f="3" aria-pressed="false">●●● Experte</button>
+  </div>
+  <div id="exList">
+    <div class="ex" data-l="1"><h3>Aufgabe 4 <span class="dots">●</span></h3>
+      <p>Ein Lichtstrahl trifft mit einem Einfallswinkel von 35° auf einen Spiegel. Wie groß ist der Reflexionswinkel?</p>
+      <div class="inrow"><span>β =</span><input id="a4" inputmode="decimal" aria-label="Reflexionswinkel"><span>°</span><button class="primary" data-chk="4">Prüfen</button></div><div class="fb" id="fbA4"></div></div>
+    <div class="ex" data-l="1"><h3>Aufgabe 5 <span class="dots">●</span></h3>
+      <p>Der Lichtstrahl trifft mit α = 40° auf den Spiegel. Zeichne das Lot und den reflektierten Strahl. Trage α und β ein.</p>
+      <p class="muted">Zeichne auf dem Arbeitsblatt. Zur Kontrolle: Schritt 6 zeigt die Konstruktion genau für α = 40°.</p>
+      <button data-go="6">Zur Konstruktion (Schritt 6) →</button></div>
+    <div class="ex" data-l="2"><h3>Aufgabe 6 <span class="dots">●●</span> <span class="badge">Achtung, Falle!</span></h3>
+      <p>Ein Lichtstrahl bildet mit der <b>Spiegelfläche</b> einen Winkel von 50°. Wie groß ist der Einfallswinkel α?</p>
+      <div class="inrow"><span>α =</span><input id="a6" inputmode="decimal" aria-label="Einfallswinkel"><span>°</span><button class="primary" data-chk="6">Prüfen</button><button class="ghost" data-hint="6">💡 Hilfe</button></div><div class="fb" id="fbA6"></div></div>
+    <div class="ex" data-l="2"><h3>Aufgabe 7 <span class="dots">●●</span></h3>
+      <p>Einfallender und reflektierter Strahl schließen zusammen einen Winkel von 110° ein. Wie groß sind α und β?</p>
+      <div class="inrow"><span>α =</span><input id="a7a" inputmode="decimal" aria-label="Alpha"><span>°</span><span style="margin-left:10px">β =</span><input id="a7b" inputmode="decimal" aria-label="Beta"><span>°</span><button class="primary" data-chk="7">Prüfen</button><button class="ghost" data-hint="7">💡 Hilfe</button></div><div class="fb" id="fbA7"></div></div>
+    <div class="ex" data-l="3"><h3>Aufgabe 8 <span class="dots">●●●</span></h3>
+      <p>Auf Krankenwagen steht vorne das Wort <b>ZNALUBMA</b> in Spiegelschrift. Erkläre, warum.</p>
+      <div class="grid even" style="align-items:center">
+        <div style="text-align:center;padding:10px 0"><div class="amb" id="amb"><span>AMBULANZ</span></div>
+          <div class="row" style="justify-content:center;margin-top:12px"><button id="ambFlip" aria-pressed="false">🚗 Im Rückspiegel ansehen</button></div></div>
+        <div><div class="mc" id="mc8"></div><div class="fb" id="fbA8"></div></div>
+      </div></div>
+    <div class="ex" data-l="3"><h3>Aufgabe 9 <span class="dots">●●●</span></h3>
+      <p>In einem Periskop (U-Boot-Sehrohr) sind zwei Spiegel jeweils um 45° geneigt. Zeichne den Lichtweg ein und erkläre, wie man damit über eine Mauer schauen kann.</p>
+      <div class="mc" id="mc9"></div><div class="fb" id="fbA9"></div>
+      <button data-go="8" style="margin-top:8px">🔦 Lichtweg im Laser-Rätsel ausprobieren (Level 1) →</button></div>
+  </div>
+  <div class="next"><button data-go="6">← Zurück</button><button class="primary" data-go="8">Weiter: Laser-Rätsel →</button></div>
+</section>
+
+<!-- ============ 8 LASER ============ -->
+<section class="step" id="s8" data-title="Laser-Rätsel">
+  <div class="impuls"><div class="kicker">Impuls für die Lehrkraft</div><ul>
+    <li>Level 1 ist das Periskop aus Aufgabe 9: Warum knickt das Licht genau um 90° ab? (α = β = 45°)</li>
+    <li>Weitere Anwendungen: Rückspiegel, Fahrradreflektor (Katzenauge), Zahnarztspiegel.</li>
+  </ul></div>
+  <div class="intro">
+    <div class="kicker">Schritt 8 <span class="ab-tag">Aufgabe 9 + Bonus</span></div>
+    <h2>Laser-Rätsel</h2>
+    <p>Tippe auf die <b>drehbaren Spiegel</b> (mit ↻), um sie zu drehen. Jeder Spiegel steht 45° schräg – nach dem Reflexionsgesetz knickt das Licht dann genau um 90° ab. Graue Felder sind Mauern.</p>
+  </div>
+  <div class="grid">
+    <div class="stage"><span class="cap" id="lvlCap">Level 1</span><svg id="svgLaser" viewBox="0 0 560 420" aria-label="Laser-Rätsel"></svg></div>
+    <div class="card">
+      <div class="levelbar" id="lvlBar"></div>
+      <p id="lvlText"></p>
+      <p class="muted">Klicks: <b id="lvlClicks">0</b></p>
+      <div class="row"><button id="lvlReset">↺ Neu starten</button><button class="primary" id="lvlNext" hidden>Nächstes Level →</button></div>
+      <div class="fb" id="fb8"></div>
+    </div>
+  </div>
+  <div class="next"><button data-go="7">← Zurück</button><button class="primary" data-go="9">Weiter: Abschluss →</button></div>
+</section>
+
+<!-- ============ 9 ABSCHLUSS ============ -->
+<section class="step" id="s9" data-title="Abschluss">
+  <div class="impuls"><div class="kicker">Impuls für die Lehrkraft</div><ul>
+    <li>Lückentext gemeinsam auflösen. Selbstcheck auf dem AB ausfüllen lassen.</li>
+    <li>Wer „noch nicht“ angekreuzt hat, bekommt hier direkt einen Link zur passenden Seite.</li>
+  </ul></div>
+  <div class="intro">
+    <div class="kicker">Schritt 9 <span class="ab-tag">Selbstcheck</span></div>
+    <h2>Das hast du gelernt</h2>
+  </div>
+  <div class="grid even">
+    <div class="card">
+      <h3 style="margin-top:0">Lückentext</h3>
+      <div class="cloze" id="cloze"></div>
+      <div class="row"><button class="primary" id="clozeCheck">Überprüfen</button></div>
+      <div class="fb" id="fb9a"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Abschluss-Quiz</h3>
+      <div id="quiz"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="margin-top:0">Selbstcheck: Ich kann …</h3>
+    <table class="selfcheck" id="selfcheck"></table>
+  </div>
+  <div class="card" id="finalCard" style="margin-top:16px;text-align:center" hidden>
+    <div class="trophy">🏆</div><h3>Reflexions-Profi!</h3><p id="finalText"></p>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="margin-top:0">Material</h3>
+    <div class="row"><a class="dl" href="material/Arbeitsblatt_Reflexion_des_Lichts_Kl7.pdf" download>📄 Arbeitsblatt herunterladen</a><button id="btnPrint">🖨 Merkblatt drucken</button></div>
+  </div>
+  <div class="next"><button data-go="8">← Zurück</button><button id="btnReset" class="ghost">Fortschritt zurücksetzen</button></div>
+</section>
+
+<footer>Reflexion des Lichts · Physik Klasse 7 · Reihe <a href="https://jubitwo.github.io/Lichtlabor-Sehen/">Lichtlabor Sehen</a> · <a href="https://jubitwo.github.io/Schattenlabor/">Schattenlabor</a> · Der Fortschritt wird nur auf diesem Gerät gespeichert.</footer>
+
+<div class="print-sheet" id="printSheet">
+  <h1>Reflexion des Lichts – Merkblatt</h1>
+  <p>Name: ______________________ &nbsp;&nbsp; Datum: ____________</p>
+  <h2>Das Reflexionsgesetz</h2>
+  <div class="box"><b>Einfallswinkel α = Reflexionswinkel β.</b> Beide Winkel werden immer zum <b>Lot</b> gemessen, nie zum Spiegel. Einfallender Strahl, Lot und reflektierter Strahl liegen in einer Ebene. Der Lichtweg ist umkehrbar.</div>
+  <div id="printSvg"></div>
+  <h2>Glatte und raue Flächen</h2>
+  <div class="box">Glatt → <b>gerichtete Reflexion</b>, Spiegelbild. Rau → <b>diffuse Reflexion (Streuung)</b>, wir sehen die Fläche, aber kein Spiegelbild.</div>
+  <h2>Das Spiegelbild</h2>
+  <div class="box">Gleich groß, genauso weit hinter dem Spiegel wie der Gegenstand davor, seitenvertauscht, scheinbares Bild.</div>
+  <h2>Zeichnen in 5 Schritten</h2>
+  <div class="box">1. Spiegel + Schraffur · 2. Lot gestrichelt (90°) · 3. α messen · 4. β = α auf der anderen Lotseite · 5. Pfeile. <i>„Das Lot ist der Chef.“</i></div>
+</div>
+</div>
+
+<script>
+"use strict";
+/* ---------- Hilfsfunktionen ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS="http://www.w3.org/2000/svg";
+function S(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function T(parent,x,y,txt,attrs={}){const t=S("text",Object.assign({x,y,fill:"#ebe6da","font-family":"Atkinson Hyperlegible, sans-serif","font-size":18},attrs),parent);t.textContent=txt;return t;}
+const V={add:(a,b)=>({x:a.x+b.x,y:a.y+b.y}),sub:(a,b)=>({x:a.x-b.x,y:a.y-b.y}),mul:(a,k)=>({x:a.x*k,y:a.y*k}),
+  dot:(a,b)=>a.x*b.x+a.y*b.y,len:a=>Math.hypot(a.x,a.y),norm:a=>{const l=Math.hypot(a.x,a.y)||1;return{x:a.x/l,y:a.y/l}},
+  rot:(v,deg)=>{const r=deg*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return{x:v.x*c-v.y*s,y:v.x*s+v.y*c}}};
+const sAng=(a,b)=>Math.atan2(a.x*b.y-a.y*b.x,V.dot(a,b))*180/Math.PI;
+const reflect=(d,n)=>V.sub(d,V.mul(n,2*V.dot(d,n)));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const C={lamp:"#ffcf6e",refl:"#ff9fd0",mirror:"#bfe3ff",lot:"#8dbcff",muted:"#949daf",ok:"#86d9a0",bad:"#ff9a85",ink:"#ebe6da"};
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+function draggable(svg,target,onMove){let on=false;
+  target.addEventListener("pointerdown",e=>{e.preventDefault();on=true;try{target.setPointerCapture(e.pointerId)}catch(_){}onMove(svgPt(svg,e),e);});
+  target.addEventListener("pointermove",e=>{if(on)onMove(svgPt(svg,e),e);});
+  const end=()=>on=false;target.addEventListener("pointerup",end);target.addEventListener("pointercancel",end);}
+function line(g,a,b,attrs={}){return S("line",Object.assign({x1:a.x,y1:a.y,x2:b.x,y2:b.y},attrs),g);}
+function ray(g,a,b,color,w=4,arrow=true){const rg=S("g",{},g);
+  line(rg,a,b,{stroke:color,"stroke-width":w*4,"stroke-linecap":"round",opacity:.08,"data-glow":1});
+  line(rg,a,b,{stroke:color,"stroke-width":w,"stroke-linecap":"round"});
+  if(arrow){const d=V.norm(V.sub(b,a)),m=V.add(a,V.mul(V.sub(b,a),.55)),q={x:-d.y,y:d.x},s=8+w;
+    const p1=V.add(m,V.mul(d,s)),p2=V.add(V.sub(m,V.mul(d,s*.6)),V.mul(q,s*.7)),p3=V.sub(V.sub(m,V.mul(d,s*.6)),V.mul(q,s*.7));
+    S("polygon",{points:`${p1.x},${p1.y} ${p2.x},${p2.y} ${p3.x},${p3.y}`,fill:color},rg);}
+  return rg;}
+function recolor(rg,color){$$("line",rg).forEach(l=>l.setAttribute("stroke",color));$$("polygon",rg).forEach(p=>p.setAttribute("fill",color));}
+function arc(g,P,v1,v2,r,color,label,fs=20){
+  const a=V.add(P,V.mul(V.norm(v1),r)),b=V.add(P,V.mul(V.norm(v2),r)),sw=sAng(v1,v2)>0?1:0;
+  S("path",{d:`M${P.x},${P.y} L${a.x},${a.y} A${r},${r} 0 0 ${sw} ${b.x},${b.y} Z`,fill:color,opacity:.16},g);
+  S("path",{d:`M${a.x},${a.y} A${r},${r} 0 0 ${sw} ${b.x},${b.y}`,fill:"none",stroke:color,"stroke-width":2.5},g);
+  if(label){const bis=V.norm(V.add(V.norm(v1),V.norm(v2)));const lp=V.add(P,V.mul(bis,r+22));
+    T(g,lp.x,lp.y+6,label,{fill:color,"font-size":fs,"font-weight":700,"text-anchor":"middle"});}}
+function mirrorShape(g,P,t,n,half,col=C.mirror){
+  const a=V.sub(P,V.mul(t,half)),b=V.add(P,V.mul(t,half));
+  for(let i=0;i<=half*2;i+=16){const p=V.add(a,V.mul(t,i));line(g,p,V.add(V.sub(p,V.mul(n,14)),V.mul(t,-10)),{stroke:"#5d6b85","stroke-width":1.5});}
+  line(g,a,b,{stroke:col,"stroke-width":6,"stroke-linecap":"round"});
+  line(g,a,b,{stroke:"#fff","stroke-width":1.5,opacity:.7});}
+function lampShape(g,L,dir){const ang=Math.atan2(dir.y,dir.x)*180/Math.PI;const lg=S("g",{transform:`translate(${L.x},${L.y}) rotate(${ang})`},g);
+  S("circle",{cx:0,cy:0,r:34,fill:C.lamp,opacity:.12},lg);
+  S("rect",{x:-46,y:-13,width:40,height:26,rx:6,fill:"#3b4459",stroke:"#6b7690"},lg);
+  S("path",{d:"M-8,-13 L10,-20 L10,20 L-8,13 Z",fill:"#56607a",stroke:"#7a86a3"},lg);
+  S("rect",{x:9,y:-19,width:5,height:38,rx:2,fill:C.lamp},lg);return lg;}
+function eyeShape(g,x,y,rotDeg=0){const eg=S("g",{transform:`translate(${x},${y}) rotate(${rotDeg})`},g);
+  S("circle",{r:32,fill:"#fff",opacity:.05},eg);S("path",{d:"M-26,0 Q0,-22 26,0 Q0,22 -26,0 Z",fill:"#f4efe2",stroke:"#7b8496","stroke-width":2},eg);
+  S("circle",{cx:6,cy:0,r:9,fill:"#4f7fbf"},eg);S("circle",{cx:7,cy:0,r:4,fill:"#0b0d12"},eg);return eg;}
+function protractor(g,P,n,R=150){
+  const a=V.add(P,V.mul(V.rot(n,-90),R)),b=V.add(P,V.mul(V.rot(n,90),R));
+  S("path",{d:`M${a.x},${a.y} A${R},${R} 0 0 1 ${b.x},${b.y} Z`,fill:"#8dbcff",opacity:.07,stroke:"#8dbcff","stroke-opacity":.4},g);
+  for(let k=-90;k<=90;k+=5){const d=V.rot(n,k),len=k%10===0?14:7;line(g,V.add(P,V.mul(d,R-len)),V.add(P,V.mul(d,R)),{stroke:"#8dbcff","stroke-width":k%30===0?2:1,opacity:.8});
+    if(k%10===0&&Math.abs(k)<90){const lp=V.add(P,V.mul(d,R-26));T(g,lp.x,lp.y+4,Math.abs(k),{"font-size":11,fill:"#8dbcff","text-anchor":"middle","font-family":"JetBrains Mono, monospace"});}}}
+const store={get(k,d){try{const v=localStorage.getItem("reflexion7:"+k);return v?JSON.parse(v):d}catch(_){return d}},set(k,v){try{localStorage.setItem("reflexion7:"+k,JSON.stringify(v))}catch(_){}}};
+function fb(id,type,html){const e=$("#"+id);e.className="fb show "+type;e.innerHTML=html;}
+function mc(container,options,onPick){const box=$(container);box.innerHTML="";options.forEach((o,i)=>{const b=document.createElement("button");b.textContent=o.t;
+  b.onclick=()=>{$$("button",box).forEach(x=>x.classList.remove("right","wrong"));b.classList.add(o.ok?"right":"wrong");onPick(o,i);};box.appendChild(b);});}
+const num=v=>parseFloat(String(v).replace(",",".").replace(/[^\d.\-]/g,""));
+
+/* ---------- Navigation & Fortschritt ---------- */
+const steps=$$("section.step");let done=store.get("done",{});
+function markDone(n){if(!done[n]){done[n]=true;store.set("done",done);renderNav();}}
+function renderNav(){const nav=$("#steps");nav.innerHTML="";steps.forEach((s,i)=>{const b=document.createElement("button");b.setAttribute("role","tab");
+  b.innerHTML=`<span class="n"><span>${i+1}</span></span>${s.dataset.title}`;if(done[i+1])b.classList.add("done");
+  b.setAttribute("aria-selected",s.classList.contains("active"));b.onclick=()=>go(i+1);nav.appendChild(b);});
+  $("#progBar").style.width=(Object.keys(done).length/steps.length*100)+"%";}
+function go(n,push=true){n=clamp(n,1,steps.length);steps.forEach((s,i)=>s.classList.toggle("active",i===n-1));renderNav();
+  if(push)history.replaceState(null,"","#schritt"+n);store.set("last",n);
+  const tab=$$("#steps button")[n-1];if(tab)tab.scrollIntoView({block:"nearest",inline:"center"});}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;go(+b.dataset.go);window.scrollTo({top:$("#steps").offsetTop-10});});
+const presentBtn=$("#btnPresent");
+function setPresent(on){document.body.classList.toggle("present",on);presentBtn.setAttribute("aria-pressed",on);store.set("present",on);}
+presentBtn.onclick=()=>setPresent(!document.body.classList.contains("present"));
+$("#btnFull").onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.();};
+document.addEventListener("keydown",e=>{const tag=(e.target.tagName||"").toLowerCase();if(["input","select","textarea"].includes(tag)||e.target.closest?.("svg"))return;
+  if(e.key==="p"||e.key==="P")setPresent(!document.body.classList.contains("present"));
+  if(document.body.classList.contains("present")){const cur=steps.findIndex(s=>s.classList.contains("active"))+1;
+    if(e.key==="ArrowRight"||e.key==="PageDown"){go(cur+1);e.preventDefault();}if(e.key==="ArrowLeft"||e.key==="PageUp"){go(cur-1);e.preventDefault();}}});
+
+/* =========================================================
+   1 EINSTIEG: Verkehrsspiegel an der Ausfahrt
+   ========================================================= */
+(function(){
+  const svg=$("#svgCorner"),g=S("g",{},svg);const M={x:380,y:46},E={x:352,y:300};
+  const st={m:0,cx:130,seen:false,mc:false};
+  function car(parent,x,y,rot,col,label){const cg=S("g",{transform:`translate(${x},${y}) rotate(${rot})`},parent);
+    S("rect",{x:-36,y:-19,width:72,height:38,rx:10,fill:col,stroke:"#0008","stroke-width":2},cg);
+    S("rect",{x:6,y:-15,width:16,height:30,rx:4,fill:"#0b1220",opacity:.75},cg);S("rect",{x:-26,y:-15,width:12,height:30,rx:3,fill:"#0b1220",opacity:.55},cg);
+    S("rect",{x:32,y:-16,width:5,height:8,rx:2,fill:"#fff5c0"},cg);S("rect",{x:32,y:8,width:5,height:8,rx:2,fill:"#fff5c0"},cg);
+    if(label)T(parent,x,y+44,label,{"text-anchor":"middle","font-size":14,fill:C.muted});return cg;}
+  function draw(){g.innerHTML="";
+    S("rect",{x:0,y:0,width:800,height:460,fill:"#1a2416"},g);
+    S("rect",{x:0,y:70,width:800,height:150,fill:"#2b2f36"},g);
+    for(let x=10;x<800;x+=60)S("rect",{x,y:143,width:32,height:4,fill:"#d9d4c4",opacity:.7},g);
+    S("rect",{x:310,y:220,width:90,height:240,fill:"#2b2f36"},g);
+    S("rect",{x:0,y:220,width:310,height:240,fill:"#5a4a3f"},g);S("rect",{x:0,y:220,width:310,height:240,fill:"url(#roof)"},g);
+    T(g,150,350,"Haus",{"text-anchor":"middle",fill:"#e6d5c3","font-size":22,"font-weight":700});
+    S("rect",{x:400,y:220,width:400,height:240,fill:"#26331f"},g);T(g,600,350,"Hecke",{"text-anchor":"middle",fill:"#86a876","font-size":18});
+    S("rect",{x:0,y:0,width:800,height:70,fill:"#26331f"},g);
+    const t=V.rot({x:1,y:0},st.m),n=V.rot(t,90);
+    const C0={x:st.cx,y:120};
+    car(g,C0.x,C0.y,0,"#e5534b");const eg=car(g,355,330,-90,"#4a86d9");
+    // direkte Sichtlinie
+    const blocked=true;line(g,E,C0,{stroke:C.bad,"stroke-width":2,"stroke-dasharray":"6 7",opacity:.8});
+    const mid={x:(E.x+C0.x)/2,y:(E.y+C0.y)/2};T(g,mid.x-18,mid.y+28,"✗",{fill:C.bad,"font-size":24,"font-weight":700});
+    // Lichtweg Auto → Spiegel → ?
+    const din=V.norm(V.sub(M,C0));let ok=false;
+    if(V.dot(din,n)<0){const r=reflect(din,n);ray(g,C0,M,C.lamp,3.5);
+      const toE=V.sub(E,M),s=V.dot(toE,r),dist=Math.abs(r.x*toE.y-r.y*toE.x);ok=s>0&&dist<28;
+      const end=ok?E:V.add(M,V.mul(r,520));ray(g,M,end,ok?C.ok:C.refl,3.5);
+      if(ok){S("circle",{cx:E.x,cy:E.y,r:26,fill:C.ok,opacity:.3},g);line(g,M,V.add(M,V.mul(n,120)),{stroke:C.lot,"stroke-width":2,"stroke-dasharray":"7 6"});T(g,V.add(M,V.mul(n,132)).x-8,V.add(M,V.mul(n,132)).y,"Lot",{fill:C.lot,"font-size":14,"font-weight":700});}}
+    // Spiegel
+    S("line",{x1:M.x,y1:M.y,x2:M.x,y2:M.y-30,stroke:"#9aa3b5","stroke-width":5},g);
+    mirrorShape(g,M,t,n,46,"#ffb347");
+    S("circle",{cx:E.x,cy:E.y,r:5,fill:"#fff"},g);T(g,E.x+14,E.y+5,"Fahrer",{"font-size":14,fill:"#fff"});
+    T(g,M.x+60,M.y+4,"Verkehrsspiegel",{"font-size":14,fill:"#ffb347"});
+    const hit=S("rect",{x:C0.x-45,y:C0.y-30,width:90,height:60,fill:"transparent",style:"cursor:grab"},g);
+    hit.addEventListener("pointerdown",e=>{e.preventDefault();dragCar=true;try{svg.setPointerCapture(e.pointerId)}catch(_){} });
+    const s=$("#cornerStatus");$("#cornerMLbl").textContent=st.m+"°";
+    if(ok){s.className="fb show ok sight";s.innerHTML="✅ Jetzt sieht der Fahrer das rote Auto im Spiegel! Das Licht vom Auto wird am Spiegel <b>zurückgeworfen</b> und ändert seine Richtung.";st.seen=true;check();}
+    else{s.className="fb show bad sight";s.innerHTML="❌ Der Fahrer sieht das rote Auto nicht. Die Hausecke versperrt die direkte Sicht – und das Licht vom Spiegel geht am Fahrer vorbei.";}}
+  let dragCar=false;
+  svg.addEventListener("pointermove",e=>{if(!dragCar)return;st.cx=clamp(Math.round(svgPt(svg,e).x),50,230);draw();});
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>svg.addEventListener(ev,()=>dragCar=false));
+  const defs=S("defs",{},svg);const pat=S("pattern",{id:"roof",width:24,height:24,patternUnits:"userSpaceOnUse"},defs);S("path",{d:"M0,24 L24,0",stroke:"#6b594c","stroke-width":3},pat);
+  svg.insertBefore(defs,g);
+  $("#cornerM").oninput=e=>{st.m=+e.target.value;draw();};
+  mc("#mc1",[{t:"Das Licht wird vom Spiegel verschluckt.",ok:false},{t:"Das Licht wird zurückgeworfen und ändert dabei seine Richtung.",ok:true},{t:"Das Licht geht durch den Spiegel hindurch.",ok:false}],
+    o=>{if(o.ok){fb("fb1","ok","Gute Vermutung! Licht wird am Spiegel zurückgeworfen (<b>reflektiert</b>) und ändert dabei seine Richtung. Nach welcher Regel? Das findest du heraus!");st.mc=true;check();}
+      else fb("fb1","bad","Schau dir die Simulation an: Wo bleibt das Licht, wenn es auf den Spiegel trifft?");});
+  function check(){if(st.seen&&st.mc)markDone(1);}
+  draw();
+})();
+
+/* =========================================================
+   2 BEGRIFFE: Nachfahren, Begriffskarten, Beschriften
+   ========================================================= */
+(function(){
+  const RED="#ff6b6b",BLUE="#5aa9ff",GREEN="#5fd17a",GREY="#7d8698";
+  const svg=$("#svgColor"),g=S("g",{},svg),P={x:400,y:310},t={x:1,y:0},n={x:0,y:-1};
+  mirrorShape(g,P,t,n,320);T(g,700,300,"Spiegel",{fill:C.mirror,"font-size":16});
+  const L=V.add(P,V.mul(V.rot(n,-42),260)),E=V.add(P,V.mul(V.rot(n,42),260));
+  const parts={in:ray(g,L,P,GREY,5),out:ray(g,P,E,GREY,5),lot:line(g,{x:400,y:320},{x:400,y:40},{stroke:GREY,"stroke-width":4,"stroke-dasharray":"12 9"})};
+  arc(g,P,n,V.sub(L,P),70,"#b9a6ff","α");arc(g,P,n,V.sub(E,P),70,"#ffb98a","β");
+  S("circle",{cx:P.x,cy:P.y,r:6,fill:"#fff"},g);
+  const col={in:null,out:null,lot:null};let cur=RED;
+  const hits={in:[L,P],out:[P,E],lot:[{x:400,y:320},{x:400,y:40}]};
+  Object.keys(hits).forEach(k=>{const [a,b]=hits[k];const h=line(g,a,b,{stroke:"transparent","stroke-width":34,style:"cursor:pointer","stroke-linecap":"round"});
+    h.addEventListener("click",()=>{col[k]=cur;if(k==="lot")parts.lot.setAttribute("stroke",cur);else recolor(parts[k],cur);$("#fb2a").className="fb";});});
+  $$("#palette button").forEach(b=>b.onclick=()=>{cur=b.dataset.c;$$("#palette button").forEach(x=>x.setAttribute("aria-pressed",x===b));});
+  let colOK=false,labOK=false;
+  $("#colorCheck").onclick=()=>{const want={in:RED,out:BLUE,lot:GREEN},names={in:"einfallende Strahl",out:"reflektierte Strahl",lot:"Lot"};
+    const wrong=Object.keys(want).filter(k=>col[k]!==want[k]);
+    if(!wrong.length){fb("fb2a","ok","Richtig nachgefahren! Der einfallende Strahl läuft <b>zum</b> Spiegel hin, der reflektierte Strahl <b>vom</b> Spiegel weg – achte auf die Pfeile.");colOK=true;fin();}
+    else fb("fb2a","bad","Noch nicht ganz: Der "+wrong.map(k=>names[k]).join(" und der ")+" hat noch nicht die richtige Farbe. Tipp: Die Pfeile zeigen, wohin das Licht läuft.");};
+  // Begriffskarten
+  const terms=[["einfallender Strahl","Lichtstrahl, der auf den Spiegel trifft"],["reflektierter Strahl","Lichtstrahl, der vom Spiegel zurückgeworfen wird"],["Auftreffpunkt","Stelle, an der der Strahl den Spiegel trifft"],
+    ["Einfallslot (Lot)","gedachte Hilfslinie, die im Auftreffpunkt senkrecht (90°) auf dem Spiegel steht"],["Einfallswinkel α (Alpha)","Winkel zwischen Lot und einfallendem Strahl"],["Reflexionswinkel β (Beta)","Winkel zwischen Lot und reflektiertem Strahl"]];
+  const fl=$("#flip");terms.forEach(([a,b])=>{const x=document.createElement("button");x.setAttribute("aria-expanded","false");x.innerHTML=`<b>${a}</b><span>Antippen zum Aufdecken</span>`;
+    x.onclick=()=>{const o=x.getAttribute("aria-expanded")==="true";x.setAttribute("aria-expanded",!o);$("span",x).textContent=o?"Antippen zum Aufdecken":b;};fl.appendChild(x);});
+  // Beschriften
+  const sv=$("#svgLabel"),h=S("g",{},sv),Q={x:400,y:320};
+  mirrorShape(h,Q,t,n,320);line(h,{x:400,y:330},{x:400,y:60},{stroke:C.lot,"stroke-width":2.5,"stroke-dasharray":"10 8"});
+  const L2=V.add(Q,V.mul(V.rot(n,-40),260)),E2=V.add(Q,V.mul(V.rot(n,40),260));
+  ray(h,L2,Q,C.lamp,4);ray(h,Q,E2,C.refl,4);arc(h,Q,n,V.sub(L2,Q),75,C.lamp,"");arc(h,Q,n,V.sub(E2,Q),75,C.refl,"");S("circle",{cx:Q.x,cy:Q.y,r:6,fill:"#fff"},h);
+  const names=["Spiegel","Einfallslot","einfallender Strahl","reflektierter Strahl","Einfallswinkel α","Reflexionswinkel β","Auftreffpunkt"];
+  const marks=[{x:650,y:350},{x:430,y:85},V.add(V.mul(V.add(L2,Q),.5),{x:-34,y:-8}),V.add(V.mul(V.add(E2,Q),.5),{x:34,y:-8}),V.add(Q,V.mul(V.rot(n,-20),112)),V.add(Q,V.mul(V.rot(n,20),112)),{x:430,y:360}];
+  line(h,{x:418,y:350},Q,{stroke:C.lot,"stroke-width":1.5});
+  const order=[3,6,0,5,1,4,2];
+  order.forEach((mi,i)=>{const m=marks[mi];S("circle",{cx:m.x,cy:m.y,r:16,fill:C.lot},h);T(h,m.x,m.y+6,i+1,{"text-anchor":"middle",fill:"#0b1426","font-weight":700,"font-size":17});});
+  const list=$("#labelList"),sorted=[...names].sort((a,b)=>a.localeCompare(b,"de"));
+  order.forEach((mi,i)=>{const s=document.createElement("span");s.className="num";s.textContent=i+1;list.appendChild(s);
+    const sel=document.createElement("select");sel.dataset.ans=names[mi];sel.innerHTML='<option value="">– bitte wählen –</option>'+sorted.map(x=>`<option>${x}</option>`).join("");
+    sel.setAttribute("aria-label","Begriff für Nummer "+(i+1));sel.onchange=()=>sel.classList.remove("ok","bad");list.appendChild(sel);});
+  $("#btnLabelCheck").onclick=()=>{let r=0;$$("#labelList select").forEach(s=>{const ok=s.value===s.dataset.ans;s.classList.toggle("ok",ok);s.classList.toggle("bad",!ok);if(ok)r++;});
+    if(r===names.length){fb("fb2b","ok","Alles richtig beschriftet! 🎉");labOK=true;fin();}else fb("fb2b","bad",`${r} von ${names.length} richtig. Tipp: Die Winkel liegen immer zwischen einem Strahl und dem Lot.`);};
+  function fin(){if(colOK&&labOK)markDone(2);}
+})();
+
+/* =========================================================
+   3 VERSUCH: virtuelle optische Scheibe + Messreihe
+   ========================================================= */
+(function(){
+  const svg=$("#svgLab"),g=S("g",{},svg);const P={x:400,y:330},R=250;
+  const st={phi:-20,lot:true,ang:true,prot:true,hide:false,rev:false};
+  const vals=[20,30,45,60,75];let meas=store.get("meas",{});
+  function draw(){g.innerHTML="";const t={x:1,y:0},n={x:0,y:-1};
+    if(st.prot)protractor(g,P,n,185);
+    mirrorShape(g,P,t,n,300);
+    if(st.lot){line(g,V.sub(P,V.mul(n,50)),V.add(P,V.mul(n,250)),{stroke:C.lot,"stroke-width":2.5,"stroke-dasharray":"10 8"});
+      T(g,P.x+8,P.y-252,"Lot (0°)",{fill:C.lot,"font-size":16,"font-weight":700});
+      const a=V.add(P,V.mul(t,18)),b=V.add(a,V.mul(n,18)),c=V.add(P,V.mul(n,18));S("path",{d:`M${a.x},${a.y} L${b.x},${b.y} L${c.x},${c.y}`,fill:"none",stroke:C.lot,"stroke-width":1.5},g);}
+    const phiL=st.rev?-st.phi:st.phi;
+    const L=V.add(P,V.mul(V.rot(n,phiL),R)),din=V.norm(V.sub(P,L)),out=reflect(din,n),E=V.add(P,V.mul(out,R));
+    const alpha=Math.abs(sAng(n,V.sub(L,P))),beta=Math.abs(sAng(n,out));
+    ray(g,L,P,C.lamp,4);
+    if(!st.hide)ray(g,P,E,C.refl,4);else T(g,P.x,40,"Wohin wird das Licht reflektiert?",{"text-anchor":"middle",fill:C.refl,"font-size":22,"font-weight":700});
+    if(st.ang&&alpha>1.5){arc(g,P,n,V.sub(L,P),70,C.lamp,"α");if(!st.hide)arc(g,P,n,out,92,C.refl,"β");}
+    S("circle",{cx:P.x,cy:P.y,r:5,fill:"#fff"},g);lampShape(g,L,din);
+    if(st.rev)T(g,P.x,425,"Lichtweg umgekehrt: Die Lampe steht jetzt dort, wohin vorher das Licht ging.",{"text-anchor":"middle",fill:C.muted,"font-size":15});
+    $("#valA").textContent=Math.round(alpha)+"°";$("#valB").textContent=st.hide?"?":Math.round(beta)+"°";st._a=Math.round(alpha);st._b=Math.round(beta);}
+  draggable(svg,svg,p=>{st.phi=clamp(Math.round(sAng({x:0,y:-1},V.sub(p,P))),-85,85);if(st.rev)st.phi=-st.phi;$("#labPhi").value=st.phi;draw();});
+  svg.setAttribute("tabindex","0");
+  svg.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowDown")st.phi=clamp(st.phi-1,-85,85);else if(e.key==="ArrowRight"||e.key==="ArrowUp")st.phi=clamp(st.phi+1,-85,85);else return;e.preventDefault();$("#labPhi").value=st.phi;draw();});
+  $("#labPhi").oninput=e=>{st.phi=+e.target.value;draw();};
+  $$("#labTog button[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;st[k]=!st[k];b.setAttribute("aria-pressed",st[k]);draw();});
+  $("#btnRev").onclick=()=>{st.rev=!st.rev;$("#btnRev").setAttribute("aria-pressed",st.rev);draw();};
+  const q=$("#quick");vals.forEach(v=>{const b=document.createElement("button");b.textContent="α = "+v+"°";b.onclick=()=>{st.phi=-v;st.rev=false;$("#btnRev").setAttribute("aria-pressed",false);$("#labPhi").value=st.phi;draw();};q.appendChild(b);});
+  function renderMeas(){$("#measBody").innerHTML=`<tr><th>α</th>${vals.map(v=>`<td class="ca">${v}°</td>`).join("")}</tr><tr><th>β</th>${vals.map(v=>meas[v]!=null?`<td class="filled">${meas[v]}°</td>`:'<td class="empty">…</td>').join("")}</tr>`;
+    const full=vals.every(v=>meas[v]!=null);$("#auswHint").textContent=full?"Alle Messwerte eingetragen – jetzt auswerten!":`Noch ${vals.filter(v=>meas[v]==null).length} Messwert(e) eintragen.`;return full;}
+  $("#btnMeasure").onclick=()=>{if(st.hide)return fb("fb3m","info","Decke zuerst den reflektierten Strahl auf (🙈 β verbergen ausschalten), dann kannst du β ablesen.");
+    if(!vals.includes(st._a))return fb("fb3m","info",`α = ${st._a}° steht nicht in der Tabelle. Nutze die Schnellwahl oder stelle 20°, 30°, 45°, 60° oder 75° ein.`);
+    meas[st._a]=st._b;store.set("meas",meas);const full=renderMeas();fb("fb3m","ok",`Eingetragen: α = ${st._a}° → β = ${st._b}°.`+(full?" Tabelle vollständig!":""));};
+  mc("#mc3",[{t:"β ist immer größer als α.",ok:false},{t:"Einfallswinkel und Reflexionswinkel sind gleich groß.",ok:true},{t:"β ist immer 90°.",ok:false},{t:"Es gibt keinen Zusammenhang.",ok:false}],
+    o=>{if(!vals.every(v=>meas[v]!=null)){fb("fb3","info","Trage zuerst alle fünf Messwerte ein – erst messen, dann auswerten!");return;}
+      if(o.ok){fb("fb3","ok","Genau! Das ist das <b>Reflexionsgesetz</b>. Im echten Versuch sind kleine Abweichungen (±2°) normal.");$("#merk3").hidden=false;markDone(3);}
+      else fb("fb3","bad","Vergleiche die beiden Zeilen deiner Tabelle Spalte für Spalte.");});
+  $("#showMerk").onclick=()=>{$("#merk3").hidden=false;$("#merk3").scrollIntoView({behavior:"smooth",block:"center"});};
+  renderMeas();draw();
+})();
+
+/* =========================================================
+   4 GLATT / RAU
+   ========================================================= */
+(function(){
+  const svg=$("#svgRough"),g=S("g",{},svg),slider=$("#rough");const MY=330;let lots=false;
+  const h=(x,r)=>MY+r*(9*Math.sin(.045*x+1)+6*Math.sin(.11*x+2.3)+4*Math.sin(.27*x+.7)+2.5*Math.sin(.6*x+4));
+  const dh=(x,r)=>r*(9*.045*Math.cos(.045*x+1)+6*.11*Math.cos(.11*x+2.3)+4*.27*Math.cos(.27*x+.7)+2.5*.6*Math.cos(.6*x+4));
+  function draw(){const r=slider.value/100*2.2;g.innerHTML="";
+    let d=`M40,${h(40,r)}`;for(let x=40;x<=760;x+=3)d+=` L${x},${h(x,r)}`;d+=" L760,430 L40,430 Z";
+    const glatt=r<.15;S("path",{d,fill:glatt?"#2a3a4e":"#4a4136",stroke:glatt?C.mirror:"#c9b79a","stroke-width":glatt?4:2.5},g);
+    T(g,400,410,glatt?"Spiegel (glatt)":r<1?"leicht raue Fläche":"raue Fläche (z. B. Papier unter der Lupe)",{"text-anchor":"middle",fill:C.muted,"font-size":16});
+    const din=V.norm({x:Math.sin(40*Math.PI/180),y:Math.cos(40*Math.PI/180)});
+    for(let i=0;i<9;i++){const x=250+i*30,P={x,y:h(x,r)},A=V.sub(P,V.mul(din,300));const n=V.norm({x:dh(x,r),y:-1});let out=reflect(din,n);if(out.y>-.12){out.y=-.12;out=V.norm(out);}
+      if(lots)line(g,P,V.add(P,V.mul(n,60)),{stroke:C.lot,"stroke-width":2,"stroke-dasharray":"5 4"});
+      ray(g,A,P,C.lamp,3);ray(g,P,V.add(P,V.mul(out,250)),C.refl,3);}
+    const e=$("#roughExp"),lbl=$("#roughLbl");
+    if(glatt){lbl.textContent="spiegelglatt";e.innerHTML="<b>Gerichtete Reflexion:</b> Alle Strahlen werden in dieselbe Richtung zurückgeworfen und bleiben parallel. So entsteht ein Spiegelbild.";}
+    else if(r<1){lbl.textContent="etwas rau";e.innerHTML="Die Strahlen laufen schon etwas auseinander. Das Bild wird unscharf – wie bei einer matten Metallfläche.";}
+    else{lbl.textContent="rau";e.innerHTML="<b>Diffuse Reflexion (Streuung):</b> An jeder Stelle gilt α = β – aber jede Stelle ist anders geneigt. Das Licht geht in viele Richtungen. Kein Spiegelbild, aber man sieht die Fläche von überall."+(lots?"":" <i>Tipp: Lote einblenden!</i>");}}
+  slider.addEventListener("input",draw);$("#roughLot").onclick=e=>{lots=!lots;e.currentTarget.setAttribute("aria-pressed",lots);draw();};draw();
+  const ab=[["glatte Alufolie","g"],["zerknitterte Alufolie","d"],["Tafel","d"],["Schaufensterscheibe","g"],["Heftseite","d"]];
+  const bonus=[["Spiegel","g"],["ruhige Wasseroberfläche","g"],["polierter Löffel","g"],["T-Shirt","d"],["Hauswand","d"]];
+  const pool=$("#pool");let sel=null,placed=0;const total=ab.length+bonus.length;
+  [...ab.map(x=>[...x,1]),...bonus.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>[...v[1],0])].forEach(([t,k,isAB])=>{const b=document.createElement("button");b.className="chip";b.innerHTML=t+(isAB?' <span class="ab-tag">AB</span>':"");b.dataset.k=k;b.dataset.t=t;
+    b.onclick=()=>{if(b.classList.contains("ok"))return;$$(".chip.sel").forEach(c=>c.classList.remove("sel"));b.classList.add("sel");sel=b;};pool.appendChild(b);});
+  $$(".bin").forEach(bin=>bin.addEventListener("click",()=>{if(!sel)return fb("fbSort","info","Tippe zuerst auf eine Karte oben.");
+    if(sel.dataset.k===bin.dataset.bin){sel.classList.remove("sel");sel.classList.add("ok");$(".items",bin).appendChild(sel);placed++;
+      const extra={"zerknitterte Alufolie":" Gleiches Material wie glatte Alufolie – aber die Oberfläche ist jetzt rau!","Tafel":" Die Tafel soll man von jedem Platz sehen – deshalb ist sie matt.","Schaufensterscheibe":" Deshalb sieht man sich manchmal im Schaufenster."}[sel.dataset.t]||"";
+      fb("fbSort","ok",`Richtig! ${placed} von ${total} sortiert.${extra}`);sel=null;
+      if(placed===total){fb("fbSort","ok","Super, alles richtig! Entscheidend ist nicht das Material, sondern ob die <b>Oberfläche glatt oder rau</b> ist. Übertrage Aufgabe 2 aufs Arbeitsblatt.");markDone(4);}}
+    else{const s=sel;s.classList.add("shake");setTimeout(()=>s.classList.remove("shake"),400);fb("fbSort","bad",`„${s.dataset.t}“ passt nicht hierher. Frage dich: Kann ich mich darin spiegeln?`);}}));
+})();
+
+/* =========================================================
+   5 SPIEGELBILD
+   ========================================================= */
+(function(){
+  const svg=$("#svgImg"),g=S("g",{},svg),MX=470,TOP=40,BOT=400,BASE=360;
+  const st={ox:250,ex:110,ey:150,rays:true,dist:true,img:true,screen:false};let qOK=false,a3OK=false;
+  function flag(parent,x,mirror){const fg=S("g",{transform:mirror?`translate(${2*MX},0) scale(-1,1)`:""},parent);if(mirror)fg.setAttribute("opacity",".55");
+    S("rect",{x:x-4,y:BASE-130,width:8,height:130,rx:3,fill:"#c9b79a"},fg);S("polygon",{points:`${x+4},${BASE-130} ${x+64},${BASE-112} ${x+4},${BASE-94}`,fill:"#ff7a5c"},fg);
+    S("rect",{x:x-26,y:BASE-80,width:52,height:44,rx:6,fill:"#e9e2cf",stroke:"#8b8170"},fg);
+    T(fg,x,BASE-47,"R",{"text-anchor":"middle",fill:"#1b2330","font-size":32,"font-weight":800,"font-family":"Bricolage Grotesque, sans-serif"});
+    S("ellipse",{cx:x,cy:BASE,rx:24,ry:5,fill:"#000",opacity:.35},fg);return fg;}
+  function draw(){g.innerHTML="";
+    S("rect",{x:MX,y:TOP,width:330,height:BOT-TOP,fill:"#11161f"},g);T(g,MX+165,TOP+28,"hinter dem Spiegel",{"text-anchor":"middle",fill:"#566079","font-size":15});
+    line(g,{x:20,y:BASE},{x:MX,y:BASE},{stroke:"#3a4458","stroke-width":2});
+    for(let y=TOP;y<=BOT;y+=16)line(g,{x:MX,y},{x:MX+12,y:y+10},{stroke:"#5d6b85","stroke-width":1.5});
+    line(g,{x:MX,y:TOP},{x:MX,y:BOT},{stroke:C.mirror,"stroke-width":6,"stroke-linecap":"round"});T(g,MX,TOP-12,"Spiegel",{"text-anchor":"middle",fill:C.mirror,"font-size":16,"font-weight":700});
+    const ix=2*MX-st.ox;
+    if(st.screen){S("rect",{x:ix-6,y:TOP+40,width:12,height:BASE-TOP-40,fill:"#e8e3d6",opacity:.9},g);T(g,ix,TOP+34,"Schirm: bleibt dunkel!",{"text-anchor":"middle",fill:"#e8e3d6","font-size":14});}
+    if(st.img&&!st.screen)flag(g,st.ox,true);
+    flag(g,st.ox,false);
+    const hit=S("rect",{x:st.ox-40,y:BASE-140,width:110,height:150,fill:"transparent",style:"cursor:grab"},g);
+    const E={x:st.ex,y:st.ey};
+    if(st.rays){[{x:st.ox+64,y:BASE-112},{x:st.ox,y:BASE}].forEach((Q,i)=>{const Qi={x:2*MX-Q.x,y:Q.y};const s=(MX-E.x)/(Qi.x-E.x),M={x:MX,y:E.y+(Qi.y-E.y)*s};if(M.y<TOP||M.y>BOT)return;
+      const col=i?"#ffe3a3":C.lamp;ray(g,Q,M,col,3);ray(g,M,{x:E.x+8,y:E.y},col,3);if(st.img)line(g,M,Qi,{stroke:col,"stroke-width":2.5,"stroke-dasharray":"7 7",opacity:.7});});}
+    const cm=((MX-st.ox)/10).toFixed(1).replace(".",",")+" cm";
+    if(st.dist){const y=BASE+24;[[st.ox,MX,C.lamp],[MX,ix,C.refl]].forEach(([a,b,c],i)=>{if(i&&!st.img)return;line(g,{x:a,y},{x:b,y},{stroke:c,"stroke-width":2});
+      line(g,{x:a,y:y-7},{x:a,y:y+7},{stroke:c,"stroke-width":2});line(g,{x:b,y:y-7},{x:b,y:y+7},{stroke:c,"stroke-width":2});T(g,(a+b)/2,y+24,cm,{"text-anchor":"middle",fill:c,"font-size":15,"font-weight":700});});}
+    const ey=eyeShape(g,st.ex,st.ey);ey.style.cursor="grab";
+    $("#valG").textContent=cm;$("#valBild").textContent=st.img?cm:"?";
+    hit.addEventListener("pointerdown",e=>{e.preventDefault();dragObj=true;});ey.addEventListener("pointerdown",e=>{e.preventDefault();dragEye=true;});}
+  let dragObj=false,dragEye=false;
+  svg.addEventListener("pointermove",e=>{if(!dragObj&&!dragEye)return;const p=svgPt(svg,e);if(dragObj)st.ox=clamp(Math.round(p.x-20),60,MX-80);if(dragEye){st.ex=clamp(Math.round(p.x),40,MX-40);st.ey=clamp(Math.round(p.y),60,BASE-10);}draw();});
+  svg.addEventListener("pointerdown",e=>{try{svg.setPointerCapture(e.pointerId)}catch(_){}});
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>svg.addEventListener(ev,()=>{dragObj=dragEye=false;}));
+  $$("#imgTog button").forEach(b=>b.onclick=()=>{const k=b.dataset.k;st[k]=!st[k];b.setAttribute("aria-pressed",st[k]);draw();});
+  const qs=[["Das Bild ist genauso groß wie der Gegenstand.",true],["Das Bild liegt direkt auf der Spiegelfläche.",false],["Das Bild ist genauso weit hinter dem Spiegel wie der Gegenstand davor.",true],
+    ["Das Bild ist seitenvertauscht: Hebst du die rechte Hand, hebt dein Spiegelbild die linke.",true],["Das Bild steht auf dem Kopf.",false],["Mit einem Schirm hinter dem Spiegel kann man das Bild auffangen.",false]];
+  $("#imgQuiz").innerHTML=qs.map(q=>`<label class="check"><input type="checkbox" data-ok="${q[1]}"><span>${q[0]}</span></label>`).join("");
+  $$("#imgQuiz input").forEach(c=>c.onchange=()=>c.parentElement.classList.remove("ok","bad"));
+  $("#imgCheck").onclick=()=>{let r=0;$$("#imgQuiz input").forEach(c=>{const ok=c.checked===(c.dataset.ok==="true");c.parentElement.classList.toggle("ok",ok);c.parentElement.classList.toggle("bad",!ok);if(ok)r++;});
+    if(r===qs.length){fb("fb5","ok","Perfekt! Alle Aussagen richtig beurteilt.");qOK=true;fin();}else fb("fb5","bad",`${r} von ${qs.length} richtig beurteilt. Probiere „Schirm hinter den Spiegel“ und schau dir das „R“ genau an!`);};
+  $("#a3c").onclick=()=>{const v=num($("#a3").value);if(Math.abs(v-3)<.01){fb("fbA3","ok","Richtig: 3 m – du stehst 1,5 m vor dem Spiegel, dein Bild ist 1,5 m dahinter.");a3OK=true;fin();}
+    else if(Math.abs(v-1.5)<.01)fb("fbA3","bad","Das ist der Abstand vom Spiegel zum Bild. Gefragt ist der Abstand von <b>dir</b> zu deinem Bild.");
+    else fb("fbA3","bad","Noch nicht. Tipp: Wie weit ist das Bild hinter dem Spiegel? Rechne beide Strecken zusammen.");};
+  function fin(){if(qOK&&a3OK)markDone(5);}
+  draw();
+})();
+
+/* =========================================================
+   6 ZEICHNEN: Konstruktion + Aufgaben + typischer Fehler
+   ========================================================= */
+(function(){
+  // Konstruktion in 5 Schritten
+  const svg=$("#svgBuild"),g=S("g",{},svg),P={x:400,y:320},t={x:1,y:0},n={x:0,y:-1};let k=0;
+  const L=V.add(P,V.mul(V.rot(n,-40),260)),E=V.add(P,V.mul(V.rot(n,40),260));
+  function draw(){g.innerHTML="";
+    if(k>=1)mirrorShape(g,P,t,n,320);else line(g,{x:80,y:320},{x:720,y:320},{stroke:"#3a4458","stroke-width":2,"stroke-dasharray":"4 6"});
+    if(k>=2){line(g,{x:400,y:330},{x:400,y:60},{stroke:C.lot,"stroke-width":2.5,"stroke-dasharray":"10 8"});const a={x:418,y:320},b={x:418,y:302},c={x:400,y:302};
+      S("path",{d:`M${a.x},${a.y} L${b.x},${b.y} L${c.x},${c.y}`,fill:"none",stroke:C.lot,"stroke-width":2},g);T(g,408,52,"Lot",{fill:C.lot,"font-size":17,"font-weight":700});
+      if(k===2)T(g,430,300,"90°",{fill:C.lot,"font-size":16});}
+    if(k===3||k===4)protractor(g,P,n,170);
+    ray(g,L,P,C.lamp,4,k>=5);T(g,L.x-10,L.y-14,"einfallender Strahl",{fill:C.lamp,"font-size":15});
+    if(k>=3)arc(g,P,n,V.sub(L,P),70,C.lamp,"α = 40°",17);
+    if(k>=4){arc(g,P,n,V.sub(E,P),70,C.refl,"β = 40°",17);ray(g,P,E,C.refl,4,k>=5);T(g,E.x-140,E.y-14,"reflektierter Strahl",{fill:C.refl,"font-size":15});}
+    S("circle",{cx:P.x,cy:P.y,r:5,fill:"#fff"},g);
+    $("#buildCap").textContent=k===0?"Gegeben: einfallender Strahl mit 40° zum Lot":`Schritt ${k} von 5`;
+    $$("#buildList li").forEach((li,i)=>{li.classList.toggle("cur",i===k-1);li.classList.toggle("past",i<k-1);});
+    $("#buildNext").textContent=k>=5?"Fertig ✓":"Nächster Schritt ▶";$("#buildPrev").disabled=k===0;}
+  $("#buildNext").onclick=()=>{if(k<5){k++;draw();}};$("#buildPrev").onclick=()=>{if(k>0){k--;draw();}};draw();
+  // typischer Fehler
+  const m=$("#svgMistake"),q={x:260,y:210};mirrorShape(m,q,t,n,240);line(m,q,{x:260,y:20},{stroke:C.lot,"stroke-width":2,"stroke-dasharray":"8 6"});
+  T(m,268,34,"Lot",{fill:C.lot,"font-size":15,"font-weight":700});const Lm=V.add(q,V.mul(V.rot(n,-40),190));ray(m,Lm,q,C.lamp,3.5);
+  arc(m,q,n,V.sub(Lm,q),70,C.ok,"40° ✓",17);arc(m,q,{x:-1,y:0},V.sub(Lm,q),120,C.bad,"50° ✗",17);
+  // Aufgaben
+  const sv=$("#svgTask"),h=S("g",{},sv),Q={x:400,y:330},R=240;
+  const tasks=[{m:0,phi:-40},{m:0,phi:55},{m:0,phi:0},{m:15,phi:-25},{m:-25,phi:35}];
+  const texts=["Das ist Aufgabe 5 vom Arbeitsblatt: α = 40°. Stelle den reflektierten Strahl ein.","Jetzt kommt das Licht von rechts – und flacher.","Das Licht fällt genau senkrecht auf den Spiegel. Wohin wird es reflektiert?",
+    "Der Spiegel ist gekippt! Achte darauf, wo das Lot jetzt steht.","Letzte Aufgabe: anders gekippter Spiegel, Licht von rechts."];
+  const st={i:0,psi:20,prot:false,tries:0,solved:store.get("tasks",[])};
+  const geo=()=>{const kk=tasks[st.i],tt=V.rot({x:1,y:0},kk.m),nn=V.rot(tt,-90);return{kk,tt,nn};};
+  function bar(){const b=$("#taskBar");b.innerHTML="";tasks.forEach((_,i)=>{const x=document.createElement("button");x.textContent=(st.solved.includes(i)?"✓ ":"")+(i+1);x.setAttribute("aria-pressed",i===st.i);x.setAttribute("aria-label","Aufgabe "+(i+1));x.onclick=()=>load(i);b.appendChild(x);});}
+  function load(i){st.i=i;st.tries=0;const kk=tasks[i];st.psi=kk.phi===0?45:(kk.phi<0?-20:20);$("#taskPsi").value=st.psi;$("#taskText").textContent=texts[i];
+    $("#taskCap").textContent=`Aufgabe ${i+1} von ${tasks.length}`;$("#taskSolve").hidden=true;$("#taskNext").hidden=true;$("#fb6").className="fb";bar();drawT();}
+  function drawT(sol=false){h.innerHTML="";const {kk,tt,nn}=geo();if(st.prot)protractor(h,Q,nn,170);mirrorShape(h,Q,tt,nn,300);
+    line(h,V.sub(Q,V.mul(nn,40)),V.add(Q,V.mul(nn,240)),{stroke:C.lot,"stroke-width":2.5,"stroke-dasharray":"10 8"});
+    const lp=V.add(Q,V.mul(nn,254));T(h,lp.x,lp.y,"Lot",{fill:C.lot,"text-anchor":"middle","font-size":17,"font-weight":700});
+    const L=V.add(Q,V.mul(V.rot(nn,kk.phi),R)),din=V.norm(V.sub(Q,L)),side=V.rot(nn,90);
+    if(kk.phi===0){const Ls=V.add(L,V.mul(side,10));ray(h,Ls,V.add(Q,V.mul(side,10)),C.lamp,4);lampShape(h,Ls,din);}else{ray(h,L,Q,C.lamp,4);lampShape(h,L,din);}
+    if(sol)line(h,Q,V.add(Q,V.mul(V.rot(nn,-kk.phi),R)),{stroke:C.ok,"stroke-width":3,"stroke-dasharray":"6 6"});
+    const H=V.add(Q,V.mul(V.rot(nn,st.psi),R));
+    if(kk.phi===0)ray(h,V.sub(Q,V.mul(side,10)),V.sub(H,V.mul(side,10)),C.refl,4);else ray(h,Q,H,C.refl,4);
+    if(st.prot&&Math.abs(kk.phi)>1)arc(h,Q,nn,V.sub(L,Q),62,C.lamp,Math.abs(kk.phi)+"°",16);
+    if(st.prot&&Math.abs(st.psi)>1)arc(h,Q,nn,V.rot(nn,st.psi),84,C.refl,Math.abs(st.psi)+"°",16);
+    S("circle",{cx:H.x,cy:H.y,r:30,fill:C.refl,opacity:.15},h);S("circle",{cx:H.x,cy:H.y,r:15,fill:C.refl,stroke:"#fff","stroke-width":2,style:"cursor:grab"},h);S("circle",{cx:Q.x,cy:Q.y,r:5,fill:"#fff"},h);}
+  draggable(sv,sv,p=>{const {nn}=geo();st.psi=clamp(Math.round(sAng(nn,V.sub(p,Q))),-88,88);$("#taskPsi").value=st.psi;drawT();});
+  $("#taskPsi").oninput=e=>{st.psi=+e.target.value;drawT();};
+  $("#taskProt").onclick=e=>{st.prot=!st.prot;e.currentTarget.setAttribute("aria-pressed",st.prot);drawT();};
+  $("#taskCheck").onclick=()=>{const {kk}=geo(),target=-kk.phi,diff=Math.abs(st.psi-target);
+    if(diff<=3){fb("fb6","ok",`Richtig! α = ${Math.abs(kk.phi)}° = β.`+(kk.phi===0?" Bei senkrechtem Einfall wird das Licht genau in sich selbst zurückgeworfen.":""));
+      if(!st.solved.includes(st.i)){st.solved.push(st.i);store.set("tasks",st.solved);}bar();if(st.i<tasks.length-1)$("#taskNext").hidden=false;
+      if(st.solved.length===tasks.length){markDone(6);fb("fb6","ok","Alle 5 Aufgaben gelöst – du kannst Reflexionen konstruieren! 🎉");}}
+    else{st.tries++;let msg;if(kk.phi!==0&&Math.sign(st.psi)===Math.sign(kk.phi)&&Math.abs(st.psi)>3)msg="Der reflektierte Strahl muss auf der <b>anderen Seite des Lots</b> liegen.";
+      else if(diff<=10)msg="Fast! Noch ein bisschen genauer. Tipp: Winkelscheibe einblenden.";else msg="Noch nicht. Miss α zum <b>Lot</b> und trage denselben Winkel auf der anderen Seite ab. Das Lot ist der Chef!";
+      fb("fb6","bad",msg);if(st.tries>=2)$("#taskSolve").hidden=false;}};
+  $("#taskSolve").onclick=()=>{drawT(true);fb("fb6","info","Die grüne gestrichelte Linie zeigt die Lösung. Stelle deinen Strahl darauf und prüfe noch einmal.");};
+  $("#taskNext").onclick=()=>load(st.i+1);load(0);
+})();
+
+/* =========================================================
+   7 ÜBUNGEN (AB Aufgaben 4–9)
+   ========================================================= */
+(function(){
+  const solved=new Set(store.get("ex",[]));const save=id=>{solved.add(id);store.set("ex",[...solved]);if(solved.size>=2)markDone(7);};
+  $$("#lvlFilter button").forEach(b=>b.onclick=()=>{$$("#lvlFilter button").forEach(x=>x.setAttribute("aria-pressed",x===b));const f=b.dataset.f;$$("#exList .ex").forEach(e=>e.hidden=!(f==="all"||e.dataset.l===f));});
+  const hints={6:"Der Winkel zur Spiegelfläche und der Winkel zum Lot ergeben zusammen 90° – denn das Lot steht senkrecht auf dem Spiegel.",7:"Die 110° bestehen aus α und β zusammen. Und α = β …"};
+  $$("[data-hint]").forEach(b=>b.onclick=()=>fb("fbA"+b.dataset.hint,"info","💡 "+hints[b.dataset.hint]));
+  $$("[data-chk]").forEach(b=>b.onclick=()=>{const id=b.dataset.chk;
+    if(id==="4"){const v=num($("#a4").value);v===35?(fb("fbA4","ok","Richtig: β = 35°, denn α = β."),save(4)):fb("fbA4","bad","Denk an das Reflexionsgesetz: α = β.");}
+    if(id==="6"){const v=num($("#a6").value);if(v===40){fb("fbA6","ok","Richtig! α = 90° − 50° = 40°. Du bist nicht in die Falle getappt 👏");save(6);}
+      else if(v===50)fb("fbA6","bad","Falle! 50° ist der Winkel zur <b>Spiegelfläche</b>. Der Einfallswinkel wird aber zum <b>Lot</b> gemessen.");else fb("fbA6","bad","Noch nicht. Nutze die Hilfe 💡.");}
+    if(id==="7"){const a=num($("#a7a").value),c=num($("#a7b").value);if(a===55&&c===55){fb("fbA7","ok","Richtig! α = β = 110° : 2 = 55°.");save(7);}
+      else if(a!==c&&!isNaN(a)&&!isNaN(c))fb("fbA7","bad","α und β müssen gleich groß sein (Reflexionsgesetz).");else fb("fbA7","bad","Noch nicht. Teile den Gesamtwinkel gerecht auf.");}});
+  $("#ambFlip").onclick=e=>{const on=$("#amb").classList.toggle("flipped");e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"↩ Direkt ansehen":"🚗 Im Rückspiegel ansehen";};
+  mc("#mc8",[{t:"Damit Fußgänger den Krankenwagen besser erkennen.",ok:false},{t:"Das Spiegelbild ist seitenvertauscht: Im Rückspiegel des vorausfahrenden Autos wird die Spiegelschrift richtig lesbar.",ok:true},{t:"Weil das Wort so kürzer ist.",ok:false}],
+    o=>{o.ok?(fb("fbA8","ok","Genau! Der vorausfahrende Fahrer sieht die Schrift im Rückspiegel – dort steht dann <b>AMBULANZ</b>. Probiere den Knopf aus!"),save(8)):fb("fbA8","bad","Tipp: Klicke auf „Im Rückspiegel ansehen“.");});
+  mc("#mc9",[{t:"Das Licht vom Baum fällt oben auf den ersten Spiegel, wird um 90° nach unten gelenkt und vom zweiten Spiegel um 90° ins Auge. An beiden Spiegeln gilt α = β = 45°.",ok:true},
+    {t:"Die Spiegel vergrößern den Baum, deshalb sieht man ihn über der Mauer.",ok:false},{t:"Das Licht geht durch die Mauer hindurch.",ok:false}],
+    o=>{o.ok?(fb("fbA9","ok","Richtig! So sieht man über die Mauer, ohne selbst darüber zu schauen. Zeichne den Lichtweg auf dem AB ein – und probiere ihn im Laser-Rätsel aus."),save(9)):fb("fbA9","bad","Licht breitet sich geradlinig aus und wird nur an den Spiegeln umgelenkt.");});
+})();
+
+/* =========================================================
+   8 LASER-RÄTSEL
+   ========================================================= */
+(function(){
+  const svg=$("#svgLaser"),g=S("g",{},svg),CS=70,W=8,H=6;
+  const levels=[
+    {name:"Das Periskop (Aufgabe 9)",text:"Das Licht vom <b>Baum</b> soll über die Mauer ins <b>Auge</b>. Drehe die beiden Spiegel im Sehrohr.",src:"🌳",dst:"👁️",laser:{x:0,y:1,dx:1,dy:0},target:{x:6,y:5},
+     walls:[[2,2],[2,3],[2,4],[2,5]],tube:true,mirrors:[{x:4,y:1,s:"/",r:1},{x:4,y:5,s:"/",r:1}],best:2},
+    {name:"Um die Ecken",text:"Lenke den Laser ins Ziel. Ein Spiegel ist nur zur Ablenkung da!",laser:{x:0,y:0,dx:1,dy:0},target:{x:7,y:5},
+     walls:[[5,3],[5,4],[2,1],[3,1],[6,4]],mirrors:[{x:4,y:0,s:"/",r:1},{x:4,y:3,s:"\\",r:1},{x:1,y:3,s:"\\",r:1},{x:1,y:5,s:"/",r:1},{x:6,y:2,s:"/",r:1}],best:4},
+    {name:"Profi-Level",text:"Der Laser kommt von rechts. Finde den Weg durch das Labyrinth!",laser:{x:7,y:4,dx:-1,dy:0},target:{x:6,y:3},
+     walls:[[4,2],[5,2],[5,3],[2,2],[0,1]],mirrors:[{x:3,y:4,s:"/",r:1},{x:3,y:1,s:"\\",r:1},{x:6,y:1,s:"/",r:1},{x:1,y:4,s:"\\",r:1},{x:3,y:0,s:"/",r:1},{x:1,y:1,s:"/",r:1}],best:4}];
+  let L,li=0,clicks=0,won=store.get("laser",[]);
+  function load(i){li=i;clicks=0;L=JSON.parse(JSON.stringify(levels[i]));$("#lvlClicks").textContent=0;$("#lvlText").innerHTML=`<b>${L.name}:</b> ${L.text}`;
+    $("#lvlCap").textContent=`Level ${i+1} von ${levels.length}`;$("#lvlNext").hidden=true;$("#fb8").className="fb";bar();draw();}
+  function bar(){const b=$("#lvlBar");b.innerHTML="";levels.forEach((l,i)=>{const x=document.createElement("button");x.textContent=(won.includes(i)?"⭐ ":"")+"Level "+(i+1);x.setAttribute("aria-pressed",i===li);x.onclick=()=>load(i);b.appendChild(x);});}
+  const at=(x,y)=>L.mirrors.find(m=>m.x===x&&m.y===y),wall=(x,y)=>L.walls.some(w=>w[0]===x&&w[1]===y);
+  function trace(){let {x,y,dx,dy}=L.laser;const pts=[{x,y}];let hit=false;const seen=new Set();
+    for(let k=0;k<200;k++){x+=dx;y+=dy;if(x<0||y<0||x>=W||y>=H||wall(x,y)){pts.push({x:x-dx*.5,y:y-dy*.5});break;}
+      if(x===L.target.x&&y===L.target.y){pts.push({x,y});hit=true;break;}
+      const m=at(x,y);if(m){pts.push({x,y});const key=x+","+y+","+dx+","+dy;if(seen.has(key))break;seen.add(key);if(m.s==="/")[dx,dy]=[-dy,-dx];else [dx,dy]=[dy,dx];}}
+    return{pts,hit};}
+  const cx=v=>v*CS+CS/2;
+  function draw(){g.innerHTML="";
+    for(let x=0;x<W;x++)for(let y=0;y<H;y++)S("rect",{x:x*CS+1,y:y*CS+1,width:CS-2,height:CS-2,rx:6,fill:(x+y)%2?"#121722":"#151b27"},g);
+    if(L.tube)S("rect",{x:4*CS+8,y:1*CS+8,width:CS-16,height:5*CS-16,rx:10,fill:"none",stroke:"#5d6b85","stroke-width":3,"stroke-dasharray":"6 5"},g);
+    L.walls.forEach(([x,y])=>{S("rect",{x:x*CS+3,y:y*CS+3,width:CS-6,height:CS-6,rx:6,fill:"#3b4352"},g);for(let k=0;k<3;k++)line(g,{x:x*CS+6,y:y*CS+16+k*20},{x:x*CS+CS-6,y:y*CS+16+k*20},{stroke:"#2b313d","stroke-width":2});});
+    if(L.tube)T(g,2*CS+CS/2,2*CS-8,"Mauer",{"text-anchor":"middle",fill:C.muted,"font-size":14});
+    const T0=L.target;
+    if(L.dst)T(g,cx(T0.x),cx(T0.y)+14,L.dst,{"text-anchor":"middle","font-size":40});
+    else{S("circle",{cx:cx(T0.x),cy:cx(T0.y),r:26,fill:"none",stroke:C.bad,"stroke-width":4},g);S("circle",{cx:cx(T0.x),cy:cx(T0.y),r:15,fill:"none",stroke:"#fff","stroke-width":4},g);S("circle",{cx:cx(T0.x),cy:cx(T0.y),r:6,fill:C.bad},g);}
+    const {pts,hit}=trace(),lz=L.laser,sx=cx(lz.x),sy=cx(lz.y);let d=`M${sx},${sy}`;pts.slice(1).forEach(p=>d+=` L${cx(p.x)},${cx(p.y)}`);
+    const rc=L.src?"#ffcf6e":"#ff5c77";S("path",{d,stroke:rc,"stroke-width":16,fill:"none",opacity:.18,"stroke-linejoin":"round"},g);S("path",{d,stroke:rc,"stroke-width":4,fill:"none","stroke-linejoin":"round"},g);
+    if(L.src)T(g,sx,sy+14,L.src,{"text-anchor":"middle","font-size":42});
+    else{const lg=S("g",{transform:`translate(${sx},${sy}) rotate(${Math.atan2(lz.dy,lz.dx)*180/Math.PI})`},g);S("rect",{x:-30,y:-14,width:44,height:28,rx:5,fill:"#4a5368",stroke:"#8a94ad"},lg);S("rect",{x:12,y:-6,width:10,height:12,rx:2,fill:"#ff5c77"},lg);}
+    L.mirrors.forEach(m=>{const mg=S("g",{transform:`translate(${cx(m.x)},${cx(m.y)})`,style:"cursor:pointer"},g);
+      S("rect",{x:-CS/2+4,y:-CS/2+4,width:CS-8,height:CS-8,rx:8,fill:"#1e2a3d",stroke:"#3d5a85","stroke-width":1.5},mg);
+      const a=m.s==="/"?{x:-24,y:24}:{x:-24,y:-24};line(mg,a,{x:-a.x,y:-a.y},{stroke:C.mirror,"stroke-width":7,"stroke-linecap":"round"});
+      T(mg,CS/2-16,-CS/2+20,"↻",{fill:"#8dbcff","font-size":15,"text-anchor":"middle"});
+      mg.setAttribute("tabindex","0");mg.setAttribute("role","button");mg.setAttribute("aria-label",`Spiegel in Zeile ${m.y+1}, Spalte ${m.x+1} drehen`);
+      const rot=()=>{if(L.done)return;m.s=m.s==="/"?"\\":"/";clicks++;$("#lvlClicks").textContent=clicks;draw();};
+      mg.addEventListener("click",rot);mg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();rot();}});});
+    if(hit&&!L.done){L.done=true;if(!won.includes(li)){won.push(li);store.set("laser",won);}bar();
+      fb("fb8","ok",`🎯 Geschafft mit ${clicks} Klick${clicks===1?"":"s"}!`+(clicks<=L.best?" Bestleistung!":` Geht es mit ${L.best} Klicks?`)+(li===0?" So funktioniert ein <b>Periskop</b>: Zwei parallele 45°-Spiegel lenken das Licht über die Mauer. Zeichne diesen Lichtweg in Aufgabe 9 ein.":""));
+      if(li<levels.length-1)$("#lvlNext").hidden=false;if(won.length===levels.length)markDone(8);S("circle",{cx:cx(T0.x),cy:cx(T0.y),r:34,fill:C.ok,opacity:.3},g);}}
+  $("#lvlReset").onclick=()=>load(li);$("#lvlNext").onclick=()=>load(li+1);load(0);
+})();
+
+/* =========================================================
+   9 ABSCHLUSS: Lückentext, Quiz, Selbstcheck, Druck
+   ========================================================= */
+(function(){
+  const gaps=[["zurückgeworfen","verschluckt","verstärkt"],["Lot","Spiegel","Boden"],["gleich groß wie","doppelt so groß wie","kleiner als"],["diffus","gerichtet","gar nicht"],["hinter","vor","auf"]];
+  const txt=["Trifft Licht auf einen Spiegel, wird es {0}. Das nennt man Reflexion.","Winkel misst man immer zum {1} – es ist der Chef!","Reflexionsgesetz: Der Einfallswinkel ist {2} der Reflexionswinkel.",
+    "Raue Flächen wie Papier reflektieren das Licht {3}.","Das Spiegelbild liegt genauso weit {4} dem Spiegel wie der Gegenstand davor."];
+  const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+  $("#cloze").innerHTML=txt.map(s=>"<p>"+s.replace(/\{(\d)\}/,(_,i)=>`<select data-ans="${gaps[i][0]}" aria-label="Lücke ${+i+1}"><option value="">…</option>${shuf(gaps[i]).map(o=>`<option>${o}</option>`).join("")}</select>`)+"</p>").join("");
+  $$("#cloze select").forEach(s=>s.onchange=()=>s.classList.remove("ok","bad"));
+  let clozeOK=false,quizOK=0;
+  $("#clozeCheck").onclick=()=>{let r=0;$$("#cloze select").forEach(s=>{const ok=s.value===s.dataset.ans;s.classList.toggle("ok",ok);s.classList.toggle("bad",!ok);if(ok)r++;});
+    if(r===gaps.length){clozeOK=true;fb("fb9a","ok","Alle Lücken richtig!");fin();}else fb("fb9a","bad",`${r} von ${gaps.length} richtig.`);};
+  const Q=[{q:"Licht fällt mit α = 30° auf einen Spiegel. Wie groß ist β?",o:["15°","30°","60°","90°"],a:1,e:"α = β = 30°."},
+    {q:"Licht trifft genau senkrecht auf einen Spiegel (α = 0°). Was passiert?",o:["Es geht durch den Spiegel hindurch.","Es wird in sich selbst zurückgeworfen.","Es wird zur Seite gestreut."],a:1,e:"α = 0° → β = 0°: Das Licht läuft genau zurück."},
+    {q:"Du siehst deine Freundin im Spiegel. Kann sie dich auch sehen?",o:["Ja, der Lichtweg ist umkehrbar.","Nein, nur wer näher am Spiegel steht.","Nur wenn es hell genug ist."],a:0,e:"Der Lichtweg ist umkehrbar – Licht nimmt rückwärts denselben Weg."},
+    {q:"Warum kannst du eine weiße Wand von jedem Platz im Raum sehen?",o:["Weil sie selbst leuchtet.","Weil sie das Licht diffus in alle Richtungen streut.","Weil sie das Licht gerichtet reflektiert."],a:1,e:"Raue Flächen streuen das Licht – es gelangt von überall in dein Auge."},
+    {q:"Kann man ein Spiegelbild mit einem Schirm hinter dem Spiegel auffangen?",o:["Ja, ganz scharf.","Nein, es ist ein scheinbares Bild.","Nur bei Sonnenlicht."],a:1,e:"Hinter dem Spiegel kommt kein Licht an – das Bild ist nur scheinbar."},
+    {q:"Wozu hängen Spiegel an unübersichtlichen Ausfahrten?",o:["Damit man um die Ecke sehen kann.","Damit die Straße heller wird.","Damit Autos langsamer fahren."],a:0,e:"Das Licht der Autos wird am Spiegel umgelenkt und gelangt so ins Auge des Fahrers."}];
+  const box=$("#quiz");Q.forEach((q,qi)=>{const d=document.createElement("div");d.className="quizq";d.innerHTML=`<p><b>${qi+1}.</b> ${q.q}</p><div class="mc"></div><div class="fb"></div>`;box.appendChild(d);
+    const m=$(".mc",d),f=$(".fb",d);let answered=false;q.o.forEach((o,oi)=>{const b=document.createElement("button");b.textContent=o;b.onclick=()=>{$$("button",m).forEach(x=>x.classList.remove("right","wrong"));
+      if(oi===q.a){b.classList.add("right");f.className="fb show ok";f.innerHTML="Richtig! "+q.e;if(!answered){answered=true;quizOK++;fin();}}else{b.classList.add("wrong");f.className="fb show bad";f.textContent="Leider falsch – versuch es noch einmal.";}};m.appendChild(b);});});
+  // Selbstcheck wie auf dem AB
+  const items=[["die Begriffe Lot, Einfallswinkel und Reflexionswinkel erklären.",2],["das Reflexionsgesetz nennen.",3],["eine Reflexion sauber zeichnen.",6],["gerichtete und diffuse Reflexion unterscheiden.",4],["die Eigenschaften eines Spiegelbilds nennen.",5]];
+  const sc=store.get("self",{});const tb=$("#selfcheck");
+  function renderSC(){tb.innerHTML=items.map(([t,s],i)=>`<tr><td>Ich kann ${t}${sc[i]==="n"||sc[i]==="t"?`<div class="tip">→ Wiederhole Schritt ${s}<button data-go="${s}">öffnen</button></div>`:""}</td><td>${[["s","😀 sicher"],["t","😐 teils"],["n","😟 noch nicht"]].map(([k,l])=>`<button data-sc="${i}" data-v="${k}" aria-pressed="${sc[i]===k}">${l}</button>`).join(" ")}</td></tr>`).join("");
+    $$("[data-sc]",tb).forEach(b=>b.onclick=()=>{sc[b.dataset.sc]=b.dataset.v;store.set("self",sc);renderSC();});}
+  renderSC();
+  function fin(){if(clozeOK&&quizOK===Q.length){markDone(9);const n=Object.keys(done).length;$("#finalCard").hidden=false;
+    $("#finalText").textContent=n===9?"Du hast alle 9 Schritte geschafft. Stark!":`Du hast ${n} von 9 Schritten geschafft. Schau dir die Schritte ohne Häkchen noch einmal an.`;}}
+  // Druckskizze
+  const ps=S("svg",{viewBox:"0 0 800 340"});$("#printSvg").appendChild(ps);const P={x:400,y:280},n={x:0,y:-1};
+  line(ps,{x:120,y:280},{x:680,y:280},{stroke:"#000","stroke-width":4});for(let x=120;x<=680;x+=16)line(ps,{x,y:280},{x:x-10,y:294},{stroke:"#000"});
+  line(ps,{x:400,y:290},{x:400,y:40},{stroke:"#000","stroke-dasharray":"8 6","stroke-width":2});
+  const Lp=V.add(P,V.mul(V.rot(n,-40),240)),Ep=V.add(P,V.mul(V.rot(n,40),240));ray(ps,Lp,P,"#000",3);ray(ps,P,Ep,"#000",3);arc(ps,P,n,V.sub(Lp,P),70,"#000","α");arc(ps,P,n,V.sub(Ep,P),70,"#000","β");
+  $$("[data-glow]",ps).forEach(e=>e.remove());
+  T(ps,410,52,"Einfallslot",{fill:"#000","font-size":18});T(ps,640,270,"Spiegel",{fill:"#000","font-size":18});T(ps,Lp.x-10,Lp.y-10,"einfallender Strahl",{fill:"#000","font-size":16});T(ps,Ep.x-120,Ep.y-10,"reflektierter Strahl",{fill:"#000","font-size":16});
+  $("#btnPrint").onclick=()=>window.print();
+  $("#btnReset").onclick=()=>{if(!confirm("Gesamten Fortschritt auf diesem Gerät löschen?"))return;["done","meas","tasks","laser","last","ex","self"].forEach(k=>{try{localStorage.removeItem("reflexion7:"+k)}catch(_){}});location.hash="#schritt1";location.reload();};
+})();
+
+/* ---------- Start ---------- */
+setPresent(store.get("present",false));
+const hm=location.hash.match(/schritt(\d)/);go(hm?+hm[1]:store.get("last",1),!!hm);
+window.addEventListener("hashchange",()=>{const m=location.hash.match(/schritt(\d)/);if(m)go(+m[1],false);});
+</script>
+</body>
+</html>
