@@ -206,6 +206,16 @@ table.mess td.filled{color:var(--refl);font-weight:700}
 .selfcheck .tip button{min-height:auto;padding:2px 8px;font-size:13px;margin-left:4px}
 .sight{font:600 15px var(--f-body)}
 table.mess th{text-transform:none;font:700 16px var(--f-body);color:var(--ink)}
+.lvlcats{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.lvlcats button{font-size:15px}
+.lvlcats button[aria-selected="true"]{border-color:var(--lamp);background:#2a2516}
+.levelbar button{min-width:46px;display:inline-flex;flex-direction:column;align-items:center;gap:0;line-height:1.1;padding:6px 8px}
+.levelbar .st{font-size:10px;color:var(--lamp);letter-spacing:1px;min-height:11px}
+.lvlstats{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 10px;color:var(--muted)}
+.lvlstats b{color:var(--ink)}
+details.legend{margin-top:12px;font-size:14px}
+details.legend summary{cursor:pointer;color:var(--cool)}
+details.legend ul{margin:6px 0 0;padding-left:18px}
 </style>
 </head>
 <body>
@@ -240,7 +250,7 @@ table.mess th{text-transform:none;font:700 16px var(--f-body);color:var(--ink)}
     <tr><td>5 Spiegelbild</td><td>6, Aufgabe 3</td><td>Gegenstand und Auge verschieben, Aussagen prüfen</td><td>Regel</td></tr>
     <tr><td>6 Zeichnen</td><td>7, Aufgabe 5</td><td>Zeichnen in fünf Schritten, Strahlen einstellen</td><td>Anwendung</td></tr>
     <tr><td>7 Übungen</td><td>8, Aufgaben 4–9</td><td>Nach Stufen ● ●● ●●● filterbar, mit Hilfen</td><td>Anwendung / HA</td></tr>
-    <tr><td>8 Laser</td><td>Aufgabe 9 + Bonus</td><td>Periskop und Laser-Labyrinth</td><td>Vertiefung</td></tr>
+    <tr><td>8 Laser</td><td>Aufgabe 9 + Bonus</td><td>25 Level in vier Stufen bis „Extra schwer“: Periskop, feste Spiegel, Sperrzonen, mehrere Ziele, Strahlteiler; Sterne für wenige Klicks</td><td>Vertiefung</td></tr>
     <tr><td>9 Abschluss</td><td>Selbstcheck</td><td>Lückentext, Quiz, Selbsteinschätzung mit Wiederholungs-Tipps</td><td>Sicherung</td></tr>
   </table></div>
   <h3>Vorschlag Doppelstunde (Vermutung → Versuch → Regel → Anwendung)</h3>
@@ -564,22 +574,35 @@ table.mess th{text-transform:none;font:700 16px var(--f-body);color:var(--ink)}
 <!-- ============ 8 LASER ============ -->
 <section class="step" id="s8" data-title="Laser-Rätsel">
   <div class="impuls"><div class="kicker">Impuls für die Lehrkraft</div><ul>
-    <li>Level 1 ist das Periskop aus Aufgabe 9: Warum knickt das Licht genau um 90° ab? (α = β = 45°)</li>
-    <li>Weitere Anwendungen: Rückspiegel, Fahrradreflektor (Katzenauge), Zahnarztspiegel.</li>
+    <li>Leicht 1 ist das Periskop aus Aufgabe 9: Warum knickt das Licht genau um 90° ab? (α = β = 45°)</li>
+    <li>Sperrzonen 👁: Warum darf ein Laser nie ins Auge – auch nicht über einen Spiegel?</li>
+    <li>Strahlteiler (Extra schwer): Ein halbdurchlässiger Spiegel lässt einen Teil des Lichts durch und reflektiert den Rest. Wo gibt es so etwas? (Teleprompter, „Spionspiegel“, Lichtschranken)</li>
+    <li>Wettbewerb: Wer schafft die meisten Sterne?</li>
   </ul></div>
   <div class="intro">
     <div class="kicker">Schritt 8 <span class="ab-tag">Aufgabe 9 + Bonus</span></div>
     <h2>Laser-Rätsel</h2>
-    <p>Tippe auf die <b>drehbaren Spiegel</b> (mit ↻), um sie zu drehen. Jeder Spiegel steht 45° schräg – nach dem Reflexionsgesetz knickt das Licht dann genau um 90° ab. Graue Felder sind Mauern.</p>
+    <p>Tippe auf die <b>drehbaren Spiegel</b> (↻), um sie umzustellen. Lenke den Laser so, dass er <b>alle Ziele</b> 🎯 trifft. Jeder Spiegel steht 45° schräg – nach dem Reflexionsgesetz knickt das Licht genau um 90° ab. Je weniger Klicks, desto mehr Sterne!</p>
   </div>
+  <div class="lvlcats" id="lvlCats" role="tablist" aria-label="Schwierigkeit"></div>
   <div class="grid">
-    <div class="stage"><span class="cap" id="lvlCap">Level 1</span><svg id="svgLaser" viewBox="0 0 560 420" aria-label="Laser-Rätsel"></svg></div>
+    <div class="stage"><span class="cap" id="lvlCap">Level</span><svg id="svgLaser" viewBox="0 0 560 420" aria-label="Laser-Rätsel"></svg></div>
     <div class="card">
       <div class="levelbar" id="lvlBar"></div>
       <p id="lvlText"></p>
-      <p class="muted">Klicks: <b id="lvlClicks">0</b></p>
-      <div class="row"><button id="lvlReset">↺ Neu starten</button><button class="primary" id="lvlNext" hidden>Nächstes Level →</button></div>
+      <div class="lvlstats"><span>Klicks: <b id="lvlClicks">0</b></span><span>Ziele: <b id="lvlTargets">0/1</b></span><span>Bestwert: <b id="lvlBest">–</b></span></div>
+      <div class="row"><button id="lvlReset">↺ Neu starten</button><button id="lvlHint">💡 Tipp</button><button class="primary" id="lvlNext" hidden>Nächstes Level →</button></div>
       <div class="fb" id="fb8"></div>
+      <details class="legend"><summary>Legende</summary>
+        <ul>
+          <li><b>↻ Spiegel</b> – antippen zum Drehen</li>
+          <li><b>🔒 Fester Spiegel</b> – lässt sich nicht drehen, reflektiert aber trotzdem</li>
+          <li><b>🎯 Ziel</b> – alle Ziele müssen getroffen werden (das Licht geht durch sie hindurch)</li>
+          <li><b>👁 Sperrzone</b> – hier sitzt jemand: Laser nie ins Auge!</li>
+          <li><b>½ Strahlteiler</b> – halbdurchlässiger Spiegel: ein Teil geht geradeaus durch, ein Teil wird reflektiert</li>
+          <li><b>Graue Felder</b> – Mauern, sie stoppen das Licht</li>
+        </ul>
+      </details>
     </div>
   </div>
   <div class="next"><button data-go="7">← Zurück</button><button class="primary" data-go="9">Weiter: Abschluss →</button></div>
@@ -1022,51 +1045,88 @@ document.addEventListener("keydown",e=>{const tag=(e.target.tagName||"").toLower
 })();
 
 /* =========================================================
-   8 LASER-RÄTSEL
+   8 LASER-RÄTSEL (Level geprüft mit gen_levels.py)
    ========================================================= */
 (function(){
-  const svg=$("#svgLaser"),g=S("g",{},svg),CS=70,W=8,H=6;
-  const levels=[
-    {name:"Das Periskop (Aufgabe 9)",text:"Das Licht vom <b>Baum</b> soll über die Mauer ins <b>Auge</b>. Drehe die beiden Spiegel im Sehrohr.",src:"🌳",dst:"👁️",laser:{x:0,y:1,dx:1,dy:0},target:{x:6,y:5},
-     walls:[[2,2],[2,3],[2,4],[2,5]],tube:true,mirrors:[{x:4,y:1,s:"/",r:1},{x:4,y:5,s:"/",r:1}],best:2},
-    {name:"Um die Ecken",text:"Lenke den Laser ins Ziel. Ein Spiegel ist nur zur Ablenkung da!",laser:{x:0,y:0,dx:1,dy:0},target:{x:7,y:5},
-     walls:[[5,3],[5,4],[2,1],[3,1],[6,4]],mirrors:[{x:4,y:0,s:"/",r:1},{x:4,y:3,s:"\\",r:1},{x:1,y:3,s:"\\",r:1},{x:1,y:5,s:"/",r:1},{x:6,y:2,s:"/",r:1}],best:4},
-    {name:"Profi-Level",text:"Der Laser kommt von rechts. Finde den Weg durch das Labyrinth!",laser:{x:7,y:4,dx:-1,dy:0},target:{x:6,y:3},
-     walls:[[4,2],[5,2],[5,3],[2,2],[0,1]],mirrors:[{x:3,y:4,s:"/",r:1},{x:3,y:1,s:"\\",r:1},{x:6,y:1,s:"/",r:1},{x:1,y:4,s:"\\",r:1},{x:3,y:0,s:"/",r:1},{x:1,y:1,s:"/",r:1}],best:4}];
-  let L,li=0,clicks=0,won=store.get("laser",[]);
-  function load(i){li=i;clicks=0;L=JSON.parse(JSON.stringify(levels[i]));$("#lvlClicks").textContent=0;$("#lvlText").innerHTML=`<b>${L.name}:</b> ${L.text}`;
-    $("#lvlCap").textContent=`Level ${i+1} von ${levels.length}`;$("#lvlNext").hidden=true;$("#fb8").className="fb";bar();draw();}
-  function bar(){const b=$("#lvlBar");b.innerHTML="";levels.forEach((l,i)=>{const x=document.createElement("button");x.textContent=(won.includes(i)?"⭐ ":"")+"Level "+(i+1);x.setAttribute("aria-pressed",i===li);x.onclick=()=>load(i);b.appendChild(x);});}
-  const at=(x,y)=>L.mirrors.find(m=>m.x===x&&m.y===y),wall=(x,y)=>L.walls.some(w=>w[0]===x&&w[1]===y);
-  function trace(){let {x,y,dx,dy}=L.laser;const pts=[{x,y}];let hit=false;const seen=new Set();
-    for(let k=0;k<200;k++){x+=dx;y+=dy;if(x<0||y<0||x>=W||y>=H||wall(x,y)){pts.push({x:x-dx*.5,y:y-dy*.5});break;}
-      if(x===L.target.x&&y===L.target.y){pts.push({x,y});hit=true;break;}
-      const m=at(x,y);if(m){pts.push({x,y});const key=x+","+y+","+dx+","+dy;if(seen.has(key))break;seen.add(key);if(m.s==="/")[dx,dy]=[-dy,-dx];else [dx,dy]=[dy,dx];}}
-    return{pts,hit};}
+  const DATA={"leicht":[{"w":8,"h":6,"laser":{"x":0,"y":1,"dx":1,"dy":0},"targets":[[6,5]],"walls":[[2,2],[2,3],[2,4],[2,5]],"eyes":[],"mirrors":[{"x":4,"y":1,"s":"/","r":1},{"x":4,"y":5,"s":"/","r":1}],"best":2,"sol":"\\\\","nsol":1,"src":"🌳","dst":"👁️","tube":1,"name":"Das Periskop (Aufgabe 9)","text":"Das Licht vom Baum soll über die Mauer ins Auge. Drehe die beiden Spiegel im Sehrohr."},{"w":8,"h":6,"laser":{"x":7,"y":1,"dx":-1,"dy":0},"targets":[[7,3]],"walls":[[0,0],[2,5]],"eyes":[],"mirrors":[{"x":5,"y":1,"s":"\\","r":1},{"x":5,"y":3,"s":"/","r":1},{"x":1,"y":1,"s":"/","r":1}],"best":2,"sol":"/\\/"},{"w":8,"h":6,"laser":{"x":4,"y":0,"dx":0,"dy":1},"targets":[[1,5]],"walls":[[2,0],[3,1]],"eyes":[],"mirrors":[{"x":4,"y":2,"s":"\\","r":1},{"x":1,"y":2,"s":"\\","r":1},{"x":0,"y":4,"s":"\\","r":1}],"best":2,"sol":"//\\"},{"w":8,"h":6,"laser":{"x":5,"y":0,"dx":0,"dy":1},"targets":[[7,0]],"walls":[[2,5],[1,4],[4,4]],"eyes":[],"mirrors":[{"x":5,"y":2,"s":"/","r":1},{"x":7,"y":2,"s":"\\","r":1},{"x":1,"y":1,"s":"\\","r":1}],"best":2,"sol":"\\/\\"},{"w":8,"h":6,"laser":{"x":0,"y":0,"dx":1,"dy":0},"targets":[[0,3]],"walls":[[5,4],[6,4],[4,5],[5,5]],"eyes":[],"mirrors":[{"x":3,"y":0,"s":"/","r":1},{"x":3,"y":3,"s":"\\","r":1},{"x":6,"y":2,"s":"/","r":1}],"best":2,"sol":"\\//"},{"w":8,"h":6,"laser":{"x":0,"y":3,"dx":1,"dy":0},"targets":[[2,5]],"walls":[[5,2],[5,1],[6,0],[4,0]],"eyes":[],"mirrors":[{"x":3,"y":3,"s":"/","r":1},{"x":3,"y":4,"s":"\\","r":1},{"x":2,"y":4,"s":"\\","r":1},{"x":4,"y":5,"s":"/","r":1}],"best":3,"sol":"\\///"}],"mittel":[{"w":9,"h":7,"laser":{"x":6,"y":0,"dx":0,"dy":1},"targets":[[7,4]],"walls":[[3,1],[3,5],[3,2],[1,1],[6,5]],"eyes":[[1,0]],"mirrors":[{"x":6,"y":3,"s":"/","r":1},{"x":8,"y":3,"s":"/","r":1},{"x":8,"y":6,"s":"\\","r":1},{"x":7,"y":6,"s":"\\","r":0},{"x":5,"y":2,"s":"/","r":1},{"x":7,"y":2,"s":"\\","r":1},{"x":2,"y":0,"s":"/","r":1}],"best":3,"sol":"\\\\//\\/"},{"w":9,"h":7,"laser":{"x":1,"y":0,"dx":0,"dy":1},"targets":[[1,3]],"walls":[[4,2],[7,4],[8,6],[2,0]],"eyes":[[2,5]],"mirrors":[{"x":1,"y":2,"s":"/","r":0},{"x":0,"y":2,"s":"\\","r":1},{"x":0,"y":6,"s":"/","r":1},{"x":1,"y":6,"s":"\\","r":1},{"x":7,"y":2,"s":"\\","r":1},{"x":6,"y":5,"s":"\\","r":1},{"x":3,"y":1,"s":"\\","r":1}],"best":3,"sol":"/\\/\\\\\\"},{"w":9,"h":7,"laser":{"x":8,"y":2,"dx":-1,"dy":0},"targets":[[4,3]],"walls":[[2,1],[2,0],[1,1],[3,1],[0,1],[0,0]],"eyes":[],"mirrors":[{"x":6,"y":2,"s":"\\","r":1},{"x":6,"y":6,"s":"/","r":0},{"x":5,"y":6,"s":"/","r":1},{"x":5,"y":3,"s":"/","r":1},{"x":2,"y":5,"s":"\\","r":1},{"x":0,"y":3,"s":"\\","r":1},{"x":2,"y":4,"s":"\\","r":1}],"best":3,"sol":"/\\\\\\\\\\"},{"w":9,"h":7,"laser":{"x":8,"y":4,"dx":-1,"dy":0},"targets":[[0,2]],"walls":[[6,2],[7,6],[6,6],[8,2]],"eyes":[],"mirrors":[{"x":4,"y":4,"s":"\\","r":1},{"x":4,"y":6,"s":"/","r":0},{"x":2,"y":6,"s":"/","r":1},{"x":2,"y":2,"s":"/","r":1},{"x":0,"y":3,"s":"/","r":1},{"x":3,"y":0,"s":"/","r":1},{"x":5,"y":0,"s":"\\","r":1}],"best":3,"sol":"/\\\\//\\"},{"w":9,"h":7,"laser":{"x":0,"y":6,"dx":1,"dy":0},"targets":[[2,3]],"walls":[[7,2],[6,0],[7,1],[6,1]],"eyes":[[7,5]],"mirrors":[{"x":4,"y":6,"s":"/","r":0},{"x":4,"y":4,"s":"\\","r":1},{"x":5,"y":4,"s":"\\","r":1},{"x":5,"y":3,"s":"/","r":1},{"x":7,"y":4,"s":"\\","r":1},{"x":8,"y":5,"s":"\\","r":1},{"x":1,"y":5,"s":"\\","r":1}],"best":3,"sol":"//\\\\\\\\"},{"w":9,"h":7,"laser":{"x":8,"y":6,"dx":-1,"dy":0},"targets":[[0,5]],"walls":[[3,2],[7,3],[2,6],[0,1]],"eyes":[],"mirrors":[{"x":4,"y":6,"s":"/","r":1},{"x":4,"y":3,"s":"/","r":1},{"x":1,"y":3,"s":"/","r":0},{"x":1,"y":5,"s":"\\","r":1},{"x":7,"y":0,"s":"/","r":1},{"x":6,"y":5,"s":"/","r":1},{"x":5,"y":2,"s":"/","r":1}],"best":3,"sol":"\\\\////"}],"schwer":[{"w":10,"h":7,"laser":{"x":0,"y":4,"dx":1,"dy":0},"targets":[[6,0],[4,3]],"walls":[[8,6],[7,6],[9,6],[3,4],[6,1]],"eyes":[[3,0],[5,2]],"mirrors":[{"x":2,"y":4,"s":"/","r":1},{"x":2,"y":5,"s":"/","r":1},{"x":6,"y":5,"s":"\\","r":1},{"x":6,"y":4,"s":"\\","r":0},{"x":4,"y":4,"s":"/","r":1},{"x":4,"y":0,"s":"\\","r":1},{"x":2,"y":2,"s":"/","r":1},{"x":9,"y":5,"s":"\\","r":1},{"x":7,"y":3,"s":"\\","r":1},{"x":9,"y":4,"s":"/","r":1},{"x":9,"y":2,"s":"/","r":1}],"best":5,"sol":"\\\\/\\//\\\\//"},{"w":10,"h":7,"laser":{"x":0,"y":1,"dx":1,"dy":0},"targets":[[5,6],[2,1]],"walls":[[8,0],[6,0],[9,0],[7,0],[8,1],[2,5]],"eyes":[[1,3]],"mirrors":[{"x":4,"y":1,"s":"/","r":1},{"x":4,"y":3,"s":"/","r":1},{"x":5,"y":3,"s":"/","r":1},{"x":5,"y":4,"s":"\\","r":1},{"x":4,"y":4,"s":"\\","r":1},{"x":4,"y":6,"s":"\\","r":0},{"x":9,"y":2,"s":"\\","r":1},{"x":0,"y":5,"s":"\\","r":1},{"x":6,"y":1,"s":"/","r":1},{"x":0,"y":4,"s":"/","r":1},{"x":9,"y":5,"s":"\\","r":1}],"best":5,"sol":"\\\\\\//\\\\//\\"},{"w":10,"h":7,"laser":{"x":9,"y":6,"dx":-1,"dy":0},"targets":[[1,6],[5,3]],"walls":[[3,5],[3,1],[8,2],[3,6],[1,4]],"eyes":[[1,3],[2,0]],"mirrors":[{"x":5,"y":6,"s":"/","r":1},{"x":5,"y":2,"s":"/","r":1},{"x":2,"y":2,"s":"\\","r":1},{"x":2,"y":5,"s":"/","r":0},{"x":0,"y":5,"s":"\\","r":1},{"x":0,"y":6,"s":"/","r":1},{"x":4,"y":4,"s":"/","r":1},{"x":9,"y":3,"s":"/","r":1},{"x":8,"y":4,"s":"/","r":1},{"x":6,"y":2,"s":"/","r":1},{"x":7,"y":4,"s":"\\","r":1},{"x":5,"y":1,"s":"/","r":1}],"best":5,"sol":"\\\\//\\////\\/"},{"w":10,"h":7,"laser":{"x":5,"y":0,"dx":0,"dy":1},"targets":[[3,6],[1,5]],"walls":[[7,2],[6,1],[2,0],[3,3],[8,1]],"eyes":[[3,1]],"mirrors":[{"x":5,"y":2,"s":"/","r":0},{"x":1,"y":2,"s":"\\","r":1},{"x":1,"y":6,"s":"/","r":1},{"x":2,"y":6,"s":"\\","r":1},{"x":2,"y":4,"s":"\\","r":1},{"x":3,"y":4,"s":"/","r":1},{"x":7,"y":6,"s":"\\","r":1},{"x":4,"y":4,"s":"/","r":1},{"x":0,"y":1,"s":"/","r":1},{"x":6,"y":0,"s":"/","r":1},{"x":9,"y":0,"s":"/","r":1},{"x":9,"y":3,"s":"\\","r":1}],"best":5,"sol":"/\\//\\\\////\\"},{"w":10,"h":7,"laser":{"x":9,"y":4,"dx":-1,"dy":0},"targets":[[2,1],[5,3]],"walls":[[0,6],[0,0],[0,5],[9,0],[4,2],[8,3]],"eyes":[[4,0]],"mirrors":[{"x":5,"y":4,"s":"/","r":1},{"x":5,"y":1,"s":"\\","r":0},{"x":3,"y":1,"s":"\\","r":1},{"x":3,"y":2,"s":"\\","r":1},{"x":1,"y":2,"s":"/","r":1},{"x":1,"y":1,"s":"\\","r":1},{"x":4,"y":3,"s":"/","r":1},{"x":0,"y":1,"s":"/","r":1},{"x":2,"y":6,"s":"/","r":1},{"x":7,"y":0,"s":"/","r":1},{"x":3,"y":6,"s":"/","r":1},{"x":2,"y":0,"s":"/","r":1}],"best":5,"sol":"\\//\\///////"},{"w":10,"h":7,"laser":{"x":9,"y":6,"dx":-1,"dy":0},"targets":[[4,6],[8,6]],"walls":[[3,1],[1,1],[2,2],[1,0],[0,2]],"eyes":[[4,2],[9,1]],"mirrors":[{"x":6,"y":6,"s":"/","r":1},{"x":6,"y":3,"s":"/","r":1},{"x":4,"y":3,"s":"\\","r":1},{"x":4,"y":4,"s":"\\","r":0},{"x":5,"y":4,"s":"/","r":1},{"x":5,"y":6,"s":"\\","r":1},{"x":7,"y":2,"s":"\\","r":1},{"x":2,"y":5,"s":"\\","r":1},{"x":0,"y":3,"s":"/","r":1},{"x":0,"y":6,"s":"\\","r":1},{"x":0,"y":4,"s":"/","r":1},{"x":7,"y":4,"s":"\\","r":1}],"best":5,"sol":"\\\\/\\/\\\\/\\/\\"}],"extra":[{"w":10,"h":8,"laser":{"x":9,"y":7,"dx":-1,"dy":0},"targets":[[3,2],[9,1],[7,7]],"walls":[[0,0],[1,0],[2,0],[9,5],[0,4],[5,0]],"eyes":[[9,0],[8,0]],"mirrors":[{"x":6,"y":7,"s":"\\","r":0},{"x":6,"y":3,"s":"\\","r":1,"split":1},{"x":8,"y":3,"s":"\\","r":1},{"x":8,"y":1,"s":"\\","r":1},{"x":6,"y":2,"s":"/","r":1},{"x":4,"y":2,"s":"\\","r":0},{"x":4,"y":1,"s":"/","r":1},{"x":3,"y":1,"s":"\\","r":1},{"x":5,"y":5,"s":"/","r":1},{"x":0,"y":7,"s":"/","r":1},{"x":1,"y":4,"s":"/","r":1},{"x":2,"y":1,"s":"/","r":1},{"x":4,"y":5,"s":"/","r":1},{"x":5,"y":6,"s":"/","r":1}],"best":6,"sol":"///\\\\///////"},{"w":10,"h":8,"laser":{"x":0,"y":5,"dx":1,"dy":0},"targets":[[7,3],[1,0],[4,2]],"walls":[[8,7],[9,7],[8,6],[9,6],[9,2]],"eyes":[[0,2],[0,1]],"mirrors":[{"x":4,"y":5,"s":"\\","r":1},{"x":4,"y":4,"s":"\\","r":1,"split":1},{"x":3,"y":4,"s":"\\","r":0},{"x":3,"y":0,"s":"/","r":1},{"x":4,"y":0,"s":"/","r":0},{"x":5,"y":0,"s":"/","r":1},{"x":5,"y":4,"s":"/","r":1},{"x":7,"y":4,"s":"\\","r":1},{"x":0,"y":3,"s":"/","r":1},{"x":6,"y":5,"s":"/","r":1},{"x":7,"y":2,"s":"\\","r":1},{"x":4,"y":6,"s":"\\","r":1},{"x":7,"y":6,"s":"/","r":1},{"x":8,"y":5,"s":"/","r":1}],"best":6,"sol":"/\\\\\\\\////\\//"},{"w":10,"h":8,"laser":{"x":0,"y":2,"dx":1,"dy":0},"targets":[[1,7],[5,4],[3,6]],"walls":[[6,1],[9,0],[6,0],[8,1],[7,0]],"eyes":[[5,6],[9,6],[9,5]],"mirrors":[{"x":3,"y":2,"s":"/","r":1},{"x":3,"y":5,"s":"/","r":1,"split":1},{"x":4,"y":5,"s":"\\","r":1},{"x":4,"y":4,"s":"/","r":0},{"x":3,"y":7,"s":"\\","r":1},{"x":2,"y":7,"s":"/","r":1},{"x":2,"y":6,"s":"\\","r":0},{"x":1,"y":6,"s":"\\","r":1},{"x":0,"y":1,"s":"/","r":1},{"x":4,"y":0,"s":"/","r":1},{"x":8,"y":2,"s":"/","r":1},{"x":0,"y":7,"s":"\\","r":1},{"x":8,"y":6,"s":"/","r":1},{"x":9,"y":3,"s":"\\","r":1}],"best":6,"sol":"\\\\//\\////\\/\\"},{"w":10,"h":8,"laser":{"x":3,"y":0,"dx":0,"dy":1},"targets":[[9,3],[4,4],[4,2]],"walls":[[0,6],[0,5],[2,7],[2,5],[1,6],[1,7],[2,6],[0,7]],"eyes":[[9,5],[1,0],[4,7]],"mirrors":[{"x":3,"y":2,"s":"/","r":1},{"x":5,"y":2,"s":"\\","r":1},{"x":5,"y":0,"s":"/","r":0},{"x":8,"y":0,"s":"/","r":1},{"x":8,"y":1,"s":"\\","r":1,"split":1},{"x":6,"y":1,"s":"\\","r":1},{"x":6,"y":4,"s":"\\","r":1},{"x":8,"y":3,"s":"\\","r":0},{"x":8,"y":4,"s":"\\","r":1},{"x":0,"y":3,"s":"/","r":1},{"x":9,"y":4,"s":"\\","r":1},{"x":2,"y":4,"s":"\\","r":1},{"x":1,"y":4,"s":"\\","r":1},{"x":6,"y":6,"s":"/","r":1}],"best":6,"sol":"\\/\\///\\/\\\\\\/"},{"w":10,"h":8,"laser":{"x":4,"y":0,"dx":0,"dy":1},"targets":[[3,6],[0,4],[2,2]],"walls":[[7,7],[9,7],[8,7],[6,7],[1,4],[5,7],[3,7]],"eyes":[[3,0],[1,0],[7,5]],"mirrors":[{"x":4,"y":1,"s":"\\","r":1},{"x":0,"y":1,"s":"/","r":0},{"x":0,"y":2,"s":"/","r":1},{"x":3,"y":2,"s":"/","r":1,"split":1},{"x":3,"y":3,"s":"\\","r":1},{"x":0,"y":3,"s":"\\","r":1},{"x":5,"y":2,"s":"\\","r":0},{"x":5,"y":6,"s":"\\","r":1},{"x":8,"y":3,"s":"/","r":1},{"x":1,"y":7,"s":"/","r":1},{"x":9,"y":3,"s":"\\","r":1},{"x":2,"y":7,"s":"/","r":1},{"x":6,"y":5,"s":"\\","r":1},{"x":7,"y":4,"s":"/","r":1},{"x":4,"y":7,"s":"\\","r":1}],"best":6,"sol":"/\\\\/////\\/\\/\\"},{"w":10,"h":8,"laser":{"x":0,"y":3,"dx":1,"dy":0},"targets":[[9,6],[0,5],[4,1]],"walls":[[2,1],[1,4],[2,6],[0,2],[3,5],[5,5]],"eyes":[[8,4],[3,7]],"mirrors":[{"x":4,"y":3,"s":"\\","r":1},{"x":4,"y":0,"s":"\\","r":1},{"x":6,"y":0,"s":"/","r":1},{"x":6,"y":4,"s":"\\","r":1,"split":1},{"x":2,"y":4,"s":"/","r":0},{"x":2,"y":5,"s":"/","r":1},{"x":6,"y":5,"s":"\\","r":0},{"x":8,"y":5,"s":"/","r":1},{"x":8,"y":6,"s":"/","r":1},{"x":4,"y":6,"s":"/","r":1},{"x":8,"y":2,"s":"/","r":1},{"x":9,"y":0,"s":"/","r":1},{"x":6,"y":6,"s":"/","r":1},{"x":1,"y":2,"s":"/","r":1},{"x":7,"y":2,"s":"\\","r":1},{"x":9,"y":1,"s":"\\","r":1}],"best":6,"sol":"//\\//\\\\/////\\\\"},{"w":10,"h":8,"laser":{"x":9,"y":7,"dx":-1,"dy":0},"targets":[[6,2],[0,4],[5,5]],"walls":[[0,2],[9,4],[3,5],[3,3],[2,5]],"eyes":[[7,6],[2,7],[6,5]],"mirrors":[{"x":5,"y":7,"s":"/","r":1},{"x":5,"y":3,"s":"\\","r":0},{"x":4,"y":3,"s":"/","r":1},{"x":4,"y":2,"s":"/","r":1,"split":1},{"x":2,"y":2,"s":"\\","r":1},{"x":2,"y":4,"s":"/","r":1},{"x":4,"y":1,"s":"\\","r":1},{"x":5,"y":1,"s":"/","r":1},{"x":5,"y":2,"s":"\\","r":0},{"x":8,"y":2,"s":"/","r":1},{"x":4,"y":5,"s":"\\","r":1},{"x":6,"y":3,"s":"/","r":1},{"x":3,"y":1,"s":"/","r":1},{"x":1,"y":7,"s":"\\","r":1},{"x":7,"y":3,"s":"/","r":1},{"x":2,"y":0,"s":"/","r":1},{"x":7,"y":0,"s":"\\","r":1}],"best":6,"sol":"\\\\\\///\\/\\//\\//\\"}]};
+  const CATS=[["leicht","🟢 Leicht"],["mittel","🟡 Mittel"],["schwer","🟠 Schwer"],["extra","🔥 Extra schwer"]];
+  const NAMES={leicht:"Leicht",mittel:"Mittel",schwer:"Schwer",extra:"Extra schwer"};
+  const TEXT={leicht:"Ein Ziel, wenige Spiegel – zum Warmwerden.",mittel:"Mehr Spiegel, Mauern und Lockspiegel. Manche Spiegel sind fest 🔒.",
+    schwer:"Zwei Ziele müssen getroffen werden – und Vorsicht vor den Sperrzonen 👁!",extra:"Drei Ziele, Sperrzonen und ein Strahlteiler ½, der das Licht aufteilt. Nur für echte Profis!"};
+  const svg=$("#svgLaser"),g=S("g",{},svg),CS=60;
+  let cat="leicht",li=0,L,clicks=0,hintUsed=false;
+  const stars=store.get("laserStars",{});
+  const id=()=>cat+"-"+li;
+  function renderCats(){const b=$("#lvlCats");b.innerHTML="";CATS.forEach(([k,l])=>{const n=DATA[k].length,s=DATA[k].filter((_,i)=>stars[k+"-"+i]).length;
+    const x=document.createElement("button");x.setAttribute("role","tab");x.setAttribute("aria-selected",k===cat);x.innerHTML=`${l} <span class="badge">${s}/${n}</span>`;x.onclick=()=>{cat=k;load(0);};b.appendChild(x);});}
+  function bar(){const b=$("#lvlBar");b.innerHTML="";DATA[cat].forEach((_,i)=>{const s=stars[cat+"-"+i]||0;const x=document.createElement("button");
+    x.innerHTML=`${i+1}<small class="st">${s?"★".repeat(s)+"☆".repeat(3-s):""}</small>`;x.setAttribute("aria-pressed",i===li);x.setAttribute("aria-label",`Level ${i+1}`+(s?`, ${s} Sterne`:""));x.onclick=()=>load(i);b.appendChild(x);});}
+  function load(i){li=i;clicks=0;hintUsed=false;L=JSON.parse(JSON.stringify(DATA[cat][i]));let ri=0;L.mirrors.forEach(m=>{if(m.r)m.ri=ri++;});
+    svg.setAttribute("viewBox",`0 0 ${L.w*CS} ${L.h*CS}`);$("#lvlClicks").textContent=0;
+    $("#lvlText").innerHTML=L.name?`<b>${L.name}:</b> ${L.text}`:`<b>${NAMES[cat]} ${i+1}:</b> ${TEXT[cat]}`;
+    $("#lvlCap").textContent=`${NAMES[cat]} · Level ${i+1} von ${DATA[cat].length}`;$("#lvlBest").textContent=`${L.best} Klick${L.best===1?"":"s"}`;
+    $("#lvlNext").hidden=true;$("#lvlHint").disabled=false;$("#fb8").className="fb";renderCats();bar();draw();}
+  const key=(x,y)=>x+","+y;
+  function trace(){const W=L.w,H=L.h,walls=new Set(L.walls.map(w=>key(w[0],w[1]))),eyes=new Set(L.eyes.map(e=>key(e[0],e[1]))),tg=new Set(L.targets.map(t=>key(t[0],t[1])));
+    const el={};L.mirrors.forEach(m=>el[key(m.x,m.y)]=m);const lz=L.laser;
+    const beams=[[lz.x,lz.y,lz.dx,lz.dy]],seen=new Set(),hit=new Set(),segs=[];let eyeHit=null;
+    while(beams.length){let [x,y,dx,dy]=beams.pop();const sx=x,sy=y;let ex,ey;
+      while(true){x+=dx;y+=dy;
+        if(x<0||y<0||x>=W||y>=H||walls.has(key(x,y))||(x===lz.x&&y===lz.y)){ex=x-dx*.5;ey=y-dy*.5;break;}
+        if(eyes.has(key(x,y))){eyeHit=[x,y];ex=x;ey=y;break;}
+        if(tg.has(key(x,y)))hit.add(key(x,y));
+        const k=x+","+y+","+dx+","+dy;if(seen.has(k)){ex=x;ey=y;break;}seen.add(k);
+        const m=el[key(x,y)];
+        if(m){const nd=m.s==="/"?[-dy,-dx]:[dy,dx];
+          if(m.split){beams.push([x,y,nd[0],nd[1]]);}
+          else{segs.push([sx,sy,x,y]);beams.push([x,y,nd[0],nd[1]]);ex=null;break;}}}
+      if(ex!=null)segs.push([sx,sy,ex,ey]);}
+    return{segs,hit,eyeHit};}
   const cx=v=>v*CS+CS/2;
-  function draw(){g.innerHTML="";
+  function draw(flash){g.innerHTML="";const W=L.w,H=L.h;
     for(let x=0;x<W;x++)for(let y=0;y<H;y++)S("rect",{x:x*CS+1,y:y*CS+1,width:CS-2,height:CS-2,rx:6,fill:(x+y)%2?"#121722":"#151b27"},g);
-    if(L.tube)S("rect",{x:4*CS+8,y:1*CS+8,width:CS-16,height:5*CS-16,rx:10,fill:"none",stroke:"#5d6b85","stroke-width":3,"stroke-dasharray":"6 5"},g);
-    L.walls.forEach(([x,y])=>{S("rect",{x:x*CS+3,y:y*CS+3,width:CS-6,height:CS-6,rx:6,fill:"#3b4352"},g);for(let k=0;k<3;k++)line(g,{x:x*CS+6,y:y*CS+16+k*20},{x:x*CS+CS-6,y:y*CS+16+k*20},{stroke:"#2b313d","stroke-width":2});});
-    if(L.tube)T(g,2*CS+CS/2,2*CS-8,"Mauer",{"text-anchor":"middle",fill:C.muted,"font-size":14});
-    const T0=L.target;
-    if(L.dst)T(g,cx(T0.x),cx(T0.y)+14,L.dst,{"text-anchor":"middle","font-size":40});
-    else{S("circle",{cx:cx(T0.x),cy:cx(T0.y),r:26,fill:"none",stroke:C.bad,"stroke-width":4},g);S("circle",{cx:cx(T0.x),cy:cx(T0.y),r:15,fill:"none",stroke:"#fff","stroke-width":4},g);S("circle",{cx:cx(T0.x),cy:cx(T0.y),r:6,fill:C.bad},g);}
-    const {pts,hit}=trace(),lz=L.laser,sx=cx(lz.x),sy=cx(lz.y);let d=`M${sx},${sy}`;pts.slice(1).forEach(p=>d+=` L${cx(p.x)},${cx(p.y)}`);
-    const rc=L.src?"#ffcf6e":"#ff5c77";S("path",{d,stroke:rc,"stroke-width":16,fill:"none",opacity:.18,"stroke-linejoin":"round"},g);S("path",{d,stroke:rc,"stroke-width":4,fill:"none","stroke-linejoin":"round"},g);
-    if(L.src)T(g,sx,sy+14,L.src,{"text-anchor":"middle","font-size":42});
-    else{const lg=S("g",{transform:`translate(${sx},${sy}) rotate(${Math.atan2(lz.dy,lz.dx)*180/Math.PI})`},g);S("rect",{x:-30,y:-14,width:44,height:28,rx:5,fill:"#4a5368",stroke:"#8a94ad"},lg);S("rect",{x:12,y:-6,width:10,height:12,rx:2,fill:"#ff5c77"},lg);}
-    L.mirrors.forEach(m=>{const mg=S("g",{transform:`translate(${cx(m.x)},${cx(m.y)})`,style:"cursor:pointer"},g);
-      S("rect",{x:-CS/2+4,y:-CS/2+4,width:CS-8,height:CS-8,rx:8,fill:"#1e2a3d",stroke:"#3d5a85","stroke-width":1.5},mg);
-      const a=m.s==="/"?{x:-24,y:24}:{x:-24,y:-24};line(mg,a,{x:-a.x,y:-a.y},{stroke:C.mirror,"stroke-width":7,"stroke-linecap":"round"});
-      T(mg,CS/2-16,-CS/2+20,"↻",{fill:"#8dbcff","font-size":15,"text-anchor":"middle"});
-      mg.setAttribute("tabindex","0");mg.setAttribute("role","button");mg.setAttribute("aria-label",`Spiegel in Zeile ${m.y+1}, Spalte ${m.x+1} drehen`);
-      const rot=()=>{if(L.done)return;m.s=m.s==="/"?"\\":"/";clicks++;$("#lvlClicks").textContent=clicks;draw();};
-      mg.addEventListener("click",rot);mg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();rot();}});});
-    if(hit&&!L.done){L.done=true;if(!won.includes(li)){won.push(li);store.set("laser",won);}bar();
-      fb("fb8","ok",`🎯 Geschafft mit ${clicks} Klick${clicks===1?"":"s"}!`+(clicks<=L.best?" Bestleistung!":` Geht es mit ${L.best} Klicks?`)+(li===0?" So funktioniert ein <b>Periskop</b>: Zwei parallele 45°-Spiegel lenken das Licht über die Mauer. Zeichne diesen Lichtweg in Aufgabe 9 ein.":""));
-      if(li<levels.length-1)$("#lvlNext").hidden=false;if(won.length===levels.length)markDone(8);S("circle",{cx:cx(T0.x),cy:cx(T0.y),r:34,fill:C.ok,opacity:.3},g);}}
-  $("#lvlReset").onclick=()=>load(li);$("#lvlNext").onclick=()=>load(li+1);load(0);
+    if(L.tube)S("rect",{x:4*CS+6,y:1*CS+6,width:CS-12,height:5*CS-12,rx:10,fill:"none",stroke:"#5d6b85","stroke-width":3,"stroke-dasharray":"6 5"},g);
+    L.walls.forEach(([x,y])=>{S("rect",{x:x*CS+3,y:y*CS+3,width:CS-6,height:CS-6,rx:6,fill:"#3b4352"},g);for(let k=0;k<3;k++)line(g,{x:x*CS+6,y:y*CS+14+k*16},{x:x*CS+CS-6,y:y*CS+14+k*16},{stroke:"#2b313d","stroke-width":2});});
+    if(L.tube)T(g,2*CS+CS/2,2*CS-8,"Mauer",{"text-anchor":"middle",fill:C.muted,"font-size":13});
+    const {segs,hit,eyeHit}=trace();
+    L.eyes.forEach(([x,y])=>{const hitNow=eyeHit&&eyeHit[0]===x&&eyeHit[1]===y;S("rect",{x:x*CS+4,y:y*CS+4,width:CS-8,height:CS-8,rx:8,fill:hitNow?"#5a1d1d":"#2a1717",stroke:C.bad,"stroke-width":2,"stroke-dasharray":"5 4"},g);
+      const e=eyeShape(g,cx(x),cx(y));e.setAttribute("transform",`translate(${cx(x)},${cx(y)}) scale(.72)`);});
+    L.targets.forEach(([x,y])=>{const ok=hit.has(key(x,y));
+      if(L.dst){T(g,cx(x),cx(y)+13,L.dst,{"text-anchor":"middle","font-size":34});if(ok)S("circle",{cx:cx(x),cy:cx(y),r:26,fill:C.ok,opacity:.25},g);return;}
+      S("circle",{cx:cx(x),cy:cx(y),r:23,fill:ok?"#16301f":"none",stroke:ok?C.ok:C.bad,"stroke-width":4},g);S("circle",{cx:cx(x),cy:cx(y),r:13,fill:"none",stroke:"#fff","stroke-width":3},g);S("circle",{cx:cx(x),cy:cx(y),r:5,fill:ok?C.ok:C.bad},g);});
+    const rc=L.src?"#ffcf6e":"#ff5c77";
+    segs.forEach(([a,b,c,d])=>{line(g,{x:cx(a),y:cx(b)},{x:cx(c),y:cx(d)},{stroke:rc,"stroke-width":14,opacity:.16,"stroke-linecap":"round"});line(g,{x:cx(a),y:cx(b)},{x:cx(c),y:cx(d)},{stroke:rc,"stroke-width":3.5,"stroke-linecap":"round"});});
+    const lz=L.laser,sx=cx(lz.x),sy=cx(lz.y);
+    if(L.src)T(g,sx,sy+14,L.src,{"text-anchor":"middle","font-size":38});
+    else{const lg=S("g",{transform:`translate(${sx},${sy}) rotate(${Math.atan2(lz.dy,lz.dx)*180/Math.PI})`},g);S("rect",{x:-26,y:-12,width:38,height:24,rx:5,fill:"#4a5368",stroke:"#8a94ad"},lg);S("rect",{x:10,y:-5,width:9,height:10,rx:2,fill:"#ff5c77"},lg);}
+    L.mirrors.forEach(m=>{const mg=S("g",{transform:`translate(${cx(m.x)},${cx(m.y)})`},g);
+      const rot=!!m.r;if(rot)mg.style.cursor="pointer";
+      S("rect",{x:-CS/2+4,y:-CS/2+4,width:CS-8,height:CS-8,rx:8,fill:rot?"#1e2a3d":"#20232b",stroke:flash===m?C.lamp:(rot?"#3d5a85":"#4a4f5c"),"stroke-width":flash===m?4:1.5},mg);
+      const a=m.s==="/"?{x:-20,y:20}:{x:-20,y:-20};
+      if(m.split){line(mg,a,{x:-a.x,y:-a.y},{stroke:"#9fd8ff","stroke-width":7,"stroke-linecap":"round",opacity:.55,"stroke-dasharray":"6 4"});T(mg,-CS/2+13,CS/2-9,"½",{fill:"#9fd8ff","font-size":13,"text-anchor":"middle","font-weight":700});}
+      else line(mg,a,{x:-a.x,y:-a.y},{stroke:rot?C.mirror:"#8f98a8","stroke-width":6,"stroke-linecap":"round"});
+      T(mg,CS/2-14,-CS/2+17,rot?"↻":"🔒",{fill:"#8dbcff","font-size":rot?13:11,"text-anchor":"middle"});
+      if(rot){mg.setAttribute("tabindex","0");mg.setAttribute("role","button");mg.setAttribute("aria-label",`${m.split?"Strahlteiler":"Spiegel"} in Zeile ${m.y+1}, Spalte ${m.x+1} drehen`);
+        const turn=()=>{if(L.done)return;m.s=m.s==="/"?"\\":"/";clicks++;$("#lvlClicks").textContent=clicks;draw();};
+        mg.addEventListener("click",turn);mg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();turn();}});}});
+    $("#lvlTargets").textContent=`${hit.size}/${L.targets.length}`;
+    if(eyeHit&&!L.done){const [x,y]=eyeHit;S("circle",{cx:cx(x),cy:cx(y),r:30,fill:C.bad,opacity:.35},g);fb("fb8","bad","⚠️ Sperrzone getroffen! Ein Laser darf nie ins Auge – auch nicht über einen Spiegel. Lenke den Strahl um.");}
+    else if(!L.done&&$("#fb8").classList.contains("bad"))$("#fb8").className="fb";
+    if(!eyeHit&&hit.size===L.targets.length&&!L.done){L.done=true;
+      let s=clicks<=L.best?3:clicks<=L.best+3?2:1;if(hintUsed)s=Math.min(s,2);const old=stars[id()]||0;if(s>old){stars[id()]=s;store.set("laserStars",stars);}
+      renderCats();bar();
+      fb("fb8","ok",`🎯 Geschafft mit ${clicks} Klick${clicks===1?"":"s"}! ${"★".repeat(s)}${"☆".repeat(3-s)}`+(s<3?` – mit ${L.best} Klicks gibt es 3 Sterne.`:" Bestleistung!")+
+        (L.src?" So funktioniert ein <b>Periskop</b>: Zwei parallele 45°-Spiegel lenken das Licht über die Mauer. Zeichne diesen Lichtweg in Aufgabe 9 ein.":""));
+      const more=li<DATA[cat].length-1||CATS.findIndex(c=>c[0]===cat)<CATS.length-1;$("#lvlNext").hidden=!more;$("#lvlHint").disabled=true;
+      segs.length;S("rect",{x:0,y:0,width:W*CS,height:H*CS,fill:C.ok,opacity:.06},g);
+      if(Object.keys(stars).length>=6)markDone(8);}}
+  $("#lvlReset").onclick=()=>load(li);
+  $("#lvlNext").onclick=()=>{if(li<DATA[cat].length-1)load(li+1);else{const ci=CATS.findIndex(c=>c[0]===cat);cat=CATS[ci+1][0];load(0);}};
+  $("#lvlHint").onclick=()=>{if(L.done)return;const wrong=L.mirrors.filter(m=>m.r&&m.s!==L.sol[m.ri]);
+    if(!wrong.length){fb("fb8","info","Alle Spiegel auf dem Lösungsweg stehen schon richtig – schau noch einmal genau hin!");return;}
+    const m=wrong[Math.floor(Math.random()*wrong.length)];hintUsed=true;draw(m);
+    fb("fb8","info",`💡 Der gelb markierte Spiegel (Zeile ${m.y+1}, Spalte ${m.x+1}) steht noch falsch. Mit Tipp gibt es höchstens 2 Sterne.`);setTimeout(()=>{if(!L.done)draw();},2500);};
+  load(0);
 })();
 
 /* =========================================================

@@ -28,7 +28,7 @@ Interaktive Unterrichtsseite zur Reflexion des Lichts für Physik Klasse 7 – p
 5. **Spiegelbild** (AB 6, Aufgabe 3): Gegenstand und Auge verschieben, Schirm hinter den Spiegel stellen, Aussagen prüfen.
 6. **Zeichnen** (AB 7, Aufgabe 5): Konstruktion in fünf Schritten, typische Fehler, fünf Einstellaufgaben.
 7. **Übungen** (AB 8, Aufgaben 4–9): nach ● Basis, ●● Mittel, ●●● Experte filterbar, mit Hilfen.
-8. **Laser-Rätsel**: Periskop aus Aufgabe 9 und zwei Bonus-Level.
+8. **Laser-Rätsel**: 25 Level in vier Stufen – 🟢 Leicht (ab dem Periskop aus Aufgabe 9), 🟡 Mittel, 🟠 Schwer, 🔥 Extra schwer. Neue Bausteine: feste Spiegel 🔒, Sperrzonen 👁 (Laser nie ins Auge), mehrere Ziele, Strahlteiler ½. Sterne für wenige Klicks, Tipp-Funktion.
 9. **Abschluss**: Lückentext, Quiz, Selbstcheck mit Wiederholungs-Tipps, Merkblatt drucken.
 
 Direkte Einstiege über `#schritt1` bis `#schritt9`.
@@ -41,3 +41,7 @@ Repository herunterladen und [index.html](./index.html) im Browser öffnen. Kein
 
 - **[Lichtlabor Sehen](https://jubitwo.github.io/Lichtlabor-Sehen/):** Lichtquellen, Sehvorgang, Lichtstrahlmodell.
 - **[Schattenlabor](https://jubitwo.github.io/Schattenlabor/):** Schatten, Kern- und Halbschatten.
+
+## Laser-Level
+
+Die Level werden mit [tools/gen_levels.py](./tools/gen_levels.py) erzeugt. Das Skript prüft jedes Level mit einem Löser: Es ist lösbar, die Startstellung ist nicht schon die Lösung, und die kleinste Zahl nötiger Klicks wird als Bestwert gespeichert.
