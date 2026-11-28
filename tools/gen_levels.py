@@ -116,7 +116,8 @@ def gen(rng, W, H, turns, decoys, walls_n, fixed_n=0, n_targets=1, eyes_n=0, spl
     def walk(x, y, dx, dy, nturns, allow_split):
         cells = []
         turns_left = nturns
-        split_done = not allow_split
+        splits_left = int(allow_split)
+        split_done = splits_left == 0
         for _ in range(400):
             if turns_left == 0 and split_done:
                 break
@@ -144,7 +145,8 @@ def gen(rng, W, H, turns, decoys, walls_n, fixed_n=0, n_targets=1, eyes_n=0, spl
             if not split_done and turns_left == 1: use_split = True
             if use_split:
                 mirrors.append(dict(x=x, y=y, s=s, r=1, split=1))
-                split_done = True
+                splits_left -= 1
+                split_done = splits_left == 0
                 # reflektierter Ast
                 br = walk(x, y, ndx, ndy, branch_turns, False)
                 if br is None: return None
@@ -223,6 +225,8 @@ CFG = {
     'mittel':  dict(W=9, H=7, turns=(4, 4), decoys=(3, 4), walls=(4, 6), fixed=1, eyes=(0, 1)),
     'schwer':  dict(W=10, H=7, turns=(5, 6), decoys=(5, 6), walls=(5, 7), fixed=1, targets=2, eyes=(1, 2)),
     'extra':   dict(W=10, H=8, turns=(5, 6), decoys=(6, 8), walls=(5, 8), fixed=2, targets=3, eyes=(2, 3), splitter=True),
+    # Meister: größeres Feld, zwei Strahlteiler, vier Ziele
+    'meister': dict(W=11, H=8, turns=(5, 7), decoys=(7, 9), walls=(6, 9), fixed=2, targets=4, eyes=(3, 4), splitter=2),
 }
 
 def make(level, n, seed):
@@ -234,11 +238,11 @@ def make(level, n, seed):
                 c.get('fixed', 0), c.get('targets', 1), rng.randint(*c.get('eyes', (0, 0))), c.get('splitter', False))
         if not L: continue
         nrot = sum(1 for m in L['mirrors'] if m.get('r'))
-        if nrot > 15: continue
+        if nrot > (18 if level == 'meister' else 15): continue
         sols, best, bestsol, init_ok = solve(L)
         if not sols or init_ok: continue
-        need = {'leicht': 2, 'mittel': 3, 'schwer': 5, 'extra': 6}[level]
-        maxsol = {'leicht': 99, 'mittel': 8, 'schwer': 4, 'extra': 2}[level]
+        need = {'leicht': 2, 'mittel': 3, 'schwer': 5, 'extra': 6, 'meister': 8}[level]
+        maxsol = {'leicht': 99, 'mittel': 8, 'schwer': 4, 'extra': 2, 'meister': 2}[level]
         if best < need or len(sols) > maxsol: continue
         # Ziel darf nicht direkt am Rand-Laser kleben
         L['best'] = best; L['sol'] = ''.join(bestsol); L['nsol'] = len(sols)
@@ -248,9 +252,11 @@ def make(level, n, seed):
 
 if __name__ == '__main__':
     res = {}
-    seeds = {'leicht': 11, 'mittel': 22, 'schwer': 33, 'extra': 44}
-    counts = {'leicht': 5, 'mittel': 6, 'schwer': 6, 'extra': 7}
-    for k in CFG:
+    seeds = {'leicht': 11, 'mittel': 22, 'schwer': 33, 'extra': 44, 'meister': 55}
+    counts = {'leicht': 5, 'mittel': 6, 'schwer': 6, 'extra': 7, 'meister': 6}
+    only = sys.argv[1:] or list(CFG)
+    for k in only:
         res[k] = make(k, counts[k], seeds[k])
         print(k, [(L['best'], L['nsol'], len([m for m in L['mirrors'] if m.get('r')])) for L in res[k]], file=sys.stderr)
-    json.dump(res, open('/home/claude/build/levels.json', 'w'))
+    out = sys.stdout if len(only) < len(CFG) else open('levels.json', 'w')
+    json.dump(res, out, separators=(',', ':'))
