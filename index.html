@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Reflexion des Lichts – interaktive Lernseite Klasse 7</title>
 <meta name="description" content="Interaktive Lernseite zur Reflexion des Lichts (Physik Klasse 7) passend zum Arbeitsblatt: Reflexionsgesetz, gerichtete und diffuse Reflexion, Spiegelbild, Übungen, Laser-Rätsel.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Reflexionslabor – gleiche „Dunkelkammer“ wie Lichtlabor Sehen und Schattenlabor */
 :root{
@@ -217,6 +215,111 @@ details.legend{margin-top:12px;font-size:14px}
 details.legend summary{cursor:pointer;color:var(--cool)}
 details.legend ul{margin:6px 0 0;padding-left:18px}
 </style>
+
+
+<style id="lernoptik">
+/* ===== Lernoptik „Karoheft“ v1 – gemeinsame Gestaltung aller Lernseiten (Mathe & Physik) =====
+   Farbe hat Bedeutung, auf jeder Seite gleich:
+   Blau   = das, was du veränderst (Regler, Eingabe, das passende Teil im Bild)
+   Orange = das, was sich dadurch ändert (Ergebnis, Textmarker)
+   Grün = richtig · Rot = noch nicht richtig · Gelb = Merke
+   Schrift: Lexend (für flüssiges Lesen entwickelt). */
+@font-face{font-family:"Lexend";src:url("lernoptik/lexend-regular.woff") format("woff");font-weight:300 449;font-display:swap}
+@font-face{font-family:"Lexend";src:url("lernoptik/lexend-medium.woff") format("woff");font-weight:450 599;font-display:swap}
+@font-face{font-family:"Lexend";src:url("lernoptik/lexend-bold.woff") format("woff");font-weight:600 900;font-display:swap}
+:root{
+  --lo-papier:#f5f8fc; --lo-karo:#dfe7f1; --lo-karte:#ffffff; --lo-tinte:#17212e; --lo-grau:#526173; --lo-linie:#c9d5e2;
+  --lo-blau:#1d5bd8; --lo-blau-hell:#e6eeff; --lo-orange:#e06d06; --lo-orange-hell:#fff0e0; --lo-marker:#ffd6a3;
+  --lo-gruen:#16804c; --lo-gruen-hell:#e1f3e9; --lo-rot:#c4322b; --lo-rot-hell:#fce8e5; --lo-gelb:#ffe27a; --lo-gelb-hell:#fff7d6;
+  --lo-schrift:"Lexend","Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --lo-r-klein:8px; --lo-r:14px;
+  --lo-karo-muster:linear-gradient(var(--lo-karo) 1px,transparent 1px),linear-gradient(90deg,var(--lo-karo) 1px,transparent 1px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --lo-papier:#111821; --lo-karo:#1a2430; --lo-karte:#18212c; --lo-tinte:#e8eef5; --lo-grau:#9fb0c2; --lo-linie:#2d3b4b;
+  --lo-blau:#7aa7ff; --lo-blau-hell:#1a2a47; --lo-orange:#ffa24d; --lo-orange-hell:#3a2512; --lo-marker:#6b3e12;
+  --lo-gruen:#5fd39a; --lo-gruen-hell:#143223; --lo-rot:#ff8a7e; --lo-rot-hell:#3d1c19; --lo-gelb:#8a7420; --lo-gelb-hell:#2e2810;}}
+
+/* --- Schrift: eine Familie für alles, Zahlen gleich breit --- */
+body,button,input,select,textarea{font-family:var(--lo-schrift)}
+body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+
+/* --- Regler: blau, großer Griff, Wert groß daneben, Anfang und Ende darunter --- */
+.lo-regler{display:inline-flex!important;flex-direction:column;gap:2px;vertical-align:middle;min-width:min(220px,100%);max-width:100%}
+.lo-regler-zeile{display:flex!important;align-items:center;gap:10px}
+.lo-regler input[type=range]{flex:1 1 auto;min-width:120px;width:100%}
+.lo-wert{min-width:2.6em;padding:2px 9px!important;border-radius:999px!important;background:var(--lo-blau)!important;color:#fff!important;border:none!important;font:700 1rem/1.5 var(--lo-schrift)!important;text-align:center;white-space:nowrap;opacity:1!important}
+.lo-regler .lo-wert,.lo-wert{display:inline-block}
+label:has(.lo-regler){flex-wrap:wrap}
+.lo-skala>span{display:inline!important;margin:0!important;padding:0!important}
+.lo-skala{display:flex!important;justify-content:space-between;font-size:.78rem;color:var(--lo-grau);padding:0 4px;line-height:1.2}
+input[type=range]{-webkit-appearance:none;appearance:none;height:34px;background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;cursor:pointer;accent-color:var(--lo-blau);margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--lo-blau) var(--lo-fill,50%),var(--lo-linie) var(--lo-fill,50%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:var(--lo-linie)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:var(--lo-blau)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:4px solid var(--lo-blau);box-shadow:0 1px 3px rgba(23,33,46,.35)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--lo-blau);box-shadow:0 1px 3px rgba(23,33,46,.35)}
+input[type=range]:focus-visible{outline:3px solid var(--lo-orange);outline-offset:3px;border-radius:8px}
+
+/* --- Eingabefelder: was du eintippst, ist blau umrandet --- */
+input[type=number],input[type=text],input:not([type]),select{border-color:var(--lo-linie)}
+input[type=number]:focus,input[type=text]:focus,input:not([type]):focus,select:focus{border-color:var(--lo-blau)!important;box-shadow:0 0 0 3px var(--lo-blau-hell);outline:none}
+:focus-visible{outline:3px solid var(--lo-orange);outline-offset:2px}
+[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none}
+
+/* --- Textmarker: was sich gerade geändert hat, leuchtet kurz orange auf --- */
+.lo-neu{animation:lo-marker 1.1s ease-out}
+@keyframes lo-marker{0%{background-color:var(--lo-marker);box-shadow:0 0 0 4px var(--lo-marker)}100%{background-color:transparent;box-shadow:0 0 0 4px transparent}}
+@media (prefers-reduced-motion:reduce){.lo-neu{animation:none;background-color:var(--lo-orange-hell)}}
+
+/* --- Bausteine, die jede Seite nutzen kann --- */
+.lo-merke{background:var(--lo-gelb-hell);border-left:6px solid var(--lo-gelb);border-radius:var(--lo-r-klein);padding:12px 16px}
+.lo-du{color:var(--lo-blau);font-weight:700}
+.lo-folge{color:var(--lo-orange);font-weight:700}
+
+/* --- Tabellen: auf dem Handy als Karten (Spaltenname über dem Wert) --- */
+@media (max-width:600px){
+  table.lo-stapel{min-width:0!important;width:100%}
+  table.lo-stapel thead{display:none}
+  table.lo-stapel tr{display:block;padding:8px 0;border-bottom:1px solid var(--lo-linie)}
+  table.lo-stapel td,table.lo-stapel th{display:block;border:none!important;padding:2px 0!important;text-align:left!important;width:auto!important}
+  table.lo-stapel td:first-child{font-weight:700;font-size:1.05em}
+  table.lo-stapel td:first-child::before{display:none!important}
+  table.lo-stapel td[data-label]::before{content:attr(data-label);display:block;font-size:.75rem;font-weight:500;color:var(--lo-grau)}
+}
+/* --- Druck: Farben behalten, Regler ausblenden --- */
+@media print{.lo-skala,.lo-wert{display:none}}
+</style>
+<style id="lernoptik-seite">
+/* Reflexion: Seite hell auf Karopapier; Versuchsflächen (.stage) bleiben dunkel wie ein abgedunkelter Versuchsraum */
+:root:not(#lo){color-scheme:light;
+  --room:var(--lo-papier); --panel:var(--lo-karte); --panel-2:#eef3f9; --line:var(--lo-linie);
+  --ink:var(--lo-tinte); --muted:var(--lo-grau); --lamp:var(--lo-blau); --lamp-ink:#fff; --cool:var(--lo-blau);
+  --ok:var(--lo-gruen); --ok-bg:var(--lo-gruen-hell); --bad:var(--lo-rot); --bad-bg:var(--lo-rot-hell);
+  --f-display:var(--lo-schrift); --f-body:var(--lo-schrift); --f-mono:var(--lo-schrift)}
+body{background-color:var(--lo-papier)!important;background-image:var(--lo-karo-muster)!important;background-size:22px 22px!important;color:var(--lo-tinte)}
+.stage{--room:#0f131b; --panel:#171d28; --panel-2:#1d2432; --line:#2b3446; --ink:#ebe6da; --muted:#949daf;
+  --lamp:#ffcf6e; --lamp-ink:#221a05; --cool:#8dbcff; --ok:#86d9a0; --ok-bg:#16301f; --bad:#ff9a85; --bad-bg:#3a1c17;
+  color-scheme:dark; color:#ebe6da; background:#0f131b!important}
+.kicker{text-transform:none!important;letter-spacing:0!important;font-size:.95rem!important;font-weight:500!important;color:var(--lo-grau)!important}
+/* feste Dunkelfarben außerhalb der Versuchsflächen auf die Lernoptik umstellen */
+button.primary:hover{background:#1749b3!important}
+button[aria-pressed="true"],.flip button[aria-expanded="true"]{background:var(--lo-blau)!important;border-color:var(--lo-blau)!important;color:#fff!important}
+.steps button[aria-selected="true"],.lvlcats button[aria-selected="true"]{background:var(--lo-blau)!important;border-color:var(--lo-blau)!important;color:#fff!important}
+.steps button[aria-selected="true"] *,.lvlcats button[aria-selected="true"] *{color:#fff!important}
+.merk{background:var(--lo-gelb-hell)!important;border:none!important;border-left:6px solid var(--lo-gelb)!important;color:var(--lo-tinte)}
+.warn{background:var(--lo-rot-hell)!important;border:none!important;border-left:6px solid var(--lo-rot)!important;color:var(--lo-tinte)}
+.fb.ok{background:var(--lo-gruen-hell)!important;border:1px solid var(--lo-gruen)!important;color:var(--lo-tinte)!important}
+.fb.bad{background:var(--lo-rot-hell)!important;border:1px solid var(--lo-rot)!important;color:var(--lo-tinte)!important}
+.fb.info{background:var(--lo-gelb-hell)!important;border:1px solid #d9b52c!important;color:var(--lo-tinte)!important}
+.chip.sel{background:var(--lo-blau-hell)!important;border-color:var(--lo-blau)!important;box-shadow:0 0 0 2px var(--lo-blau-hell)!important}
+.labels .num,.ab-tag{color:#fff!important;background:var(--lo-blau)!important}
+.impuls{background:var(--lo-gelb-hell)!important;border-color:#e6cf7a!important;border-left-color:var(--lo-gelb)!important;color:var(--lo-tinte)}
+.buildsteps li.cur{background:var(--lo-orange-hell)!important}
+.esel{background:var(--lo-gelb-hell)!important;border-color:#e6cf7a!important;color:var(--lo-tinte)}
+.stage .fb,.stage button{color-scheme:dark}
+h1 span,h1 em{color:var(--lo-tinte)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -250,7 +353,7 @@ details.legend ul{margin:6px 0 0;padding-left:18px}
     <tr><td>5 Spiegelbild</td><td>6, Aufgabe 3</td><td>Gegenstand und Auge verschieben, Aussagen prüfen</td><td>Regel</td></tr>
     <tr><td>6 Zeichnen</td><td>7, Aufgabe 5</td><td>Zeichnen in fünf Schritten, Strahlen einstellen</td><td>Anwendung</td></tr>
     <tr><td>7 Übungen</td><td>8, Aufgaben 4–9</td><td>Nach Stufen ● ●● ●●● filterbar, mit Hilfen</td><td>Anwendung / HA</td></tr>
-    <tr><td>8 Laser</td><td>Aufgabe 9 + Bonus</td><td>25 Level in vier Stufen bis „Extra schwer“: Periskop, feste Spiegel, Sperrzonen, mehrere Ziele, Strahlteiler; Sterne für wenige Klicks</td><td>Vertiefung</td></tr>
+    <tr><td>8 Laser</td><td>Aufgabe 9 + Bonus</td><td>31 Level in fünf Stufen bis „Meister“ (zwei Strahlteiler, vier Ziele) plus unbegrenzt viele geprüfte Zufallslevel: Periskop, feste Spiegel, Sperrzonen, mehrere Ziele, Strahlteiler; Sterne für wenige Klicks</td><td>Vertiefung</td></tr>
     <tr><td>9 Abschluss</td><td>Selbstcheck</td><td>Lückentext, Quiz, Selbsteinschätzung mit Wiederholungs-Tipps</td><td>Sicherung</td></tr>
   </table></div>
   <h3>Vorschlag Doppelstunde (Vermutung → Versuch → Regel → Anwendung)</h3>
@@ -284,7 +387,7 @@ details.legend ul{margin:6px 0 0;padding-left:18px}
   <div class="intro">
     <div class="kicker">Schritt 1 <span class="ab-tag">AB 1</span></div>
     <h2>Wie sehe ich um die Ecke?</h2>
-    <p>An unübersichtlichen Ausfahrten hängen große Spiegel. Der Fahrer im <b style="color:#8dbcff">blauen Auto</b> will losfahren – aber hinter der Hausecke kommt das <b style="color:#ff8a7a">rote Auto</b>! <b>Drehe den Spiegel</b>, bis der Fahrer es sehen kann.</p>
+    <p>An unübersichtlichen Ausfahrten hängen große Spiegel. Der Fahrer im <b style="color:#2a66d9">blauen Auto</b> will losfahren – aber hinter der Hausecke kommt das <b style="color:#c4322b">rote Auto</b>! <b>Drehe den Spiegel</b>, bis der Fahrer es sehen kann.</p>
   </div>
   <div class="grid">
     <div class="stage"><span class="cap">Ansicht von oben · Spiegel drehen</span><svg id="svgCorner" viewBox="0 0 800 460" aria-label="Ausfahrt von oben mit Verkehrsspiegel"></svg></div>
@@ -317,7 +420,7 @@ details.legend ul{margin:6px 0 0;padding-left:18px}
     <div class="stage"><span class="cap">Aufgabe 1: Farbe wählen, dann antippen</span><svg id="svgColor" viewBox="0 0 800 400" aria-label="Skizze zum Nachfahren"></svg></div>
     <div class="card">
       <h3 style="margin-top:0">Aufgabe 1</h3>
-      <p>Fahre in der Skizze nach: <b style="color:#ff6b6b">einfallenden Strahl rot</b>, <b style="color:#5aa9ff">reflektierten Strahl blau</b>, <b style="color:#5fd17a">Lot grün</b>.</p>
+      <p>Fahre in der Skizze nach: <b style="color:#c4322b">einfallenden Strahl rot</b>, <b style="color:#2a66d9">reflektierten Strahl blau</b>, <b style="color:#16804c">Lot grün</b>.</p>
       <div class="palette" id="palette">
         <button data-c="#ff6b6b" aria-pressed="true"><i style="background:#ff6b6b"></i>Rot</button>
         <button data-c="#5aa9ff" aria-pressed="false"><i style="background:#5aa9ff"></i>Blau</button>
@@ -577,6 +680,8 @@ details.legend ul{margin:6px 0 0;padding-left:18px}
     <li>Leicht 1 ist das Periskop aus Aufgabe 9: Warum knickt das Licht genau um 90° ab? (α = β = 45°)</li>
     <li>Sperrzonen 👁: Warum darf ein Laser nie ins Auge – auch nicht über einen Spiegel?</li>
     <li>Strahlteiler (Extra schwer): Ein halbdurchlässiger Spiegel lässt einen Teil des Lichts durch und reflektiert den Rest. Wo gibt es so etwas? (Teleprompter, „Spionspiegel“, Lichtschranken)</li>
+    <li>Meister: Erst den Lichtweg planen (Wo muss das Licht hin? Welche Sperrzone liegt im Weg?), dann drehen – wer die Bestwert-Klickzahl schafft, hat vorher gedacht.</li>
+    <li>🎲 Zufallslevel: Für schnelle Gruppen gibt es in jeder Stufe beliebig viele neue Level, die der Computer vorher auf Lösbarkeit prüft.</li>
     <li>Wettbewerb: Wer schafft die meisten Sterne?</li>
   </ul></div>
   <div class="intro">
@@ -591,7 +696,7 @@ details.legend ul{margin:6px 0 0;padding-left:18px}
       <div class="levelbar" id="lvlBar"></div>
       <p id="lvlText"></p>
       <div class="lvlstats"><span>Klicks: <b id="lvlClicks">0</b></span><span>Ziele: <b id="lvlTargets">0/1</b></span><span>Bestwert: <b id="lvlBest">–</b></span></div>
-      <div class="row"><button id="lvlReset">↺ Neu starten</button><button id="lvlHint">💡 Tipp</button><button class="primary" id="lvlNext" hidden>Nächstes Level →</button></div>
+      <div class="row"><button id="lvlReset">↺ Neu starten</button><button id="lvlHint">💡 Tipp</button><button id="lvlRandom" title="Neues, geprüft lösbares Level in der gewählten Stufe">🎲 Zufallslevel</button><button class="primary" id="lvlNext" hidden>Nächstes Level →</button></div>
       <div class="fb" id="fb8"></div>
       <details class="legend"><summary>Legende</summary>
         <ul>
@@ -1048,23 +1153,97 @@ document.addEventListener("keydown",e=>{const tag=(e.target.tagName||"").toLower
    8 LASER-RÄTSEL (Level geprüft mit gen_levels.py)
    ========================================================= */
 (function(){
-  const DATA={"leicht":[{"w":8,"h":6,"laser":{"x":0,"y":1,"dx":1,"dy":0},"targets":[[6,5]],"walls":[[2,2],[2,3],[2,4],[2,5]],"eyes":[],"mirrors":[{"x":4,"y":1,"s":"/","r":1},{"x":4,"y":5,"s":"/","r":1}],"best":2,"sol":"\\\\","nsol":1,"src":"🌳","dst":"👁️","tube":1,"name":"Das Periskop (Aufgabe 9)","text":"Das Licht vom Baum soll über die Mauer ins Auge. Drehe die beiden Spiegel im Sehrohr."},{"w":8,"h":6,"laser":{"x":7,"y":1,"dx":-1,"dy":0},"targets":[[7,3]],"walls":[[0,0],[2,5]],"eyes":[],"mirrors":[{"x":5,"y":1,"s":"\\","r":1},{"x":5,"y":3,"s":"/","r":1},{"x":1,"y":1,"s":"/","r":1}],"best":2,"sol":"/\\/"},{"w":8,"h":6,"laser":{"x":4,"y":0,"dx":0,"dy":1},"targets":[[1,5]],"walls":[[2,0],[3,1]],"eyes":[],"mirrors":[{"x":4,"y":2,"s":"\\","r":1},{"x":1,"y":2,"s":"\\","r":1},{"x":0,"y":4,"s":"\\","r":1}],"best":2,"sol":"//\\"},{"w":8,"h":6,"laser":{"x":5,"y":0,"dx":0,"dy":1},"targets":[[7,0]],"walls":[[2,5],[1,4],[4,4]],"eyes":[],"mirrors":[{"x":5,"y":2,"s":"/","r":1},{"x":7,"y":2,"s":"\\","r":1},{"x":1,"y":1,"s":"\\","r":1}],"best":2,"sol":"\\/\\"},{"w":8,"h":6,"laser":{"x":0,"y":0,"dx":1,"dy":0},"targets":[[0,3]],"walls":[[5,4],[6,4],[4,5],[5,5]],"eyes":[],"mirrors":[{"x":3,"y":0,"s":"/","r":1},{"x":3,"y":3,"s":"\\","r":1},{"x":6,"y":2,"s":"/","r":1}],"best":2,"sol":"\\//"},{"w":8,"h":6,"laser":{"x":0,"y":3,"dx":1,"dy":0},"targets":[[2,5]],"walls":[[5,2],[5,1],[6,0],[4,0]],"eyes":[],"mirrors":[{"x":3,"y":3,"s":"/","r":1},{"x":3,"y":4,"s":"\\","r":1},{"x":2,"y":4,"s":"\\","r":1},{"x":4,"y":5,"s":"/","r":1}],"best":3,"sol":"\\///"}],"mittel":[{"w":9,"h":7,"laser":{"x":6,"y":0,"dx":0,"dy":1},"targets":[[7,4]],"walls":[[3,1],[3,5],[3,2],[1,1],[6,5]],"eyes":[[1,0]],"mirrors":[{"x":6,"y":3,"s":"/","r":1},{"x":8,"y":3,"s":"/","r":1},{"x":8,"y":6,"s":"\\","r":1},{"x":7,"y":6,"s":"\\","r":0},{"x":5,"y":2,"s":"/","r":1},{"x":7,"y":2,"s":"\\","r":1},{"x":2,"y":0,"s":"/","r":1}],"best":3,"sol":"\\\\//\\/"},{"w":9,"h":7,"laser":{"x":1,"y":0,"dx":0,"dy":1},"targets":[[1,3]],"walls":[[4,2],[7,4],[8,6],[2,0]],"eyes":[[2,5]],"mirrors":[{"x":1,"y":2,"s":"/","r":0},{"x":0,"y":2,"s":"\\","r":1},{"x":0,"y":6,"s":"/","r":1},{"x":1,"y":6,"s":"\\","r":1},{"x":7,"y":2,"s":"\\","r":1},{"x":6,"y":5,"s":"\\","r":1},{"x":3,"y":1,"s":"\\","r":1}],"best":3,"sol":"/\\/\\\\\\"},{"w":9,"h":7,"laser":{"x":8,"y":2,"dx":-1,"dy":0},"targets":[[4,3]],"walls":[[2,1],[2,0],[1,1],[3,1],[0,1],[0,0]],"eyes":[],"mirrors":[{"x":6,"y":2,"s":"\\","r":1},{"x":6,"y":6,"s":"/","r":0},{"x":5,"y":6,"s":"/","r":1},{"x":5,"y":3,"s":"/","r":1},{"x":2,"y":5,"s":"\\","r":1},{"x":0,"y":3,"s":"\\","r":1},{"x":2,"y":4,"s":"\\","r":1}],"best":3,"sol":"/\\\\\\\\\\"},{"w":9,"h":7,"laser":{"x":8,"y":4,"dx":-1,"dy":0},"targets":[[0,2]],"walls":[[6,2],[7,6],[6,6],[8,2]],"eyes":[],"mirrors":[{"x":4,"y":4,"s":"\\","r":1},{"x":4,"y":6,"s":"/","r":0},{"x":2,"y":6,"s":"/","r":1},{"x":2,"y":2,"s":"/","r":1},{"x":0,"y":3,"s":"/","r":1},{"x":3,"y":0,"s":"/","r":1},{"x":5,"y":0,"s":"\\","r":1}],"best":3,"sol":"/\\\\//\\"},{"w":9,"h":7,"laser":{"x":0,"y":6,"dx":1,"dy":0},"targets":[[2,3]],"walls":[[7,2],[6,0],[7,1],[6,1]],"eyes":[[7,5]],"mirrors":[{"x":4,"y":6,"s":"/","r":0},{"x":4,"y":4,"s":"\\","r":1},{"x":5,"y":4,"s":"\\","r":1},{"x":5,"y":3,"s":"/","r":1},{"x":7,"y":4,"s":"\\","r":1},{"x":8,"y":5,"s":"\\","r":1},{"x":1,"y":5,"s":"\\","r":1}],"best":3,"sol":"//\\\\\\\\"},{"w":9,"h":7,"laser":{"x":8,"y":6,"dx":-1,"dy":0},"targets":[[0,5]],"walls":[[3,2],[7,3],[2,6],[0,1]],"eyes":[],"mirrors":[{"x":4,"y":6,"s":"/","r":1},{"x":4,"y":3,"s":"/","r":1},{"x":1,"y":3,"s":"/","r":0},{"x":1,"y":5,"s":"\\","r":1},{"x":7,"y":0,"s":"/","r":1},{"x":6,"y":5,"s":"/","r":1},{"x":5,"y":2,"s":"/","r":1}],"best":3,"sol":"\\\\////"}],"schwer":[{"w":10,"h":7,"laser":{"x":0,"y":4,"dx":1,"dy":0},"targets":[[6,0],[4,3]],"walls":[[8,6],[7,6],[9,6],[3,4],[6,1]],"eyes":[[3,0],[5,2]],"mirrors":[{"x":2,"y":4,"s":"/","r":1},{"x":2,"y":5,"s":"/","r":1},{"x":6,"y":5,"s":"\\","r":1},{"x":6,"y":4,"s":"\\","r":0},{"x":4,"y":4,"s":"/","r":1},{"x":4,"y":0,"s":"\\","r":1},{"x":2,"y":2,"s":"/","r":1},{"x":9,"y":5,"s":"\\","r":1},{"x":7,"y":3,"s":"\\","r":1},{"x":9,"y":4,"s":"/","r":1},{"x":9,"y":2,"s":"/","r":1}],"best":5,"sol":"\\\\/\\//\\\\//"},{"w":10,"h":7,"laser":{"x":0,"y":1,"dx":1,"dy":0},"targets":[[5,6],[2,1]],"walls":[[8,0],[6,0],[9,0],[7,0],[8,1],[2,5]],"eyes":[[1,3]],"mirrors":[{"x":4,"y":1,"s":"/","r":1},{"x":4,"y":3,"s":"/","r":1},{"x":5,"y":3,"s":"/","r":1},{"x":5,"y":4,"s":"\\","r":1},{"x":4,"y":4,"s":"\\","r":1},{"x":4,"y":6,"s":"\\","r":0},{"x":9,"y":2,"s":"\\","r":1},{"x":0,"y":5,"s":"\\","r":1},{"x":6,"y":1,"s":"/","r":1},{"x":0,"y":4,"s":"/","r":1},{"x":9,"y":5,"s":"\\","r":1}],"best":5,"sol":"\\\\\\//\\\\//\\"},{"w":10,"h":7,"laser":{"x":9,"y":6,"dx":-1,"dy":0},"targets":[[1,6],[5,3]],"walls":[[3,5],[3,1],[8,2],[3,6],[1,4]],"eyes":[[1,3],[2,0]],"mirrors":[{"x":5,"y":6,"s":"/","r":1},{"x":5,"y":2,"s":"/","r":1},{"x":2,"y":2,"s":"\\","r":1},{"x":2,"y":5,"s":"/","r":0},{"x":0,"y":5,"s":"\\","r":1},{"x":0,"y":6,"s":"/","r":1},{"x":4,"y":4,"s":"/","r":1},{"x":9,"y":3,"s":"/","r":1},{"x":8,"y":4,"s":"/","r":1},{"x":6,"y":2,"s":"/","r":1},{"x":7,"y":4,"s":"\\","r":1},{"x":5,"y":1,"s":"/","r":1}],"best":5,"sol":"\\\\//\\////\\/"},{"w":10,"h":7,"laser":{"x":5,"y":0,"dx":0,"dy":1},"targets":[[3,6],[1,5]],"walls":[[7,2],[6,1],[2,0],[3,3],[8,1]],"eyes":[[3,1]],"mirrors":[{"x":5,"y":2,"s":"/","r":0},{"x":1,"y":2,"s":"\\","r":1},{"x":1,"y":6,"s":"/","r":1},{"x":2,"y":6,"s":"\\","r":1},{"x":2,"y":4,"s":"\\","r":1},{"x":3,"y":4,"s":"/","r":1},{"x":7,"y":6,"s":"\\","r":1},{"x":4,"y":4,"s":"/","r":1},{"x":0,"y":1,"s":"/","r":1},{"x":6,"y":0,"s":"/","r":1},{"x":9,"y":0,"s":"/","r":1},{"x":9,"y":3,"s":"\\","r":1}],"best":5,"sol":"/\\//\\\\////\\"},{"w":10,"h":7,"laser":{"x":9,"y":4,"dx":-1,"dy":0},"targets":[[2,1],[5,3]],"walls":[[0,6],[0,0],[0,5],[9,0],[4,2],[8,3]],"eyes":[[4,0]],"mirrors":[{"x":5,"y":4,"s":"/","r":1},{"x":5,"y":1,"s":"\\","r":0},{"x":3,"y":1,"s":"\\","r":1},{"x":3,"y":2,"s":"\\","r":1},{"x":1,"y":2,"s":"/","r":1},{"x":1,"y":1,"s":"\\","r":1},{"x":4,"y":3,"s":"/","r":1},{"x":0,"y":1,"s":"/","r":1},{"x":2,"y":6,"s":"/","r":1},{"x":7,"y":0,"s":"/","r":1},{"x":3,"y":6,"s":"/","r":1},{"x":2,"y":0,"s":"/","r":1}],"best":5,"sol":"\\//\\///////"},{"w":10,"h":7,"laser":{"x":9,"y":6,"dx":-1,"dy":0},"targets":[[4,6],[8,6]],"walls":[[3,1],[1,1],[2,2],[1,0],[0,2]],"eyes":[[4,2],[9,1]],"mirrors":[{"x":6,"y":6,"s":"/","r":1},{"x":6,"y":3,"s":"/","r":1},{"x":4,"y":3,"s":"\\","r":1},{"x":4,"y":4,"s":"\\","r":0},{"x":5,"y":4,"s":"/","r":1},{"x":5,"y":6,"s":"\\","r":1},{"x":7,"y":2,"s":"\\","r":1},{"x":2,"y":5,"s":"\\","r":1},{"x":0,"y":3,"s":"/","r":1},{"x":0,"y":6,"s":"\\","r":1},{"x":0,"y":4,"s":"/","r":1},{"x":7,"y":4,"s":"\\","r":1}],"best":5,"sol":"\\\\/\\/\\\\/\\/\\"}],"extra":[{"w":10,"h":8,"laser":{"x":9,"y":7,"dx":-1,"dy":0},"targets":[[3,2],[9,1],[7,7]],"walls":[[0,0],[1,0],[2,0],[9,5],[0,4],[5,0]],"eyes":[[9,0],[8,0]],"mirrors":[{"x":6,"y":7,"s":"\\","r":0},{"x":6,"y":3,"s":"\\","r":1,"split":1},{"x":8,"y":3,"s":"\\","r":1},{"x":8,"y":1,"s":"\\","r":1},{"x":6,"y":2,"s":"/","r":1},{"x":4,"y":2,"s":"\\","r":0},{"x":4,"y":1,"s":"/","r":1},{"x":3,"y":1,"s":"\\","r":1},{"x":5,"y":5,"s":"/","r":1},{"x":0,"y":7,"s":"/","r":1},{"x":1,"y":4,"s":"/","r":1},{"x":2,"y":1,"s":"/","r":1},{"x":4,"y":5,"s":"/","r":1},{"x":5,"y":6,"s":"/","r":1}],"best":6,"sol":"///\\\\///////"},{"w":10,"h":8,"laser":{"x":0,"y":5,"dx":1,"dy":0},"targets":[[7,3],[1,0],[4,2]],"walls":[[8,7],[9,7],[8,6],[9,6],[9,2]],"eyes":[[0,2],[0,1]],"mirrors":[{"x":4,"y":5,"s":"\\","r":1},{"x":4,"y":4,"s":"\\","r":1,"split":1},{"x":3,"y":4,"s":"\\","r":0},{"x":3,"y":0,"s":"/","r":1},{"x":4,"y":0,"s":"/","r":0},{"x":5,"y":0,"s":"/","r":1},{"x":5,"y":4,"s":"/","r":1},{"x":7,"y":4,"s":"\\","r":1},{"x":0,"y":3,"s":"/","r":1},{"x":6,"y":5,"s":"/","r":1},{"x":7,"y":2,"s":"\\","r":1},{"x":4,"y":6,"s":"\\","r":1},{"x":7,"y":6,"s":"/","r":1},{"x":8,"y":5,"s":"/","r":1}],"best":6,"sol":"/\\\\\\\\////\\//"},{"w":10,"h":8,"laser":{"x":0,"y":2,"dx":1,"dy":0},"targets":[[1,7],[5,4],[3,6]],"walls":[[6,1],[9,0],[6,0],[8,1],[7,0]],"eyes":[[5,6],[9,6],[9,5]],"mirrors":[{"x":3,"y":2,"s":"/","r":1},{"x":3,"y":5,"s":"/","r":1,"split":1},{"x":4,"y":5,"s":"\\","r":1},{"x":4,"y":4,"s":"/","r":0},{"x":3,"y":7,"s":"\\","r":1},{"x":2,"y":7,"s":"/","r":1},{"x":2,"y":6,"s":"\\","r":0},{"x":1,"y":6,"s":"\\","r":1},{"x":0,"y":1,"s":"/","r":1},{"x":4,"y":0,"s":"/","r":1},{"x":8,"y":2,"s":"/","r":1},{"x":0,"y":7,"s":"\\","r":1},{"x":8,"y":6,"s":"/","r":1},{"x":9,"y":3,"s":"\\","r":1}],"best":6,"sol":"\\\\//\\////\\/\\"},{"w":10,"h":8,"laser":{"x":3,"y":0,"dx":0,"dy":1},"targets":[[9,3],[4,4],[4,2]],"walls":[[0,6],[0,5],[2,7],[2,5],[1,6],[1,7],[2,6],[0,7]],"eyes":[[9,5],[1,0],[4,7]],"mirrors":[{"x":3,"y":2,"s":"/","r":1},{"x":5,"y":2,"s":"\\","r":1},{"x":5,"y":0,"s":"/","r":0},{"x":8,"y":0,"s":"/","r":1},{"x":8,"y":1,"s":"\\","r":1,"split":1},{"x":6,"y":1,"s":"\\","r":1},{"x":6,"y":4,"s":"\\","r":1},{"x":8,"y":3,"s":"\\","r":0},{"x":8,"y":4,"s":"\\","r":1},{"x":0,"y":3,"s":"/","r":1},{"x":9,"y":4,"s":"\\","r":1},{"x":2,"y":4,"s":"\\","r":1},{"x":1,"y":4,"s":"\\","r":1},{"x":6,"y":6,"s":"/","r":1}],"best":6,"sol":"\\/\\///\\/\\\\\\/"},{"w":10,"h":8,"laser":{"x":4,"y":0,"dx":0,"dy":1},"targets":[[3,6],[0,4],[2,2]],"walls":[[7,7],[9,7],[8,7],[6,7],[1,4],[5,7],[3,7]],"eyes":[[3,0],[1,0],[7,5]],"mirrors":[{"x":4,"y":1,"s":"\\","r":1},{"x":0,"y":1,"s":"/","r":0},{"x":0,"y":2,"s":"/","r":1},{"x":3,"y":2,"s":"/","r":1,"split":1},{"x":3,"y":3,"s":"\\","r":1},{"x":0,"y":3,"s":"\\","r":1},{"x":5,"y":2,"s":"\\","r":0},{"x":5,"y":6,"s":"\\","r":1},{"x":8,"y":3,"s":"/","r":1},{"x":1,"y":7,"s":"/","r":1},{"x":9,"y":3,"s":"\\","r":1},{"x":2,"y":7,"s":"/","r":1},{"x":6,"y":5,"s":"\\","r":1},{"x":7,"y":4,"s":"/","r":1},{"x":4,"y":7,"s":"\\","r":1}],"best":6,"sol":"/\\\\/////\\/\\/\\"},{"w":10,"h":8,"laser":{"x":0,"y":3,"dx":1,"dy":0},"targets":[[9,6],[0,5],[4,1]],"walls":[[2,1],[1,4],[2,6],[0,2],[3,5],[5,5]],"eyes":[[8,4],[3,7]],"mirrors":[{"x":4,"y":3,"s":"\\","r":1},{"x":4,"y":0,"s":"\\","r":1},{"x":6,"y":0,"s":"/","r":1},{"x":6,"y":4,"s":"\\","r":1,"split":1},{"x":2,"y":4,"s":"/","r":0},{"x":2,"y":5,"s":"/","r":1},{"x":6,"y":5,"s":"\\","r":0},{"x":8,"y":5,"s":"/","r":1},{"x":8,"y":6,"s":"/","r":1},{"x":4,"y":6,"s":"/","r":1},{"x":8,"y":2,"s":"/","r":1},{"x":9,"y":0,"s":"/","r":1},{"x":6,"y":6,"s":"/","r":1},{"x":1,"y":2,"s":"/","r":1},{"x":7,"y":2,"s":"\\","r":1},{"x":9,"y":1,"s":"\\","r":1}],"best":6,"sol":"//\\//\\\\/////\\\\"},{"w":10,"h":8,"laser":{"x":9,"y":7,"dx":-1,"dy":0},"targets":[[6,2],[0,4],[5,5]],"walls":[[0,2],[9,4],[3,5],[3,3],[2,5]],"eyes":[[7,6],[2,7],[6,5]],"mirrors":[{"x":5,"y":7,"s":"/","r":1},{"x":5,"y":3,"s":"\\","r":0},{"x":4,"y":3,"s":"/","r":1},{"x":4,"y":2,"s":"/","r":1,"split":1},{"x":2,"y":2,"s":"\\","r":1},{"x":2,"y":4,"s":"/","r":1},{"x":4,"y":1,"s":"\\","r":1},{"x":5,"y":1,"s":"/","r":1},{"x":5,"y":2,"s":"\\","r":0},{"x":8,"y":2,"s":"/","r":1},{"x":4,"y":5,"s":"\\","r":1},{"x":6,"y":3,"s":"/","r":1},{"x":3,"y":1,"s":"/","r":1},{"x":1,"y":7,"s":"\\","r":1},{"x":7,"y":3,"s":"/","r":1},{"x":2,"y":0,"s":"/","r":1},{"x":7,"y":0,"s":"\\","r":1}],"best":6,"sol":"\\\\\\///\\/\\//\\//\\"}]};
-  const CATS=[["leicht","🟢 Leicht"],["mittel","🟡 Mittel"],["schwer","🟠 Schwer"],["extra","🔥 Extra schwer"]];
-  const NAMES={leicht:"Leicht",mittel:"Mittel",schwer:"Schwer",extra:"Extra schwer"};
+  const DATA={"leicht":[{"w":8,"h":6,"laser":{"x":0,"y":1,"dx":1,"dy":0},"targets":[[6,5]],"walls":[[2,2],[2,3],[2,4],[2,5]],"eyes":[],"mirrors":[{"x":4,"y":1,"s":"/","r":1},{"x":4,"y":5,"s":"/","r":1}],"best":2,"sol":"\\\\","nsol":1,"src":"🌳","dst":"👁️","tube":1,"name":"Das Periskop (Aufgabe 9)","text":"Das Licht vom Baum soll über die Mauer ins Auge. Drehe die beiden Spiegel im Sehrohr."},{"w":8,"h":6,"laser":{"x":7,"y":1,"dx":-1,"dy":0},"targets":[[7,3]],"walls":[[0,0],[2,5]],"eyes":[],"mirrors":[{"x":5,"y":1,"s":"\\","r":1},{"x":5,"y":3,"s":"/","r":1},{"x":1,"y":1,"s":"/","r":1}],"best":2,"sol":"/\\/"},{"w":8,"h":6,"laser":{"x":4,"y":0,"dx":0,"dy":1},"targets":[[1,5]],"walls":[[2,0],[3,1]],"eyes":[],"mirrors":[{"x":4,"y":2,"s":"\\","r":1},{"x":1,"y":2,"s":"\\","r":1},{"x":0,"y":4,"s":"\\","r":1}],"best":2,"sol":"//\\"},{"w":8,"h":6,"laser":{"x":5,"y":0,"dx":0,"dy":1},"targets":[[7,0]],"walls":[[2,5],[1,4],[4,4]],"eyes":[],"mirrors":[{"x":5,"y":2,"s":"/","r":1},{"x":7,"y":2,"s":"\\","r":1},{"x":1,"y":1,"s":"\\","r":1}],"best":2,"sol":"\\/\\"},{"w":8,"h":6,"laser":{"x":0,"y":0,"dx":1,"dy":0},"targets":[[0,3]],"walls":[[5,4],[6,4],[4,5],[5,5]],"eyes":[],"mirrors":[{"x":3,"y":0,"s":"/","r":1},{"x":3,"y":3,"s":"\\","r":1},{"x":6,"y":2,"s":"/","r":1}],"best":2,"sol":"\\//"},{"w":8,"h":6,"laser":{"x":0,"y":3,"dx":1,"dy":0},"targets":[[2,5]],"walls":[[5,2],[5,1],[6,0],[4,0]],"eyes":[],"mirrors":[{"x":3,"y":3,"s":"/","r":1},{"x":3,"y":4,"s":"\\","r":1},{"x":2,"y":4,"s":"\\","r":1},{"x":4,"y":5,"s":"/","r":1}],"best":3,"sol":"\\///"}],"mittel":[{"w":9,"h":7,"laser":{"x":6,"y":0,"dx":0,"dy":1},"targets":[[7,4]],"walls":[[3,1],[3,5],[3,2],[1,1],[6,5]],"eyes":[[1,0]],"mirrors":[{"x":6,"y":3,"s":"/","r":1},{"x":8,"y":3,"s":"/","r":1},{"x":8,"y":6,"s":"\\","r":1},{"x":7,"y":6,"s":"\\","r":0},{"x":5,"y":2,"s":"/","r":1},{"x":7,"y":2,"s":"\\","r":1},{"x":2,"y":0,"s":"/","r":1}],"best":3,"sol":"\\\\//\\/"},{"w":9,"h":7,"laser":{"x":1,"y":0,"dx":0,"dy":1},"targets":[[1,3]],"walls":[[4,2],[7,4],[8,6],[2,0]],"eyes":[[2,5]],"mirrors":[{"x":1,"y":2,"s":"/","r":0},{"x":0,"y":2,"s":"\\","r":1},{"x":0,"y":6,"s":"/","r":1},{"x":1,"y":6,"s":"\\","r":1},{"x":7,"y":2,"s":"\\","r":1},{"x":6,"y":5,"s":"\\","r":1},{"x":3,"y":1,"s":"\\","r":1}],"best":3,"sol":"/\\/\\\\\\"},{"w":9,"h":7,"laser":{"x":8,"y":2,"dx":-1,"dy":0},"targets":[[4,3]],"walls":[[2,1],[2,0],[1,1],[3,1],[0,1],[0,0]],"eyes":[],"mirrors":[{"x":6,"y":2,"s":"\\","r":1},{"x":6,"y":6,"s":"/","r":0},{"x":5,"y":6,"s":"/","r":1},{"x":5,"y":3,"s":"/","r":1},{"x":2,"y":5,"s":"\\","r":1},{"x":0,"y":3,"s":"\\","r":1},{"x":2,"y":4,"s":"\\","r":1}],"best":3,"sol":"/\\\\\\\\\\"},{"w":9,"h":7,"laser":{"x":8,"y":4,"dx":-1,"dy":0},"targets":[[0,2]],"walls":[[6,2],[7,6],[6,6],[8,2]],"eyes":[],"mirrors":[{"x":4,"y":4,"s":"\\","r":1},{"x":4,"y":6,"s":"/","r":0},{"x":2,"y":6,"s":"/","r":1},{"x":2,"y":2,"s":"/","r":1},{"x":0,"y":3,"s":"/","r":1},{"x":3,"y":0,"s":"/","r":1},{"x":5,"y":0,"s":"\\","r":1}],"best":3,"sol":"/\\\\//\\"},{"w":9,"h":7,"laser":{"x":0,"y":6,"dx":1,"dy":0},"targets":[[2,3]],"walls":[[7,2],[6,0],[7,1],[6,1]],"eyes":[[7,5]],"mirrors":[{"x":4,"y":6,"s":"/","r":0},{"x":4,"y":4,"s":"\\","r":1},{"x":5,"y":4,"s":"\\","r":1},{"x":5,"y":3,"s":"/","r":1},{"x":7,"y":4,"s":"\\","r":1},{"x":8,"y":5,"s":"\\","r":1},{"x":1,"y":5,"s":"\\","r":1}],"best":3,"sol":"//\\\\\\\\"},{"w":9,"h":7,"laser":{"x":8,"y":6,"dx":-1,"dy":0},"targets":[[0,5]],"walls":[[3,2],[7,3],[2,6],[0,1]],"eyes":[],"mirrors":[{"x":4,"y":6,"s":"/","r":1},{"x":4,"y":3,"s":"/","r":1},{"x":1,"y":3,"s":"/","r":0},{"x":1,"y":5,"s":"\\","r":1},{"x":7,"y":0,"s":"/","r":1},{"x":6,"y":5,"s":"/","r":1},{"x":5,"y":2,"s":"/","r":1}],"best":3,"sol":"\\\\////"}],"schwer":[{"w":10,"h":7,"laser":{"x":0,"y":4,"dx":1,"dy":0},"targets":[[6,0],[4,3]],"walls":[[8,6],[7,6],[9,6],[3,4],[6,1]],"eyes":[[3,0],[5,2]],"mirrors":[{"x":2,"y":4,"s":"/","r":1},{"x":2,"y":5,"s":"/","r":1},{"x":6,"y":5,"s":"\\","r":1},{"x":6,"y":4,"s":"\\","r":0},{"x":4,"y":4,"s":"/","r":1},{"x":4,"y":0,"s":"\\","r":1},{"x":2,"y":2,"s":"/","r":1},{"x":9,"y":5,"s":"\\","r":1},{"x":7,"y":3,"s":"\\","r":1},{"x":9,"y":4,"s":"/","r":1},{"x":9,"y":2,"s":"/","r":1}],"best":5,"sol":"\\\\/\\//\\\\//"},{"w":10,"h":7,"laser":{"x":0,"y":1,"dx":1,"dy":0},"targets":[[5,6],[2,1]],"walls":[[8,0],[6,0],[9,0],[7,0],[8,1],[2,5]],"eyes":[[1,3]],"mirrors":[{"x":4,"y":1,"s":"/","r":1},{"x":4,"y":3,"s":"/","r":1},{"x":5,"y":3,"s":"/","r":1},{"x":5,"y":4,"s":"\\","r":1},{"x":4,"y":4,"s":"\\","r":1},{"x":4,"y":6,"s":"\\","r":0},{"x":9,"y":2,"s":"\\","r":1},{"x":0,"y":5,"s":"\\","r":1},{"x":6,"y":1,"s":"/","r":1},{"x":0,"y":4,"s":"/","r":1},{"x":9,"y":5,"s":"\\","r":1}],"best":5,"sol":"\\\\\\//\\\\//\\"},{"w":10,"h":7,"laser":{"x":9,"y":6,"dx":-1,"dy":0},"targets":[[1,6],[5,3]],"walls":[[3,5],[3,1],[8,2],[3,6],[1,4]],"eyes":[[1,3],[2,0]],"mirrors":[{"x":5,"y":6,"s":"/","r":1},{"x":5,"y":2,"s":"/","r":1},{"x":2,"y":2,"s":"\\","r":1},{"x":2,"y":5,"s":"/","r":0},{"x":0,"y":5,"s":"\\","r":1},{"x":0,"y":6,"s":"/","r":1},{"x":4,"y":4,"s":"/","r":1},{"x":9,"y":3,"s":"/","r":1},{"x":8,"y":4,"s":"/","r":1},{"x":6,"y":2,"s":"/","r":1},{"x":7,"y":4,"s":"\\","r":1},{"x":5,"y":1,"s":"/","r":1}],"best":5,"sol":"\\\\//\\////\\/"},{"w":10,"h":7,"laser":{"x":5,"y":0,"dx":0,"dy":1},"targets":[[3,6],[1,5]],"walls":[[7,2],[6,1],[2,0],[3,3],[8,1]],"eyes":[[3,1]],"mirrors":[{"x":5,"y":2,"s":"/","r":0},{"x":1,"y":2,"s":"\\","r":1},{"x":1,"y":6,"s":"/","r":1},{"x":2,"y":6,"s":"\\","r":1},{"x":2,"y":4,"s":"\\","r":1},{"x":3,"y":4,"s":"/","r":1},{"x":7,"y":6,"s":"\\","r":1},{"x":4,"y":4,"s":"/","r":1},{"x":0,"y":1,"s":"/","r":1},{"x":6,"y":0,"s":"/","r":1},{"x":9,"y":0,"s":"/","r":1},{"x":9,"y":3,"s":"\\","r":1}],"best":5,"sol":"/\\//\\\\////\\"},{"w":10,"h":7,"laser":{"x":9,"y":4,"dx":-1,"dy":0},"targets":[[2,1],[5,3]],"walls":[[0,6],[0,0],[0,5],[9,0],[4,2],[8,3]],"eyes":[[4,0]],"mirrors":[{"x":5,"y":4,"s":"/","r":1},{"x":5,"y":1,"s":"\\","r":0},{"x":3,"y":1,"s":"\\","r":1},{"x":3,"y":2,"s":"\\","r":1},{"x":1,"y":2,"s":"/","r":1},{"x":1,"y":1,"s":"\\","r":1},{"x":4,"y":3,"s":"/","r":1},{"x":0,"y":1,"s":"/","r":1},{"x":2,"y":6,"s":"/","r":1},{"x":7,"y":0,"s":"/","r":1},{"x":3,"y":6,"s":"/","r":1},{"x":2,"y":0,"s":"/","r":1}],"best":5,"sol":"\\//\\///////"},{"w":10,"h":7,"laser":{"x":9,"y":6,"dx":-1,"dy":0},"targets":[[4,6],[8,6]],"walls":[[3,1],[1,1],[2,2],[1,0],[0,2]],"eyes":[[4,2],[9,1]],"mirrors":[{"x":6,"y":6,"s":"/","r":1},{"x":6,"y":3,"s":"/","r":1},{"x":4,"y":3,"s":"\\","r":1},{"x":4,"y":4,"s":"\\","r":0},{"x":5,"y":4,"s":"/","r":1},{"x":5,"y":6,"s":"\\","r":1},{"x":7,"y":2,"s":"\\","r":1},{"x":2,"y":5,"s":"\\","r":1},{"x":0,"y":3,"s":"/","r":1},{"x":0,"y":6,"s":"\\","r":1},{"x":0,"y":4,"s":"/","r":1},{"x":7,"y":4,"s":"\\","r":1}],"best":5,"sol":"\\\\/\\/\\\\/\\/\\"}],"extra":[{"w":10,"h":8,"laser":{"x":9,"y":7,"dx":-1,"dy":0},"targets":[[3,2],[9,1],[7,7]],"walls":[[0,0],[1,0],[2,0],[9,5],[0,4],[5,0]],"eyes":[[9,0],[8,0]],"mirrors":[{"x":6,"y":7,"s":"\\","r":0},{"x":6,"y":3,"s":"\\","r":1,"split":1},{"x":8,"y":3,"s":"\\","r":1},{"x":8,"y":1,"s":"\\","r":1},{"x":6,"y":2,"s":"/","r":1},{"x":4,"y":2,"s":"\\","r":0},{"x":4,"y":1,"s":"/","r":1},{"x":3,"y":1,"s":"\\","r":1},{"x":5,"y":5,"s":"/","r":1},{"x":0,"y":7,"s":"/","r":1},{"x":1,"y":4,"s":"/","r":1},{"x":2,"y":1,"s":"/","r":1},{"x":4,"y":5,"s":"/","r":1},{"x":5,"y":6,"s":"/","r":1}],"best":6,"sol":"///\\\\///////"},{"w":10,"h":8,"laser":{"x":0,"y":5,"dx":1,"dy":0},"targets":[[7,3],[1,0],[4,2]],"walls":[[8,7],[9,7],[8,6],[9,6],[9,2]],"eyes":[[0,2],[0,1]],"mirrors":[{"x":4,"y":5,"s":"\\","r":1},{"x":4,"y":4,"s":"\\","r":1,"split":1},{"x":3,"y":4,"s":"\\","r":0},{"x":3,"y":0,"s":"/","r":1},{"x":4,"y":0,"s":"/","r":0},{"x":5,"y":0,"s":"/","r":1},{"x":5,"y":4,"s":"/","r":1},{"x":7,"y":4,"s":"\\","r":1},{"x":0,"y":3,"s":"/","r":1},{"x":6,"y":5,"s":"/","r":1},{"x":7,"y":2,"s":"\\","r":1},{"x":4,"y":6,"s":"\\","r":1},{"x":7,"y":6,"s":"/","r":1},{"x":8,"y":5,"s":"/","r":1}],"best":6,"sol":"/\\\\\\\\////\\//"},{"w":10,"h":8,"laser":{"x":0,"y":2,"dx":1,"dy":0},"targets":[[1,7],[5,4],[3,6]],"walls":[[6,1],[9,0],[6,0],[8,1],[7,0]],"eyes":[[5,6],[9,6],[9,5]],"mirrors":[{"x":3,"y":2,"s":"/","r":1},{"x":3,"y":5,"s":"/","r":1,"split":1},{"x":4,"y":5,"s":"\\","r":1},{"x":4,"y":4,"s":"/","r":0},{"x":3,"y":7,"s":"\\","r":1},{"x":2,"y":7,"s":"/","r":1},{"x":2,"y":6,"s":"\\","r":0},{"x":1,"y":6,"s":"\\","r":1},{"x":0,"y":1,"s":"/","r":1},{"x":4,"y":0,"s":"/","r":1},{"x":8,"y":2,"s":"/","r":1},{"x":0,"y":7,"s":"\\","r":1},{"x":8,"y":6,"s":"/","r":1},{"x":9,"y":3,"s":"\\","r":1}],"best":6,"sol":"\\\\//\\////\\/\\"},{"w":10,"h":8,"laser":{"x":3,"y":0,"dx":0,"dy":1},"targets":[[9,3],[4,4],[4,2]],"walls":[[0,6],[0,5],[2,7],[2,5],[1,6],[1,7],[2,6],[0,7]],"eyes":[[9,5],[1,0],[4,7]],"mirrors":[{"x":3,"y":2,"s":"/","r":1},{"x":5,"y":2,"s":"\\","r":1},{"x":5,"y":0,"s":"/","r":0},{"x":8,"y":0,"s":"/","r":1},{"x":8,"y":1,"s":"\\","r":1,"split":1},{"x":6,"y":1,"s":"\\","r":1},{"x":6,"y":4,"s":"\\","r":1},{"x":8,"y":3,"s":"\\","r":0},{"x":8,"y":4,"s":"\\","r":1},{"x":0,"y":3,"s":"/","r":1},{"x":9,"y":4,"s":"\\","r":1},{"x":2,"y":4,"s":"\\","r":1},{"x":1,"y":4,"s":"\\","r":1},{"x":6,"y":6,"s":"/","r":1}],"best":6,"sol":"\\/\\///\\/\\\\\\/"},{"w":10,"h":8,"laser":{"x":4,"y":0,"dx":0,"dy":1},"targets":[[3,6],[0,4],[2,2]],"walls":[[7,7],[9,7],[8,7],[6,7],[1,4],[5,7],[3,7]],"eyes":[[3,0],[1,0],[7,5]],"mirrors":[{"x":4,"y":1,"s":"\\","r":1},{"x":0,"y":1,"s":"/","r":0},{"x":0,"y":2,"s":"/","r":1},{"x":3,"y":2,"s":"/","r":1,"split":1},{"x":3,"y":3,"s":"\\","r":1},{"x":0,"y":3,"s":"\\","r":1},{"x":5,"y":2,"s":"\\","r":0},{"x":5,"y":6,"s":"\\","r":1},{"x":8,"y":3,"s":"/","r":1},{"x":1,"y":7,"s":"/","r":1},{"x":9,"y":3,"s":"\\","r":1},{"x":2,"y":7,"s":"/","r":1},{"x":6,"y":5,"s":"\\","r":1},{"x":7,"y":4,"s":"/","r":1},{"x":4,"y":7,"s":"\\","r":1}],"best":6,"sol":"/\\\\/////\\/\\/\\"},{"w":10,"h":8,"laser":{"x":0,"y":3,"dx":1,"dy":0},"targets":[[9,6],[0,5],[4,1]],"walls":[[2,1],[1,4],[2,6],[0,2],[3,5],[5,5]],"eyes":[[8,4],[3,7]],"mirrors":[{"x":4,"y":3,"s":"\\","r":1},{"x":4,"y":0,"s":"\\","r":1},{"x":6,"y":0,"s":"/","r":1},{"x":6,"y":4,"s":"\\","r":1,"split":1},{"x":2,"y":4,"s":"/","r":0},{"x":2,"y":5,"s":"/","r":1},{"x":6,"y":5,"s":"\\","r":0},{"x":8,"y":5,"s":"/","r":1},{"x":8,"y":6,"s":"/","r":1},{"x":4,"y":6,"s":"/","r":1},{"x":8,"y":2,"s":"/","r":1},{"x":9,"y":0,"s":"/","r":1},{"x":6,"y":6,"s":"/","r":1},{"x":1,"y":2,"s":"/","r":1},{"x":7,"y":2,"s":"\\","r":1},{"x":9,"y":1,"s":"\\","r":1}],"best":6,"sol":"//\\//\\\\/////\\\\"},{"w":10,"h":8,"laser":{"x":9,"y":7,"dx":-1,"dy":0},"targets":[[6,2],[0,4],[5,5]],"walls":[[0,2],[9,4],[3,5],[3,3],[2,5]],"eyes":[[7,6],[2,7],[6,5]],"mirrors":[{"x":5,"y":7,"s":"/","r":1},{"x":5,"y":3,"s":"\\","r":0},{"x":4,"y":3,"s":"/","r":1},{"x":4,"y":2,"s":"/","r":1,"split":1},{"x":2,"y":2,"s":"\\","r":1},{"x":2,"y":4,"s":"/","r":1},{"x":4,"y":1,"s":"\\","r":1},{"x":5,"y":1,"s":"/","r":1},{"x":5,"y":2,"s":"\\","r":0},{"x":8,"y":2,"s":"/","r":1},{"x":4,"y":5,"s":"\\","r":1},{"x":6,"y":3,"s":"/","r":1},{"x":3,"y":1,"s":"/","r":1},{"x":1,"y":7,"s":"\\","r":1},{"x":7,"y":3,"s":"/","r":1},{"x":2,"y":0,"s":"/","r":1},{"x":7,"y":0,"s":"\\","r":1}],"best":6,"sol":"\\\\\\///\\/\\//\\//\\"}],"meister":[{"w":11,"h":8,"laser":{"x":10,"y":2,"dx":-1,"dy":0},"targets":[[0,7],[6,2],[3,0],[8,3]],"walls":[[6,0],[4,2],[9,5],[10,3],[9,4],[9,3]],"eyes":[[5,0],[9,7],[1,7]],"mirrors":[{"x":8,"y":2,"s":"/","r":1},{"x":8,"y":5,"s":"\\","r":1},{"x":7,"y":5,"s":"/","r":1,"split":1},{"x":7,"y":1,"s":"\\","r":0},{"x":6,"y":1,"s":"/","r":1},{"x":5,"y":5,"s":"/","r":1,"split":1},{"x":5,"y":3,"s":"/","r":1},{"x":3,"y":3,"s":"/","r":1},{"x":3,"y":5,"s":"\\","r":1},{"x":3,"y":7,"s":"/","r":0},{"x":2,"y":7,"s":"/","r":1},{"x":2,"y":5,"s":"/","r":1},{"x":0,"y":5,"s":"\\","r":1},{"x":0,"y":3,"s":"\\","r":1},{"x":6,"y":4,"s":"\\","r":1},{"x":2,"y":2,"s":"\\","r":1},{"x":10,"y":5,"s":"/","r":1},{"x":7,"y":6,"s":"/","r":1},{"x":7,"y":0,"s":"\\","r":1},{"x":4,"y":1,"s":"/","r":1}],"best":9,"sol":"//\\/\\\\\\/\\\\/\\\\\\//\\/","nsol":2},{"w":11,"h":8,"laser":{"x":10,"y":0,"dx":-1,"dy":0},"targets":[[3,6],[3,0],[8,4],[8,0]],"walls":[[4,2],[0,2],[9,1],[4,7],[0,5],[1,2],[6,5],[3,7]],"eyes":[[2,2],[2,1],[4,6],[1,4]],"mirrors":[{"x":7,"y":0,"s":"\\","r":1},{"x":7,"y":2,"s":"\\","r":1},{"x":10,"y":2,"s":"\\","r":0},{"x":10,"y":3,"s":"\\","r":1},{"x":6,"y":3,"s":"/","r":1,"split":1},{"x":6,"y":1,"s":"/","r":1},{"x":3,"y":1,"s":"/","r":1},{"x":5,"y":3,"s":"\\","r":1,"split":1},{"x":5,"y":7,"s":"/","r":1},{"x":8,"y":7,"s":"/","r":0},{"x":3,"y":3,"s":"\\","r":1},{"x":2,"y":6,"s":"/","r":1},{"x":4,"y":0,"s":"\\","r":1},{"x":1,"y":3,"s":"/","r":1},{"x":8,"y":1,"s":"/","r":1},{"x":4,"y":4,"s":"/","r":1},{"x":10,"y":7,"s":"/","r":1},{"x":2,"y":5,"s":"/","r":1},{"x":10,"y":5,"s":"\\","r":1}],"best":8,"sol":"/\\/\\\\\\/\\//\\/////\\","nsol":2},{"w":11,"h":8,"laser":{"x":0,"y":1,"dx":1,"dy":0},"targets":[[1,2],[8,4],[5,6],[0,5]],"walls":[[10,7],[9,0],[9,7],[10,0],[3,6],[1,5],[6,5],[6,6]],"eyes":[[8,0],[10,1],[7,1]],"mirrors":[{"x":4,"y":1,"s":"/","r":1},{"x":4,"y":2,"s":"\\","r":1},{"x":2,"y":2,"s":"/","r":0},{"x":2,"y":3,"s":"\\","r":1,"split":1},{"x":5,"y":3,"s":"/","r":1},{"x":5,"y":4,"s":"/","r":1},{"x":2,"y":4,"s":"/","r":1,"split":1},{"x":4,"y":4,"s":"/","r":1},{"x":4,"y":6,"s":"/","r":1},{"x":2,"y":6,"s":"/","r":1},{"x":0,"y":6,"s":"/","r":1},{"x":0,"y":3,"s":"/","r":0},{"x":1,"y":3,"s":"/","r":1},{"x":5,"y":2,"s":"/","r":1},{"x":10,"y":3,"s":"\\","r":1},{"x":7,"y":3,"s":"/","r":1},{"x":6,"y":0,"s":"\\","r":1},{"x":2,"y":0,"s":"/","r":1},{"x":7,"y":0,"s":"/","r":1},{"x":1,"y":7,"s":"\\","r":1}],"best":8,"sol":"\\/\\\\\\\\\\\\/\\//\\/\\//\\","nsol":1},{"w":11,"h":8,"laser":{"x":10,"y":2,"dx":-1,"dy":0},"targets":[[1,0],[9,1],[5,2],[6,4]],"walls":[[1,6],[0,2],[2,5],[9,0],[3,5],[4,1],[5,5],[0,5]],"eyes":[[0,7],[3,7],[8,6]],"mirrors":[{"x":8,"y":2,"s":"\\","r":1},{"x":8,"y":3,"s":"\\","r":1,"split":1},{"x":6,"y":3,"s":"/","r":1},{"x":6,"y":1,"s":"\\","r":1},{"x":8,"y":4,"s":"\\","r":1},{"x":4,"y":4,"s":"/","r":1,"split":1},{"x":4,"y":3,"s":"/","r":0},{"x":5,"y":3,"s":"\\","r":1},{"x":0,"y":4,"s":"\\","r":0},{"x":0,"y":3,"s":"/","r":1},{"x":1,"y":3,"s":"\\","r":1},{"x":6,"y":5,"s":"\\","r":1},{"x":6,"y":6,"s":"\\","r":1},{"x":10,"y":5,"s":"/","r":1},{"x":6,"y":7,"s":"\\","r":1},{"x":7,"y":5,"s":"\\","r":1},{"x":6,"y":0,"s":"/","r":1},{"x":9,"y":7,"s":"\\","r":1},{"x":7,"y":6,"s":"\\","r":1},{"x":0,"y":1,"s":"\\","r":1}],"best":8,"sol":"//\\//\\///\\\\/\\\\/\\\\\\","nsol":2},{"w":11,"h":8,"laser":{"x":10,"y":5,"dx":-1,"dy":0},"targets":[[2,3],[3,5],[1,0],[7,4]],"walls":[[0,3],[4,5],[1,4],[10,0],[0,4],[8,1],[9,7],[7,0],[9,2]],"eyes":[[10,1],[10,2],[0,7],[8,6]],"mirrors":[{"x":9,"y":5,"s":"/","r":1},{"x":9,"y":4,"s":"/","r":1},{"x":5,"y":4,"s":"\\","r":1,"split":1},{"x":5,"y":7,"s":"/","r":0},{"x":3,"y":7,"s":"/","r":1},{"x":4,"y":4,"s":"/","r":1,"split":1},{"x":4,"y":1,"s":"/","r":1},{"x":1,"y":1,"s":"/","r":1},{"x":3,"y":4,"s":"/","r":1},{"x":3,"y":2,"s":"\\","r":1},{"x":2,"y":2,"s":"/","r":0},{"x":5,"y":2,"s":"/","r":1},{"x":6,"y":6,"s":"/","r":1},{"x":5,"y":1,"s":"\\","r":1},{"x":10,"y":7,"s":"/","r":1},{"x":2,"y":0,"s":"\\","r":1},{"x":1,"y":3,"s":"\\","r":1},{"x":0,"y":0,"s":"\\","r":1}],"best":8,"sol":"\\\\/\\\\\\\\\\\\//\\/\\\\\\","nsol":1},{"w":11,"h":8,"laser":{"x":7,"y":0,"dx":0,"dy":1},"targets":[[0,6],[5,2],[4,3],[6,7]],"walls":[[1,2],[10,2],[1,1],[2,2],[10,0],[3,2],[9,3],[3,0],[10,5]],"eyes":[[10,1],[8,5],[4,5],[0,3]],"mirrors":[{"x":7,"y":4,"s":"/","r":1},{"x":9,"y":4,"s":"/","r":1},{"x":9,"y":6,"s":"\\","r":1,"split":1},{"x":6,"y":6,"s":"/","r":1},{"x":6,"y":2,"s":"/","r":1},{"x":9,"y":7,"s":"\\","r":1},{"x":5,"y":7,"s":"\\","r":1,"split":1},{"x":5,"y":4,"s":"\\","r":1},{"x":4,"y":4,"s":"/","r":1},{"x":3,"y":7,"s":"/","r":1},{"x":3,"y":5,"s":"\\","r":0},{"x":0,"y":5,"s":"/","r":0},{"x":9,"y":2,"s":"\\","r":1},{"x":1,"y":0,"s":"/","r":1},{"x":6,"y":1,"s":"/","r":1},{"x":2,"y":4,"s":"\\","r":1},{"x":1,"y":7,"s":"\\","r":1},{"x":8,"y":2,"s":"/","r":1},{"x":2,"y":1,"s":"/","r":1}],"best":8,"sol":"\\\\/\\\\/\\\\\\\\\\//\\\\//","nsol":1}]};
+  const CATS=[["leicht","🟢 Leicht"],["mittel","🟡 Mittel"],["schwer","🟠 Schwer"],["extra","🔥 Extra schwer"],["meister","🏆 Meister"]];
+  const NAMES={leicht:"Leicht",mittel:"Mittel",schwer:"Schwer",extra:"Extra schwer",meister:"Meister"};
   const TEXT={leicht:"Ein Ziel, wenige Spiegel – zum Warmwerden.",mittel:"Mehr Spiegel, Mauern und Lockspiegel. Manche Spiegel sind fest 🔒.",
-    schwer:"Zwei Ziele müssen getroffen werden – und Vorsicht vor den Sperrzonen 👁!",extra:"Drei Ziele, Sperrzonen und ein Strahlteiler ½, der das Licht aufteilt. Nur für echte Profis!"};
+    schwer:"Zwei Ziele müssen getroffen werden – und Vorsicht vor den Sperrzonen 👁!",extra:"Drei Ziele, Sperrzonen und ein Strahlteiler ½, der das Licht aufteilt. Nur für echte Profis!",meister:"Vier Ziele, viele Sperrzonen und gleich zwei Strahlteiler ½ – jeder Klick zählt. Plane den Lichtweg, bevor du drehst!"};
   const svg=$("#svgLaser"),g=S("g",{},svg),CS=60;
-  let cat="leicht",li=0,L,clicks=0,hintUsed=false;
+  let cat="leicht",li=0,L,clicks=0,hintUsed=false,rnd=false,rndN=0;
   const stars=store.get("laserStars",{});
   const id=()=>cat+"-"+li;
+  /* ---- Zufallslevel: Generator + Löser (gleiche Regeln wie tools/gen_levels.py) ---- */
+  const GEN_CFG={
+    leicht:{W:8,H:6,turns:[2,3],decoys:[1,2],walls:[2,4],need:2,maxsol:99},
+    mittel:{W:9,H:7,turns:[4,4],decoys:[3,4],walls:[4,6],fixed:1,eyes:[0,1],need:3,maxsol:8},
+    schwer:{W:10,H:7,turns:[5,6],decoys:[5,6],walls:[5,7],fixed:1,targets:2,eyes:[1,2],need:5,maxsol:4},
+    extra:{W:10,H:8,turns:[5,6],decoys:[6,8],walls:[5,8],fixed:2,targets:3,eyes:[2,3],splitter:1,need:6,maxsol:2},
+    meister:{W:11,H:8,turns:[5,7],decoys:[7,9],walls:[6,9],fixed:2,targets:4,eyes:[3,4],splitter:2,need:8,maxsol:2,maxrot:18}};
+  const rint=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),rch=a=>a[Math.floor(Math.random()*a.length)];
+  const rshuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  const refl=(s,dx,dy)=>s==="/"?[-dy,-dx]:[dy,dx];
+  function genLevel(c){
+    const W=c.W,H=c.H,side=rch(["L","R","T"]);let x,y,dx,dy;
+    if(side==="L"){x=0;y=rint(0,H-1);dx=1;dy=0;}else if(side==="R"){x=W-1;y=rint(0,H-1);dx=-1;dy=0;}else{x=rint(0,W-1);y=0;dx=0;dy=1;}
+    const laser={x,y,dx,dy},occ=new Set([key(x,y)]),mirrors=[],branches=[];
+    const nturns=rint(...c.turns),ok=(a,b)=>a>=0&&b>=0&&a<W&&b<H&&!occ.has(key(a,b));
+    function walk(x,y,dx,dy,nt,splits){const cells=[];let tl=nt,sl=splits;
+      for(let guard=0;guard<400;guard++){
+        if(tl===0&&sl===0)break;
+        const n=rint(1,4);for(let i=0;i<n;i++){const nx=x+dx,ny=y+dy;if(!ok(nx,ny))return null;x=nx;y=ny;occ.add(key(x,y));cells.push([x,y]);}
+        const opts=rshuf([[refl("/",dx,dy),"/"],[refl("\\",dx,dy),"\\"]]);let pick=null;
+        for(const o of opts){if(ok(x+o[0][0],y+o[0][1])){pick=o;break;}}if(!pick)return null;
+        cells.pop();const [[ndx,ndy],s]=pick;
+        let split=sl>0&&tl<=nt-1&&Math.random()<.5;if(sl>0&&tl===1)split=true;
+        if(split){mirrors.push({x,y,s,r:1,split:1});sl--;const br=walk(x,y,ndx,ndy,2,0);if(!br||!br.length)return null;branches.push(br);
+          if(!ok(x+dx,y+dy))return null;continue;}
+        mirrors.push({x,y,s,r:1});tl--;dx=ndx;dy=ndy;}
+      const n=rint(1,3);for(let i=0;i<n;i++){const nx=x+dx,ny=y+dy;if(!ok(nx,ny))break;x=nx;y=ny;occ.add(key(x,y));cells.push([x,y]);}
+      return cells;}
+    const main=walk(x,y,dx,dy,nturns,c.splitter||0);if(!main||main.length<2)return null;
+    const targets=[main[main.length-1],...branches.map(b=>b[b.length-1])];
+    const pool=rshuf(main.slice(0,-1));while(targets.length<(c.targets||1)&&pool.length)targets.push(pool.pop());
+    const onPath=new Set([...main,...branches.flat()].map(p=>key(p[0],p[1])));mirrors.forEach(m=>onPath.add(key(m.x,m.y)));onPath.add(key(laser.x,laser.y));
+    const rows=new Set(),cols=new Set();onPath.forEach(k=>{const [a,b]=k.split(",").map(Number);cols.add(a);rows.add(b);});
+    const free=[];for(let a=0;a<W;a++)for(let b=0;b<H;b++)if(!onPath.has(key(a,b)))free.push([a,b]);rshuf(free);
+    const tempt=free.filter(p=>rows.has(p[1])||cols.has(p[0])),other=free.filter(p=>!(rows.has(p[1])||cols.has(p[0])));
+    const eyes=[],walls=[];
+    for(let i=rint(...(c.eyes||[0,0]));i>0;i--){const p=tempt.pop()||other.pop();if(p)eyes.push(p);}
+    for(let i=rint(...c.decoys);i>0;i--){const p=tempt.pop()||other.pop();if(p)mirrors.push({x:p[0],y:p[1],s:rch(["/","\\"]),r:1});}
+    for(let i=rint(...c.walls);i>0;i--){const p=other.pop()||tempt.pop();if(p)walls.push(p);}
+    rshuf(mirrors.filter(m=>onPath.has(key(m.x,m.y))&&!m.split)).slice(0,c.fixed||0).forEach(m=>m.r=0);
+    mirrors.forEach(m=>{if(m.r&&Math.random()<.65)m.s=m.s==="/"?"\\":"/";});
+    return {w:W,h:H,laser,targets,walls,eyes,mirrors};}
+  function solveLevel(L){
+    const W=L.w,H=L.h,walls=new Set(L.walls.map(w=>key(w[0],w[1]))),eyes=new Set(L.eyes.map(e=>key(e[0],e[1]))),tg=L.targets.map(t=>key(t[0],t[1]));
+    const el={};L.mirrors.forEach(m=>el[key(m.x,m.y)]=m);const lz=L.laser,res=[];let steps=0;
+    function run(assign,beams,seen,hit){beams=beams.slice();seen=new Set(seen);hit=new Set(hit);
+      while(beams.length){let [x,y,dx,dy]=beams.pop();
+        while(true){x+=dx;y+=dy;if(++steps>4e5)return;
+          if(x<0||y<0||x>=W||y>=H||walls.has(key(x,y))||(x===lz.x&&y===lz.y))break;
+          if(eyes.has(key(x,y)))return;
+          if(tg.includes(key(x,y)))hit.add(key(x,y));
+          const k=x+","+y+","+dx+","+dy;if(seen.has(k))break;seen.add(k);
+          const m=el[key(x,y)];
+          if(m){let s=m.s;
+            if(m.r){const kk=key(x,y);if(!(kk in assign)){for(const t of ["/","\\"]){const a2=Object.assign({},assign,{[kk]:t});const s2=new Set(seen);s2.delete(k);run(a2,beams.concat([[x-dx,y-dy,dx,dy]]),s2,hit);if(res.length>400)return;}return;}s=assign[kk];}
+            const nd=refl(s,dx,dy);if(m.split)beams.push([x,y,nd[0],nd[1]]);else{dx=nd[0];dy=nd[1];}}}}
+      if(tg.every(t=>hit.has(t)))res.push(assign);}
+    run({},[[lz.x,lz.y,lz.dx,lz.dy]],new Set(),new Set());
+    if(steps>4e5)return null;
+    const cost=a=>Object.keys(a).filter(k=>el[k].s!==a[k]).length;
+    if(!res.length||res.some(a=>cost(a)===0))return null;
+    let best=Infinity,ba=null;res.forEach(a=>{const c=cost(a);if(c<best){best=c;ba=a;}});
+    return {best,nsol:res.length,sol:L.mirrors.filter(m=>m.r).map(m=>ba[key(m.x,m.y)]||m.s).join("")};}
+  function randomLevel(catKey,done){
+    const c=GEN_CFG[catKey],t0=performance.now();let tries=0;
+    (function chunk(){const t1=performance.now();
+      while(performance.now()-t1<40){tries++;
+        const L=genLevel(c);if(!L)continue;
+        if(L.mirrors.filter(m=>m.r).length>(c.maxrot||15))continue;
+        const r=solveLevel(L);if(!r||r.best<c.need||r.nsol>c.maxsol)continue;
+        Object.assign(L,r);done(L);return;}
+      if(performance.now()-t0>20000){done(null);return;}
+      setTimeout(chunk,0);})();}
+
   function renderCats(){const b=$("#lvlCats");b.innerHTML="";CATS.forEach(([k,l])=>{const n=DATA[k].length,s=DATA[k].filter((_,i)=>stars[k+"-"+i]).length;
     const x=document.createElement("button");x.setAttribute("role","tab");x.setAttribute("aria-selected",k===cat);x.innerHTML=`${l} <span class="badge">${s}/${n}</span>`;x.onclick=()=>{cat=k;load(0);};b.appendChild(x);});}
   function bar(){const b=$("#lvlBar");b.innerHTML="";DATA[cat].forEach((_,i)=>{const s=stars[cat+"-"+i]||0;const x=document.createElement("button");
-    x.innerHTML=`${i+1}<small class="st">${s?"★".repeat(s)+"☆".repeat(3-s):""}</small>`;x.setAttribute("aria-pressed",i===li);x.setAttribute("aria-label",`Level ${i+1}`+(s?`, ${s} Sterne`:""));x.onclick=()=>load(i);b.appendChild(x);});}
-  function load(i){li=i;clicks=0;hintUsed=false;L=JSON.parse(JSON.stringify(DATA[cat][i]));let ri=0;L.mirrors.forEach(m=>{if(m.r)m.ri=ri++;});
+    x.innerHTML=`${i+1}<small class="st">${s?"★".repeat(s)+"☆".repeat(3-s):""}</small>`;x.setAttribute("aria-pressed",!rnd&&i===li);x.setAttribute("aria-label",`Level ${i+1}`+(s?`, ${s} Sterne`:""));x.onclick=()=>load(i);b.appendChild(x);});}
+  function load(i,lvl){rnd=!!lvl;if(!rnd)li=i;clicks=0;hintUsed=false;L=JSON.parse(JSON.stringify(lvl||DATA[cat][i]));let ri=0;L.mirrors.forEach(m=>{if(m.r)m.ri=ri++;});
     svg.setAttribute("viewBox",`0 0 ${L.w*CS} ${L.h*CS}`);$("#lvlClicks").textContent=0;
-    $("#lvlText").innerHTML=L.name?`<b>${L.name}:</b> ${L.text}`:`<b>${NAMES[cat]} ${i+1}:</b> ${TEXT[cat]}`;
-    $("#lvlCap").textContent=`${NAMES[cat]} · Level ${i+1} von ${DATA[cat].length}`;$("#lvlBest").textContent=`${L.best} Klick${L.best===1?"":"s"}`;
+    $("#lvlText").innerHTML=rnd?`<b>🎲 Zufallslevel ${NAMES[cat]}:</b> ${TEXT[cat]} Dieses Level wurde gerade neu gebaut – der Computer hat geprüft, dass es lösbar ist.`:L.name?`<b>${L.name}:</b> ${L.text}`:`<b>${NAMES[cat]} ${i+1}:</b> ${TEXT[cat]}`;
+    $("#lvlCap").textContent=rnd?`${NAMES[cat]} · Zufallslevel Nr. ${rndN}`:`${NAMES[cat]} · Level ${i+1} von ${DATA[cat].length}`;$("#lvlBest").textContent=`${L.best} Klick${L.best===1?"":"s"}`;
     $("#lvlNext").hidden=true;$("#lvlHint").disabled=false;$("#fb8").className="fb";renderCats();bar();draw();}
   const key=(x,y)=>x+","+y;
   function trace(){const W=L.w,H=L.h,walls=new Set(L.walls.map(w=>key(w[0],w[1]))),eyes=new Set(L.eyes.map(e=>key(e[0],e[1]))),tg=new Set(L.targets.map(t=>key(t[0],t[1])));
@@ -1113,15 +1292,19 @@ document.addEventListener("keydown",e=>{const tag=(e.target.tagName||"").toLower
     if(eyeHit&&!L.done){const [x,y]=eyeHit;S("circle",{cx:cx(x),cy:cx(y),r:30,fill:C.bad,opacity:.35},g);fb("fb8","bad","⚠️ Sperrzone getroffen! Ein Laser darf nie ins Auge – auch nicht über einen Spiegel. Lenke den Strahl um.");}
     else if(!L.done&&$("#fb8").classList.contains("bad"))$("#fb8").className="fb";
     if(!eyeHit&&hit.size===L.targets.length&&!L.done){L.done=true;
-      let s=clicks<=L.best?3:clicks<=L.best+3?2:1;if(hintUsed)s=Math.min(s,2);const old=stars[id()]||0;if(s>old){stars[id()]=s;store.set("laserStars",stars);}
+      let s=clicks<=L.best?3:clicks<=L.best+3?2:1;if(hintUsed)s=Math.min(s,2);if(!rnd){const old=stars[id()]||0;if(s>old){stars[id()]=s;store.set("laserStars",stars);}}
       renderCats();bar();
       fb("fb8","ok",`🎯 Geschafft mit ${clicks} Klick${clicks===1?"":"s"}! ${"★".repeat(s)}${"☆".repeat(3-s)}`+(s<3?` – mit ${L.best} Klicks gibt es 3 Sterne.`:" Bestleistung!")+
         (L.src?" So funktioniert ein <b>Periskop</b>: Zwei parallele 45°-Spiegel lenken das Licht über die Mauer. Zeichne diesen Lichtweg in Aufgabe 9 ein.":""));
-      const more=li<DATA[cat].length-1||CATS.findIndex(c=>c[0]===cat)<CATS.length-1;$("#lvlNext").hidden=!more;$("#lvlHint").disabled=true;
+      const more=rnd||li<DATA[cat].length-1||CATS.findIndex(c=>c[0]===cat)<CATS.length-1;$("#lvlNext").hidden=!more;$("#lvlNext").textContent=rnd?"🎲 Noch ein Zufallslevel →":"Nächstes Level →";$("#lvlHint").disabled=true;
       segs.length;S("rect",{x:0,y:0,width:W*CS,height:H*CS,fill:C.ok,opacity:.06},g);
       if(Object.keys(stars).length>=6)markDone(8);}}
-  $("#lvlReset").onclick=()=>load(li);
-  $("#lvlNext").onclick=()=>{if(li<DATA[cat].length-1)load(li+1);else{const ci=CATS.findIndex(c=>c[0]===cat);cat=CATS[ci+1][0];load(0);}};
+  let base=null;
+  $("#lvlReset").onclick=()=>rnd?load(0,base):load(li);
+  function rndLevel(){const b=$("#lvlRandom");b.disabled=true;b.textContent="⏳ Level wird gebaut …";
+    randomLevel(cat,lv=>{b.disabled=false;b.textContent="🎲 Zufallslevel";if(!lv){fb("fb8","info","Gerade ließ sich kein passendes Level bauen. Tippe noch einmal auf „Zufallslevel“.");return;}rndN++;base=lv;load(0,lv);});}
+  $("#lvlRandom").onclick=rndLevel;
+  $("#lvlNext").onclick=()=>{if(rnd){rndLevel();return;}if(li<DATA[cat].length-1)load(li+1);else{const ci=CATS.findIndex(c=>c[0]===cat);cat=CATS[ci+1][0];load(0);}};
   $("#lvlHint").onclick=()=>{if(L.done)return;const wrong=L.mirrors.filter(m=>m.r&&m.s!==L.sol[m.ri]);
     if(!wrong.length){fb("fb8","info","Alle Spiegel auf dem Lösungsweg stehen schon richtig – schau noch einmal genau hin!");return;}
     const m=wrong[Math.floor(Math.random()*wrong.length)];hintUsed=true;draw(m);
@@ -1174,6 +1357,81 @@ document.addEventListener("keydown",e=>{const tag=(e.target.tagName||"").toLower
 setPresent(store.get("present",false));
 const hm=location.hash.match(/schritt(\d)/);go(hm?+hm[1]:store.get("last",1),!!hm);
 window.addEventListener("hashchange",()=>{const m=location.hash.match(/schritt(\d)/);if(m)go(+m[1],false);});
+</script>
+<script id="lernoptik-js">
+/* ===== Lernoptik „Karoheft“ v1 – Verhalten =====
+   1. Jeder Schieberegler zeigt seinen Wert (falls die Seite ihn nicht schon daneben anzeigt)
+      und Anfang/Ende darunter; die Spur füllt sich blau bis zum Griff.
+   2. Was sich nach einer Eingabe ändert (Ergebnisse mit aria-live oder data-lo-ergebnis),
+      leuchtet kurz orange auf – so sieht man, was der Regler bewirkt. */
+(function(){
+  if(window.__lernoptik) return; window.__lernoptik=true;
+  const fmt=v=>{const n=Number(v);return Number.isFinite(n)?n.toLocaleString('de-DE',{maximumFractionDigits:3}).replace(/^-/,'−'):String(v);};
+  const fill=r=>{const min=+r.min||0,max=r.max===''?100:+r.max,v=+r.value;r.style.setProperty('--lo-fill',(max>min?(v-min)/(max-min)*100:0)+'%');};
+  // Zeigt die Seite den Wert schon in der Nähe an? Dann keine zweite Anzeige.
+  const showsValue=r=>{const box=r.closest('label')||r.parentElement;if(!box)return false;
+    const v=String(r.value),f=fmt(r.value);
+    // eigene Wertanzeige der Seite gleich aussehen lassen wie die Lernoptik-Anzeige
+    const own=[...box.querySelectorAll('b,strong,span,output,em')].find(e=>!e.children.length&&[v,f].includes(e.textContent.trim().replace(/\s*(°|%|cm|mm|m|s|V|A|Ω|W|kg|g|N)$/,'')));
+    if(own){own.classList.add('lo-wert');r._loOwn=own;return true;}
+    const t=(box.textContent||'').replace(/\s+/g,' ');return t.includes(v)||t.includes(f);};
+  function enhance(r){
+    if(r.dataset.lo||r.closest('[data-lo-aus]'))return; r.dataset.lo='1'; fill(r);
+    r.addEventListener('input',()=>fill(r));
+    if(r.dataset.loSkala==='aus')return;
+    const wrap=document.createElement('span');wrap.className='lo-regler';
+    const zeile=document.createElement('span');zeile.className='lo-regler-zeile';
+    const has=showsValue(r);
+    r.parentNode.insertBefore(wrap,r);zeile.appendChild(r);wrap.appendChild(zeile);
+    // eigene Wertanzeige der Seite direkt neben den Regler holen, wenn sie in der Nähe steht
+    const own=r._loOwn; if(own&&!own.contains(wrap)&&!own.querySelector('input')&&(own.parentNode===wrap.parentNode||own.parentNode===wrap.parentNode.parentNode))zeile.appendChild(own);
+    if(!has){const o=document.createElement('output');o.className='lo-wert';o.setAttribute('aria-hidden','true');
+      const unit=r.dataset.einheit?' '+r.dataset.einheit:'';const up=()=>{o.textContent=fmt(r.value)+unit;};up();
+      r.addEventListener('input',up);r.addEventListener('change',up);zeile.appendChild(o);}
+    const sk=document.createElement('span');sk.className='lo-skala';sk.setAttribute('aria-hidden','true');
+    const u=r.dataset.einheit?' '+r.dataset.einheit:'';
+    sk.innerHTML=`<span>${fmt(r.min||0)}${u}</span><span>${fmt(r.max===''?100:r.max)}${u}</span>`;wrap.appendChild(sk);
+    // Wenn die Seite den Wert per Skript setzt, Füllung nachziehen
+    const desc=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+    try{Object.defineProperty(r,'value',{get(){return desc.get.call(this);},set(v){desc.set.call(this,v);fill(this);const o=zeile.querySelector('.lo-wert');if(o)o.textContent=fmt(v)+u;},configurable:true});}catch(e){}
+  }
+  const scan=root=>{(root.querySelectorAll?root:document).querySelectorAll('input[type=range]').forEach(enhance);};
+  // Textmarker für Ergebnisse
+  const BOX='[data-lo-box],.panel,.card,.station,.labor,.stage,.model,.modell,.box,section,article,details,fieldset';
+  let pending=null;
+  function mark(src){
+    const box=src.closest(BOX)||document.body;
+    const targets=[...box.querySelectorAll('[aria-live],[data-lo-ergebnis],output:not(.lo-wert)')].filter(e=>e.offsetParent!==null&&!e.contains(src)&&e.textContent.trim()&&e.textContent.length<400&&!e.querySelector('section,article,h1,h2,h3,.lab,.panel,input,button'));
+    targets.slice(0,4).forEach(e=>{if(e.dataset.loText===e.textContent)return;e.dataset.loText=e.textContent;e.classList.remove('lo-neu');void e.offsetWidth;e.classList.add('lo-neu');});
+  }
+  function onEdit(e){const t=e.target;if(!(t instanceof HTMLElement))return;
+    if(!t.matches('input[type=range],input[type=number],select,input[type=checkbox],input[type=radio]'))return;
+    clearTimeout(pending);pending=setTimeout(()=>mark(t),120);}
+  function remember(){document.querySelectorAll('[aria-live],[data-lo-ergebnis]').forEach(e=>{e.dataset.loText=e.textContent;});}
+  // Breite Tabellen auf dem Handy als Karten stapeln (Spaltenname über jedem Wert)
+  function stack(){document.querySelectorAll('table').forEach(t=>{if(t.dataset.loTab||t.closest('[data-lo-aus]'))return;
+    const th=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());if(th.length<2)return;t.dataset.loTab='1';
+    t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>{if(th[i]&&!td.hasAttribute('data-label'))td.setAttribute('data-label',th[i]);}));
+    t.classList.add('lo-stapel');});}
+  function start(){scan(document);remember();stack();
+    document.addEventListener('input',onEdit,true);document.addEventListener('change',onEdit,true);
+    new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.matches&&n.matches('input[type=range]'))enhance(n);else if(n.querySelector&&n.querySelector('input[type=range]'))scan(n);}})
+      .observe(document.body,{childList:true,subtree:true});}
+  // Werkzeug für Seiten: färbt in einem Ergebnistext eingestellte Zahlen blau und das Ergebnis nach dem letzten = orange
+  function faerbe(el,werte){if(!el)return;const set=new Set((werte||[]).map(v=>fmt(v)).concat((werte||[]).map(String)));
+    const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('.lo-du,.lo-folge,svg')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+    let before='';// Text vor dem aktuellen Knoten (für = über Knotengrenzen hinweg)
+    nodes.forEach(n=>{const t=n.nodeValue;const parts=[];let last=0;const re=/[−-]?\d+(?:[.,]\d+)*/g;let m;
+      while((m=re.exec(t))){const pre=t[m.index-1]||'';if(/[A-Za-zÄÖÜäöüß_/^²³]/.test(pre))continue;
+        const ctx=(before+t.slice(0,m.index)).replace(/\s+$/,'');const isRes=/[=≈]$/.test(ctx);const isDu=set.has(m[0])||set.has(m[0].replace('−','-'));
+        const cls=isRes&&!isDu?'lo-folge':isDu?'lo-du':null;if(!cls)continue;
+        parts.push(document.createTextNode(t.slice(last,m.index)));const sp=document.createElement('span');sp.className=cls;sp.textContent=m[0];parts.push(sp);last=m.index+m[0].length;}
+      before=(before+t).slice(-20);
+      if(!parts.length)return;parts.push(document.createTextNode(t.slice(last)));const f=document.createDocumentFragment();parts.forEach(x=>f.appendChild(x));n.parentNode.replaceChild(f,n);});}
+  window.Lernoptik={faerbe,fmt};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
 </script>
 </body>
 </html>
